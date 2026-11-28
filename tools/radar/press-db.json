@@ -728,10 +728,10 @@
    "url": "https://www.msn.com/zh-cn/gaming/steam/%E7%AC%AC%E4%B8%80%E4%BA%BA%E7%A7%B0%E5%A4%9A%E4%BA%BA%E8%A1%97%E6%9C%BA%E7%AF%AE%E7%90%83%E6%96%B0%E4%BD%9C-%E5%8F%8B%E5%B0%BD%E5%A4%A7%E6%89%A3%E7%AF%AE-%E5%AE%98%E5%AE%A3-%E8%AE%A1%E5%88%92%E4%BA%8E2027%E5%B9%B4%E7%99%BB%E9%99%86steam/ar-AA2gnJge",
    "outlet": "红板报 on MSN",
    "host": "msn.com",
-   "title": "MSN",
+   "title": "第一人称多人街机篮球新作《友尽大扣篮》官宣，计划于2027年登陆Steam",
    "lang": "zh",
    "date": "2026-10-29",
-   "status": "revisar",
+   "status": "en-sitio",
    "reason": "DUNK + basket + juego",
    "source": "bing: Katapult Games DUNK",
    "firstSeen": "2026-11-23"
@@ -928,27 +928,6 @@
   "gn:CBMiQEFVX3lxTE1Tc2hPRU12N19XMWFLRzlZdWFqMUVON0hqWU9CTHpuUUZCZS1qMHoxU1NlYUR0ZFM5NE9lNy1xQzg": "2026-11-27"
  },
  "runs": [
-  {
-   "date": "2026-11-10T11:39:52.843Z",
-   "command": "scan",
-   "found": 1,
-   "requests": 30,
-   "kb": 1356
-  },
-  {
-   "date": "2026-11-10T11:39:56.156Z",
-   "command": "approve",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-11-10T11:39:56.375Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
   {
    "date": "2026-11-11T18:14:00.803Z",
    "command": "scan",
@@ -1273,6 +1252,27 @@
   },
   {
    "date": "2026-11-28T14:17:35.730Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-11-28T14:20:00.188Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-11-28T14:20:00.414Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-11-28T14:20:11.981Z",
    "command": "site",
    "found": 0,
    "requests": 0,
