@@ -95,6 +95,18 @@ h1, h2, h3 { margin: 0; }
 .li-t { font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .li-s { font-size: 13px; color: var(--muted); margin-top: 2px; }
 .quote { color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; }
+.themes-card { margin-bottom: 16px; }
+.themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 28px; }
+.themes h3 { font-size: 13px; font-weight: 650; color: var(--text-2); margin: 0 0 6px; display: flex; align-items: center; gap: 6px; }
+.themes h3 i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.theme { display: grid; grid-template-columns: minmax(0, 1fr) 56px 30px; gap: 10px; align-items: center; width: 100%; border: 0; background: none; text-align: left; padding: 7px 0; border-top: 1px solid var(--line); color: inherit; font: inherit; }
+.theme:hover .tn { text-decoration: underline; }
+.theme .tn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 550; }
+.theme .tb { height: 8px; border-radius: 0 4px 4px 0; display: block; min-width: 3px; }
+.theme .tc { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+.themes-foot { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+.catchup { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 20px; background: var(--accent-soft); border-bottom: 1px solid var(--line); font-size: 13.5px; }
+@media (max-width: 900px) { .themes { grid-template-columns: 1fr; } }
 .likes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .like { margin: 0; background: var(--surface-2); border-radius: 10px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
 .like:hover { outline: 1px solid var(--line-strong); }
@@ -265,6 +277,9 @@ details.sec > summary .hint { font-weight: 400; color: var(--muted); font-size: 
 details.sec[open] { padding-bottom: 16px; }
 details.sec[open] > summary { color: var(--text); }
 .tabhelp { padding: 10px 20px 0; color: var(--muted); font-size: 13px; }
+.countline { font-size: 13px; color: var(--muted); padding: 8px 20px; border-bottom: 1px solid var(--line); }
+.countline b { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
+.countline button { font-size: 13px; }
 .fbtn.on { border-color: var(--text-2); color: var(--text); }
 .fpanel { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 12px; align-items: center; border-bottom: 1px solid var(--line); margin-top: -1px; }
 .fchips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 20px 12px; align-items: center; }
@@ -371,6 +386,8 @@ const SYS = { shooting: 'Shooting', layup: 'Layups', dunk: 'Dunking', steal: 'St
 const NO_VERSION = 'No version';
 // Datos de juego que manda el juego como campos del embed ("Completed matches: 48", "Hours in completed matches: 4.39").
 const isStatQ = (q) => /completed matches|hours in/i.test(String(q || ''));
+// "Not answered", "nothing", "no"… no dicen nada: no se usan como título ni se repiten en el resumen.
+const isEmptyAnswer = (a) => /^\s*(not answered|n\/?a|none|nothing|no|nope|nah|idk|-+|\.+)?\s*[.!]*\s*$/i.test(String(a || ''));
 const answersOf = (it) => (it.fields || []).filter((f) => !isStatQ(f.q));
 function playOf(it) {
   if (it._play !== undefined) return it._play;
@@ -408,7 +425,7 @@ function playedGroup(it) {
 const DAY = 86400000;
 
 // ---------- State ----------
-let items = [], byId = new Map(), dupCount = new Map();
+let items = [], byId = new Map(), dupCount = new Map(), themes = null;
 let me = null;
 let seen = {};
 try { seen = JSON.parse(localStorage.getItem('fb_seen') || '{}'); } catch {}
@@ -462,7 +479,8 @@ const asked = (it) => 1 + (dupCount.get(it.id) || 0);
 function headline(it) {
   if (it.title) return it.title;
   const ans = answersOf(it);
-  const text = ans.length ? (ans.find((f) => /add|feedback|frustrat/i.test(f.q)) || ans[0]).a : it.content;
+  const said = ans.filter((f) => !isEmptyAnswer(f.a));
+  const text = ans.length ? ((said.find((f) => /add|feedback|frustrat/i.test(f.q)) || said[0] || ans[0]).a) : it.content;
   // Si el texto es largo o no hay texto, se usa el título corto que puso la IA.
   if (it.ai_title && (!text || !text.trim() || text.length > 70 || text.includes('\n'))) return it.ai_title;
   return (text || (it.attachments?.length ? '(attachment only)' : '(no text)')).split('\n')[0].slice(0, 160);
@@ -470,7 +488,7 @@ function headline(it) {
 function preview(it) {
   const h = headline(it);
   let p;
-  if (answersOf(it).length) p = answersOf(it).map((f) => f.a).filter((a) => a.split('\n')[0].slice(0, 160) !== h).join(' · ');
+  if (answersOf(it).length) p = answersOf(it).map((f) => f.a).filter((a) => !isEmptyAnswer(a) && a.split('\n')[0].slice(0, 160) !== h).join(' · ');
   else p = it.title || (it.ai_title && h === it.ai_title) ? it.content : (it.content || '').split('\n').slice(1).join(' ');
   return p && p.trim() !== h.trim() ? p : '';
 }
@@ -597,6 +615,7 @@ function filtered({ tab = state.tab } = {}) {
     if (state.cat !== 'spam' && isSpam(it)) return false;
     if (state.build && buildOf(it) !== state.build) return false;
     if (state.played && playedGroup(it) !== state.played) return false;
+    if (state.ids && !state.ids.has(it.id)) return false;
     if (state.voice) {
       const v = (it.voice || {})[state.voice] || [];
       if (state.sys ? !v.includes(state.sys) : !v.length) return false;
@@ -620,7 +639,7 @@ function filtered({ tab = state.tab } = {}) {
   return list.sort(sorts[state.sort] || sorts.new);
 }
 function goAdvanced(tab, filters = {}) {
-  Object.assign(state, { mode: 'advanced', tab, q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '' }, filters);
+  Object.assign(state, { mode: 'advanced', tab, q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', ids: null, idsLabel: '' }, filters);
   render();
 }
 
@@ -684,22 +703,23 @@ function renderSimple() {
       <button class="icon-btn dl" id="exportSimple" title="Download every feedback as an Excel file (also opens in Google Sheets)">${DL_ICON}<span>Download sheet</span></button></div>
     <section class="hero">
       <div style="flex:1;min-width:220px">
-        <h1>${inbox ? `${fmt(inbox)} new ${inbox === 1 ? 'feedback' : 'feedback'} to review` : 'All caught up 🙌'}</h1>
-        <p>${fmt(thisWeek)} arrived this week${lastWeek ? ` (${deltaTxt})` : ''}.${openBugs ? ` ${fmt(openBugs)} ${openBugs === 1 ? 'bug is' : 'bugs are'} still open.` : ''}</p>
+        <h1>${fmt(thisWeek)} feedback this week</h1>
+        <p>${lastWeek ? `${deltaTxt}. ` : ''}${fmt(pool.length)} in total${openBugs ? ` · ${fmt(openBugs)} ${openBugs === 1 ? 'bug' : 'bugs'} still open` : ''}.</p>
       </div>
-      ${inbox ? '<button class="btn-lg" data-go="inbox">Start reviewing →</button>' : '<button class="btn-lg ghost" data-go="all">Browse all feedback →</button>'}
+      <button class="btn-lg" data-go="week">Read this week’s feedback →</button>
     </section>
     <div class="tiles three">
-      <div class="tile" data-go="all"><span class="label">New this week</span><span class="value">${fmt(thisWeek)}</span><span class="sub">${deltaTxt}</span>
-        <span class="go"><button class="link-btn" data-go="all">See latest →</button></span></div>
+      <div class="tile" data-go="inbox"><span class="label">Not reviewed yet</span><span class="value">${fmt(inbox)}</span><span class="sub">${inbox ? 'new feedback nobody marked' : 'all caught up 🙌'}</span>
+        <span class="go"><button class="link-btn" data-go="inbox">Start reviewing →</button></span></div>
       <div class="tile" data-go="bugs"><span class="label">Open bugs</span><span class="value">${fmt(openBugs)}</span><span class="sub">not fixed yet</span>
         <span class="go"><button class="link-btn" data-go="bugs">See bugs →</button></span></div>
       <div class="tile" data-go="talk"><span class="label">Team chats</span><span class="value">${fmt(talkN)}</span><span class="sub">${unreadN ? `<span class="trend-up">${fmt(unreadN)} with new comments</span>` : 'nothing new'}</span>
         <span class="go"><button class="link-btn" data-go="talk">See conversations →</button></span></div>
     </div>
+    ${themesCard()}
     ${voiceCard}
     <div class="cards">
-      <div class="card"><div class="card-h"><h2>Most requested</h2><span class="muted small">still open</span><div class="spacer"></div><button class="link-btn" data-go="top">See all</button></div>
+      <div class="card"><div class="card-h"><h2>Most reactions on Discord</h2><span class="muted small">still open</span><div class="spacer"></div><button class="link-btn" data-go="top">See all</button></div>
         <div class="list-simple">${top.slice(0, 5).map(qrow).join('') || '<div class="empty">Nothing open.</div>'}</div></div>
       <div class="card"><div class="card-h"><h2>What players talk about</h2><span class="muted small">last 30 days</span></div>
         ${cats.length ? hbars(cats.slice(0, 6), { attr: 'data-cat' }) : '<div class="empty">No feedback in the last 30 days.</div>'}</div>
@@ -719,6 +739,21 @@ function renderSimple() {
 }
 let drawDays = () => {};
 
+// ---------- This week's topics (la IA agrupa los últimos 7 días) ----------
+const THEME_KIND = { problem: ['Problems', 'var(--s2)'], request: ['Requests', 'var(--s1)'], praise: ['What they like', 'var(--s3)'] };
+function themesCard() {
+  const t = themes && Array.isArray(themes.themes) ? themes : null;
+  const foot = `<div class="themes-foot">${t ? `<span>The AI grouped ${fmt(t.total)} feedback from the last 7 days · updated ${ago(t.at)} · click a topic to read them</span>` : '<span>The AI groups the last 7 days twice a day.</span>'}<button class="link-btn" id="themesNow">Update now</button></div>`;
+  if (!t || !t.themes.length) return `<div class="card themes-card"><div class="card-h"><h2>This week’s topics</h2></div><div class="empty">Not ready yet. The first list shows up within a few minutes after the AI reads the new feedback.</div>${foot}</div>`;
+  const max = Math.max(1, ...t.themes.map((x) => x.items.length));
+  const col = (k) => {
+    const rows = t.themes.filter((x) => x.kind === k).slice(0, 7);
+    return `<div><h3><i style="background:${THEME_KIND[k][1]}"></i>${THEME_KIND[k][0]}</h3>${rows.map((x) => `<button class="theme" data-theme="${t.themes.indexOf(x)}" title="${esc(x.name)}: ${x.items.length} feedback"><span class="tn">${esc(x.name)}</span><span class="tb" style="width:${Math.max(4, (x.items.length / max) * 100)}%;background:${THEME_KIND[k][1]}"></span><span class="tc">${fmt(x.items.length)}</span></button>`).join('') || '<div class="muted small" style="padding:7px 0;border-top:1px solid var(--line)">Nothing this week.</div>'}</div>`;
+  };
+  return `<div class="card themes-card"><div class="card-h"><h2>This week’s topics</h2><span class="muted small">what players brought up the most</span></div>
+    <div class="themes">${['problem', 'request', 'praise'].map(col).join('')}</div>${foot}</div>`;
+}
+
 // ---------- Advanced mode ----------
 const TABS = [['inbox', 'To review'], ['all', 'All feedback'], ['weekly', 'Weekly review'], ['insights', 'Charts']];
 const TAB_HELP = {
@@ -732,7 +767,7 @@ function renderAdvanced() {
   const inboxN = real(items).filter((i) => i.status === 'new' && !i.duplicate_of).length;
   const app = $('#app');
   app.innerHTML = `<div class="adv">
-    <nav class="subnav">${TABS.map(([k, l]) => `<button class="${state.tab === k ? 'on' : ''}" data-tab="${k}">${l}${k === 'inbox' ? `<span class="n">${fmt(inboxN)}</span>` : ''}</button>`).join('')}</nav>
+    <nav class="subnav">${TABS.map(([k, l]) => `<button class="${state.tab === k ? 'on' : ''}" data-tab="${k}">${l}${k === 'inbox' ? `<span class="n">${fmt(inboxN)}</span>` : k === 'all' ? `<span class="n" title="Every feedback received">${fmt(items.length)}</span>` : ''}</button>`).join('')}</nav>
     ${TAB_HELP[state.tab] ? `<div class="tabhelp">${TAB_HELP[state.tab]}</div>` : ''}
     <div id="advBody"></div></div>`;
   if (state.tab === 'insights') return renderInsights();
@@ -740,14 +775,14 @@ function renderAdvanced() {
   if (state.tab === 'liked') return renderLiked();
   renderToolbarAndList();
 }
-const FILTER_LABEL = { src: 'Source', status: 'Status', sys: 'Game system', build: 'Version', voice: 'Answer', played: 'Played' };
+const FILTER_LABEL = { ids: 'Topic', src: 'Source', status: 'Status', sys: 'Game system', build: 'Version', voice: 'Answer', played: 'Played' };
 function filterValue(k) {
   const v = state[k];
-  if (k === 'voice') return VOICE[v]; if (k === 'src') return SRC[v]; if (k === 'status') return STATUS[v]; if (k === 'sys') return SYS[v]; if (k === 'played') return PLAYED[v];
+  if (k === 'voice') return VOICE[v]; if (k === 'src') return SRC[v]; if (k === 'status') return STATUS[v]; if (k === 'sys') return SYS[v]; if (k === 'played') return PLAYED[v]; if (k === 'ids') return state.idsLabel;
   if (k === 'build') return v === NO_VERSION ? v : 'v' + v; return v;
 }
 function toolbar() {
-  const hidden = ['voice', 'src', 'status', 'sys', 'build', 'played'].filter((k) => state[k] && !(k === 'status' && state.tab === 'inbox'));
+  const hidden = ['ids', 'voice', 'src', 'status', 'sys', 'build', 'played'].filter((k) => state[k] && !(k === 'status' && state.tab === 'inbox'));
   const nHidden = hidden.length + (state.dups && state.tab === 'all' ? 1 : 0);
   const anyFilter = state.q || state.cat || nHidden;
   return `<div class="toolbar">
@@ -785,7 +820,9 @@ function renderToolbarAndList() {
     return;
   }
   current = filtered();
-  body.innerHTML = toolbar() + `<div class="work"><div class="list" id="list"></div><div class="detail" id="detail"></div></div>`;
+  const oldNew = state.tab === 'inbox' ? items.filter((i) => i.status === 'new' && Date.now() - new Date(i.created_at) >= 7 * DAY).length : 0;
+  const catchUp = oldNew ? `<div class="catchup"><span><b>${fmt(oldNew)}</b> of these are more than a week old. Start fresh: mark them as reviewed and keep only this week here. You can still find all of them in All feedback.</span><button class="btn" id="catchUp">Mark ${fmt(oldNew)} as reviewed</button></div>` : '';
+  body.innerHTML = catchUp + toolbar() + countLine() + `<div class="work"><div class="list" id="list"></div><div class="detail" id="detail"></div></div>`;
   const fs = $('#fSort'); if (fs) fs.value = state.sort;
   $('#list').innerHTML = current.length ? current.map(rowHtml).join('')
     : (state.tab === 'inbox' && !state.q && !state.src && !state.cat && !state.build ? '<div class="empty"><b>All caught up 🎉</b>Everything new has been reviewed.</div>' : '<div class="empty"><b>No results</b>Try clearing some filters.</div>');
@@ -795,6 +832,18 @@ function renderToolbarAndList() {
     <div class="kbd-hint">Keyboard: <kbd>J</kbd> <kbd>K</kbd> move · <kbd>A</kbd> reviewed · <kbd>S</kbd> spam · <kbd>C</kbd> comment · <kbd>/</kbd> search</div></div>`;
   fitWork();
   renderBulk();
+}
+// Cuántos se ven y cuántos hay en total (y qué quedó afuera).
+function countLine() {
+  const total = items.length;
+  const spam = state.cat === 'spam' ? 0 : items.filter(isSpam).length;
+  const dups = state.dups ? 0 : items.filter((i) => i.duplicate_of && !isSpam(i)).length;
+  const parts = [];
+  if (dups && state.tab === 'all') parts.push(`<button class="link-btn" data-showdups="1" title="Show them in the list">${fmt(dups)} duplicates grouped</button>`);
+  if (spam) parts.push(`<button class="link-btn" data-go="spam">${fmt(spam)} spam hidden</button>`);
+  const filteredOut = total - current.length - (state.tab === 'all' ? dups : 0) - spam;
+  if (state.tab === 'all' && filteredOut > 0) parts.push(`${fmt(filteredOut)} filtered out`);
+  return `<div class="countline">Showing <b>${fmt(current.length)}</b> of <b>${fmt(total)}</b> feedback in total${parts.length ? ' · ' + parts.join(' · ') : ''}</div>`;
 }
 // La lista ocupa justo el alto que queda en pantalla.
 function fitWork() {
@@ -1208,6 +1257,19 @@ document.addEventListener('click', async (e) => {
     if (k === 'weekly') goAdvanced('weekly');
     if (k === 'talk') goAdvanced('all', { sort: 'talk' });
     if (k === 'spam') goAdvanced('all', { cat: 'spam', build: state.sBuild });
+    if (k === 'week') goAdvanced('all', { sort: 'new', q: '', ids: new Set(items.filter((i) => Date.now() - new Date(i.created_at) < 7 * DAY).map((i) => i.id)), idsLabel: 'last 7 days' });
+    return;
+  }
+  const th = t.closest('[data-theme]'); if (th && themes) { const x = themes.themes[+th.dataset.theme]; if (x) goAdvanced('all', { ids: new Set(x.items), idsLabel: x.name }); return; }
+  if (t.id === 'themesNow') {
+    t.disabled = true; t.textContent = 'The AI is reading… (up to a minute)';
+    try { themes = await call('/api/themes', { method: 'POST', body: '{}' }); toast('Topics updated'); } catch (err) { toast("Couldn't update: " + err.message); }
+    render(); return;
+  }
+  if (t.id === 'catchUp') {
+    if (!t.dataset.sure) { t.dataset.sure = '1'; t.textContent = 'Sure? Click again'; return; }
+    t.disabled = true;
+    try { const r = await call('/api/mark-seen', { method: 'POST', body: JSON.stringify({ before: new Date(Date.now() - 7 * DAY).toISOString() }) }); toast(`Marked ${fmt(r.count)} as reviewed`); await load(); } catch (err) { toast('Error: ' + err.message); t.disabled = false; }
     return;
   }
   const catBar = t.closest('[data-cat]'); if (catBar) { goAdvanced('all', { cat: catBar.dataset.cat, build: state.sBuild }); return; }
@@ -1230,8 +1292,9 @@ document.addEventListener('click', async (e) => {
   }
   if (t.id === 'dismissWelcome') { state.welcomed = true; render(); return; }
   if (t.closest('#fToggle')) { state.fOpen = !state.fOpen; render(); return; }
-  const unf = t.closest('[data-unf]'); if (unf) { state[unf.dataset.unf] = unf.dataset.unf === 'dups' ? false : ''; render(); return; }
-  if (t.id === 'clearF') { Object.assign(state, { q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', dups: false }); render(); return; }
+  const unf = t.closest('[data-unf]'); if (unf) { const k = unf.dataset.unf; state[k] = k === 'dups' ? false : k === 'ids' ? null : ''; render(); return; }
+  if (t.closest('[data-showdups]')) { state.dups = true; render(); return; }
+  if (t.id === 'clearF') { Object.assign(state, { q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', ids: null, idsLabel: '', dups: false }); render(); return; }
   const id = state.sel;
   const sb = t.closest('[data-status]');
   if (sb && id) { await patch(id, { status: sb.dataset.status }, `Marked as ${STATUS[sb.dataset.status]}`); refresh(id); return; }
@@ -1348,7 +1411,8 @@ addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout((
 
 // ---------- Load ----------
 async function load() {
-  const [info, list] = await Promise.all([call('/api/me'), call('/api/items')]);
+  const [info, list, th] = await Promise.all([call('/api/me'), call('/api/items'), call('/api/themes').catch(() => null)]);
+  themes = th;
   items = list; tokCache.clear(); rebuild();
   me = info.user;
   const av = $('#avatar');

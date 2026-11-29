@@ -153,3 +153,22 @@ El 8-nov la app pasó el límite diario gratis de D1 (5 millones de filas leída
 - La reparación de message.txt corre una vez por hora.
 - La página se recarga sola cada 10 min (antes 2).
 - `migrations/0005_indexes.sql` agrega índices (correr cuando D1 vuelva a aceptar lecturas).
+
+## Temas de la semana (nov 2026)
+
+El inicio ya no abre con "N to review" (casi nadie marca estados). Ahora muestra cuántos llegaron esta semana y la tarjeta "This week's topics": la IA lee lo de los últimos 7 días (hasta 300, sin spam), propone temas con nombre y después, en tandas de 50, dice a qué tema va cada feedback (unas 7 llamadas, de a una por corrida), separados en Problems / Requests / What they like, con cuántos feedbacks hay en cada uno. Tocar un tema abre esos feedbacks. Se rehace sola dos veces por día (cuando no queda nada nuevo por leer) y con "Update now" (como mucho cada 30 min, para cuidar la cuota de IA). Se guarda en `cursors` (clave `themes_v1`); no necesita migración.
+
+"Most requested" pasó a llamarse "Most reactions on Discord" (las encuestas del juego no tienen reacciones). En "To review" hay un botón para marcar como "Reviewed" todo lo nuevo de hace más de una semana (queda anotado en el historial de cada uno).
+
+```
+npx wrangler deploy
+```
+
+## Entrar con usuario y clave (opcional)
+
+Para quien no quiere entrar con Discord. Las cuentas van en un secreto (nunca en el código), una por persona, separadas por coma:
+
+```
+npx wrangler secret put TEAM_LOGINS
+```
+y pegar algo como `callum:una-clave-larga,otra:otra-clave`. Para agregar o quitar a alguien se vuelve a correr el mismo comando con la lista entera. Mientras el secreto no exista, el login muestra solo Discord. Tras 8 claves malas seguidas, ese usuario queda bloqueado 15 minutos.
