@@ -10,14 +10,15 @@ const SURE = ['dunk', 'layup', 'steal', 'dribble', 'stamina', 'shooting', 'camer
 // Se puede cambiar con la variable AI_MODEL (wrangler.toml).
 const DEFAULT_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const TOPICS = [...Object.keys(CATEGORIES), 'praise', 'other', 'spam'];
-export const MOODS = ['positive', 'mixed', 'negative', 'neutral'];
+export const MOODS = ['positive', 'mostly_positive', 'mostly_negative', 'negative', 'neutral'];
 // Reglas del ánimo (sentimiento): se usan en el prompt principal y en el relleno del histórico.
-const MOOD_RULES = `mood: how the player feels about the game OVERALL, exactly one of positive, mixed, negative, neutral.
+const MOOD_RULES = `mood: how the player feels about the game OVERALL, exactly one of positive, mostly_positive, mostly_negative, negative, neutral.
 - positive: they enjoy the game. A small suggestion or a minor complaint next to clear enjoyment is still positive ("fun game, add more maps").
 - negative: frustrated, disappointed, angry, bored or quitting, or the complaints clearly outweigh anything good.
-- mixed: real praise AND a real complaint of similar weight.
+- mostly_positive: real praise AND a real complaint, but overall they like it (the good part is stronger, warmer or comes first; the complaint is about one thing).
+- mostly_negative: real praise AND a real complaint, but overall the complaint weighs more (it is strong, about several things, or the praise is short and dry like "the match" or "dunks").
 - neutral: no feeling shown: a plain bug report, a plain request, a question, or spam.
-The in-game survey ALWAYS asks for something they enjoyed AND something frustrating, so answering both is NOT automatically mixed: judge the tone and how strong each part is. "Not answered", "nothing" or "no" to the frustrating question is a good sign. Reporting a bug calmly is neutral, not negative.`;
+The in-game survey ALWAYS asks for something they enjoyed AND something frustrating, so answering both is NOT automatically mostly_positive or mostly_negative: judge the tone and how strong each part is. "Not answered", "nothing" or "no" to the frustrating question is a good sign. Reporting a bug calmly is neutral, not negative.`;
 const SYSTEM_HELP = {
   shooting: 'shooting, throwing, shot meter, aiming',
   layup: 'layups',
@@ -78,8 +79,9 @@ Examples:
 "let us dunk without a teammate" -> {"title":"Wants solo dunks","topic":"idea","systems":["dunk","bots"],"mood":"neutral","spam":false}
 "shooting from far is way too easy" -> {"title":"Long shots too easy","topic":"balance","systems":["shooting"],"mood":"neutral","spam":false}
 "i didnt understand how to play at first" -> {"title":"Hard to learn how to play","topic":"gameplay","systems":["tutorial"],"mood":"neutral","spam":false}
-"What did you enjoy most?: BAMSKETBALL / Was anything frustrating or confusing?: layups were not explained / If you could add one thing?: diving" -> {"title":"Layups not explained, wants diving","topic":"gameplay","systems":["layup","tutorial","movement"],"voice":{"love":[],"pain":["layup","tutorial"],"want":["movement"]},"mood":"positive","spam":false}
+"What did you enjoy most?: BAMSKETBALL / Was anything frustrating or confusing?: layups were not explained / If you could add one thing?: diving" -> {"title":"Layups not explained, wants diving","topic":"gameplay","systems":["layup","tutorial","movement"],"voice":{"love":[],"pain":["layup","tutorial"],"want":["movement"]},"mood":"mostly_positive","spam":false}
 "What did you enjoy most?: nothing, the game is broken / Was anything frustrating or confusing?: everything, lag and i fall through the floor" -> {"title":"Lag and falling through floor","topic":"bug","systems":["network"],"voice":{"love":[],"pain":["network"],"want":[]},"mood":"negative","spam":false}
+"What did you enjoy most?: dunk super cool / Was anything frustrating or confusing?: you understand nothing about dribbling when someone is on you, and shot power is not precise" -> {"title":"Dribbling and shot power unclear","topic":"gameplay","systems":["dribble","shooting"],"voice":{"love":["dunk"],"pain":["dribble","shooting"],"want":[]},"mood":"mostly_negative","spam":false}
 "fun game" -> {"title":"Fun game","topic":"praise","systems":[],"voice":{},"mood":"positive","spam":false}`;
 
 export function itemText(it) {
@@ -115,7 +117,7 @@ export function parseAnswer(raw) {
 }
 
 export function normMood(m) {
-  m = String(m || '').toLowerCase().trim();
+  m = String(m || '').toLowerCase().trim().replace(/[\s-]+/g, '_');
   return MOODS.includes(m) ? m : null;
 }
 
@@ -205,7 +207,7 @@ export async function relabelOnce(env) {
 // Manda varios por llamada (el prompt corto se paga una sola vez) y escribe todo junto.
 const BACKFILL_PROMPT = `You read player feedback for DUNK, an online 3v3 arcade basketball game, and say how each player feels.
 ${MOOD_RULES}
-You get several numbered feedbacks separated by "=====". Reply with ONLY a JSON object mapping each number to its mood, like {"1":"positive","2":"neutral"}.`;
+You get several numbered feedbacks separated by "=====". Reply with ONLY a JSON object mapping each number to its mood, like {"1":"positive","2":"mostly_negative","3":"neutral"}.`;
 export async function backfillMood(env, calls = 1, per = 12) {
   if (!env.AI || calls <= 0) return null;
   let done = 0;
