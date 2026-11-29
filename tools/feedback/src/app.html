@@ -374,6 +374,8 @@ const SYS = { shooting: 'Shooting', layup: 'Layups', dunk: 'Dunking', steal: 'St
 const NO_VERSION = 'No version';
 // Datos de juego que manda el juego como campos del embed ("Completed matches: 48", "Hours in completed matches: 4.39").
 const isStatQ = (q) => /completed matches|hours in/i.test(String(q || ''));
+// "Not answered", "nothing", "no"… no dicen nada: no se usan como título ni se repiten en el resumen.
+const isEmptyAnswer = (a) => /^\s*(not answered|n\/?a|none|nothing|no|nope|nah|idk|-+|\.+)?\s*[.!]*\s*$/i.test(String(a || ''));
 const answersOf = (it) => (it.fields || []).filter((f) => !isStatQ(f.q));
 function playOf(it) {
   if (it._play !== undefined) return it._play;
@@ -465,7 +467,8 @@ const asked = (it) => 1 + (dupCount.get(it.id) || 0);
 function headline(it) {
   if (it.title) return it.title;
   const ans = answersOf(it);
-  const text = ans.length ? (ans.find((f) => /add|feedback|frustrat/i.test(f.q)) || ans[0]).a : it.content;
+  const said = ans.filter((f) => !isEmptyAnswer(f.a));
+  const text = ans.length ? ((said.find((f) => /add|feedback|frustrat/i.test(f.q)) || said[0] || ans[0]).a) : it.content;
   // Si el texto es largo o no hay texto, se usa el título corto que puso la IA.
   if (it.ai_title && (!text || !text.trim() || text.length > 70 || text.includes('\n'))) return it.ai_title;
   return (text || (it.attachments?.length ? '(attachment only)' : '(no text)')).split('\n')[0].slice(0, 160);
@@ -473,7 +476,7 @@ function headline(it) {
 function preview(it) {
   const h = headline(it);
   let p;
-  if (answersOf(it).length) p = answersOf(it).map((f) => f.a).filter((a) => a.split('\n')[0].slice(0, 160) !== h).join(' · ');
+  if (answersOf(it).length) p = answersOf(it).map((f) => f.a).filter((a) => !isEmptyAnswer(a) && a.split('\n')[0].slice(0, 160) !== h).join(' · ');
   else p = it.title || (it.ai_title && h === it.ai_title) ? it.content : (it.content || '').split('\n').slice(1).join(' ');
   return p && p.trim() !== h.trim() ? p : '';
 }
