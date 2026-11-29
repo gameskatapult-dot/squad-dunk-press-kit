@@ -1,5 +1,5 @@
 import APP_HTML from './app.html';
-import { currentUser, login, callback, logout, page } from './auth.js';
+import { currentUser, login, callback, logout, page, passwordLogin, hasTeamLogins } from './auth.js';
 import { syncAll, fetchThreadMessages, BUDGET } from './sync.js';
 import { classifyPending, relabelOnce, themesStep, buildThemesNow, getThemes } from './ai.js';
 import { guessCategory, SYSTEMS } from './parse.js';
@@ -213,11 +213,12 @@ export default {
     if (path === '/auth/login') return login(req, env);
     if (path === '/auth/callback') return callback(req, env);
     if (path === '/auth/logout') return logout();
+    if (path === '/auth/password') return passwordLogin(req, env);
 
     const user = await currentUser(req, env);
     if (!user) {
       if (path.startsWith('/api/')) return json({ error: 'login' }, 401);
-      return page('Internal team dashboard. Sign in with your Discord account.');
+      return page('Internal team dashboard. Sign in with your Discord account.', 200, { passwords: hasTeamLogins(env) });
     }
     if (path.startsWith('/api/')) {
       try {

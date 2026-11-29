@@ -104,11 +104,53 @@ export async function callback(req, env) {
   return new Response(null, { status: 302, headers });
 }
 
+// Usuario y clave para quien no quiere entrar con Discord.
+// Las cuentas van en el secreto TEAM_LOGINS ("nombre:clave,nombre2:clave2"), nunca en el código.
+// Tras 8 intentos fallidos, ese usuario queda bloqueado 15 minutos.
+function teamLogins(env) {
+  const out = new Map();
+  for (const pair of String(env.TEAM_LOGINS || '').split(',')) {
+    const i = pair.indexOf(':');
+    if (i > 0) out.set(pair.slice(0, i).trim().toLowerCase(), pair.slice(i + 1).trim());
+  }
+  return out;
+}
+export const hasTeamLogins = (env) => teamLogins(env).size > 0;
+async function sameText(a, b) {
+  const [x, y] = await Promise.all([a, b].map((t) => crypto.subtle.digest('SHA-256', enc.encode(String(t)))));
+  const u = new Uint8Array(x), v = new Uint8Array(y);
+  let d = 0; for (let i = 0; i < u.length; i++) d |= u[i] ^ v[i];
+  return d === 0;
+}
+export async function passwordLogin(req, env) {
+  const opts = { passwords: hasTeamLogins(env) };
+  if (req.method !== 'POST' || !opts.passwords) return page('Sign in with your Discord account.', 400, opts);
+  const form = await req.formData();
+  const name = String(form.get('user') || '').trim().toLowerCase().slice(0, 40);
+  const pass = String(form.get('pass') || '');
+  const key = `pwfail:${name}`;
+  const fail = await env.DB.prepare('SELECT value FROM cursors WHERE key = ?').bind(key).first();
+  let f = { n: 0, until: 0 };
+  try { if (fail) f = JSON.parse(fail.value); } catch {}
+  if (f.until > Date.now()) return page('Too many wrong tries. Wait 15 minutes and try again.', 429, opts);
+  const logins = teamLogins(env);
+  const ok = logins.has(name) && pass && (await sameText(pass, logins.get(name)));
+  if (!ok) {
+    f.n = (f.n || 0) + 1;
+    if (f.n >= 8) f = { n: 0, until: Date.now() + 15 * 60 * 1000 };
+    await env.DB.prepare('INSERT INTO cursors (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').bind(key, JSON.stringify(f)).run();
+    return page('Wrong username or password.', 401, opts);
+  }
+  if (fail) await env.DB.prepare('DELETE FROM cursors WHERE key = ?').bind(key).run();
+  const session = await sign({ id: `pw:${name}`, name: name.charAt(0).toUpperCase() + name.slice(1), avatar: null, exp: Date.now() + SESSION_HOURS * 3600 * 1000 }, env.SESSION_SECRET);
+  return new Response(null, { status: 302, headers: { Location: '/', 'Set-Cookie': setCookie('fb_session', session, SESSION_HOURS * 3600) } });
+}
+
 export function logout() {
   return new Response(null, { status: 302, headers: { Location: '/', 'Set-Cookie': setCookie('fb_session', '', 0) } });
 }
 
-export function page(msg, status = 200) {
+export function page(msg, status = 200, { passwords = false } = {}) {
   const html = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>DUNK Feedback</title>
 <style>
@@ -118,10 +160,15 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 28px;max-width:400px;margin:16px;text-align:center}
 h1{font-size:22px;margin:0 0 6px}h1 b{color:#eb6834}p{color:var(--muted);margin:0 0 20px}
 a{display:inline-flex;gap:8px;align-items:center;background:#5865f2;color:#fff;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:600}
+.pw{margin:16px 0 0;text-align:left}.pw summary{cursor:pointer;color:var(--muted);font-size:13.5px;text-align:center;list-style:none}.pw summary::-webkit-details-marker{display:none}.pw summary:hover{color:var(--text)}
+.pw form{display:grid;gap:8px;margin-top:12px}.pw input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+.pw button{font:inherit;font-weight:600;padding:10px;border:0;border-radius:10px;background:#eb6834;color:#fff;cursor:pointer}
 .safe{margin:22px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-align:left;font-size:13px;color:var(--muted)}
 .safe b{color:var(--text);display:block;margin-bottom:6px;font-size:13.5px}.safe ul{margin:0;padding-left:18px}.safe li{margin:3px 0}
 </style>
 <div class="card"><h1><b>DUNK</b> Feedback</h1><p>${msg}</p><a href="/auth/login">Sign in with Discord</a>
+${passwords ? `<details class="pw"${status === 401 || status === 429 ? ' open' : ''}><summary>Or sign in with a username and password</summary>
+<form method="post" action="/auth/password"><input name="user" placeholder="Username" autocomplete="username" required><input name="pass" type="password" placeholder="Password" autocomplete="current-password" required><button type="submit">Sign in</button></form></details>` : ''}
 <div class="safe"><b>🔒 Why Discord, and is it safe?</b><ul>
 <li>Discord only tells us your <b style="display:inline;margin:0">username, avatar and roles</b> in the DUNK server, to check you're on the team.</li>
 <li>We can't see your password, your messages, your DMs or your other servers, and we can't post as you.</li>

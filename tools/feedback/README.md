@@ -163,3 +163,12 @@ El inicio ya no abre con "N to review" (casi nadie marca estados). Ahora muestra
 ```
 npx wrangler deploy
 ```
+
+## Entrar con usuario y clave (opcional)
+
+Para quien no quiere entrar con Discord. Las cuentas van en un secreto (nunca en el código), una por persona, separadas por coma:
+
+```
+npx wrangler secret put TEAM_LOGINS
+```
+y pegar algo como `callum:una-clave-larga,otra:otra-clave`. Para agregar o quitar a alguien se vuelve a correr el mismo comando con la lista entera. Mientras el secreto no exista, el login muestra solo Discord. Tras 8 claves malas seguidas, ese usuario queda bloqueado 15 minutos.
