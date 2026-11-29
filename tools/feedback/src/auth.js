@@ -115,10 +115,16 @@ export function page(msg, status = 200) {
 :root{--bg:#f6f5f2;--card:#fff;--text:#1b1b1a;--muted:#6b6a65;--line:#e4e2dc}
 @media (prefers-color-scheme:dark){:root{--bg:#121211;--card:#1a1a19;--text:#f0efec;--muted:#a3a29b;--line:#2c2c2a}}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 28px;max-width:360px;margin:16px;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 28px;max-width:400px;margin:16px;text-align:center}
 h1{font-size:22px;margin:0 0 6px}h1 b{color:#eb6834}p{color:var(--muted);margin:0 0 20px}
 a{display:inline-flex;gap:8px;align-items:center;background:#5865f2;color:#fff;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:600}
+.safe{margin:22px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-align:left;font-size:13px;color:var(--muted)}
+.safe b{color:var(--text);display:block;margin-bottom:6px;font-size:13.5px}.safe ul{margin:0;padding-left:18px}.safe li{margin:3px 0}
 </style>
-<div class="card"><h1><b>DUNK</b> Feedback</h1><p>${msg}</p><a href="/auth/login">Sign in with Discord</a></div>`;
+<div class="card"><h1><b>DUNK</b> Feedback</h1><p>${msg}</p><a href="/auth/login">Sign in with Discord</a>
+<div class="safe"><b>🔒 Why Discord, and is it safe?</b><ul>
+<li>Discord only tells us your <b style="display:inline;margin:0">username, avatar and roles</b> in the DUNK server, to check you're on the team.</li>
+<li>We can't see your password, your messages, your DMs or your other servers, and we can't post as you.</li>
+<li>You can remove access anytime: Discord › User Settings › Authorized Apps.</li></ul></div></div>`;
   return new Response(html, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' } });
 }
