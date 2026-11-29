@@ -218,7 +218,7 @@ export default {
     const user = await currentUser(req, env);
     if (!user) {
       if (path.startsWith('/api/')) return json({ error: 'login' }, 401);
-      return page('Internal team dashboard. Sign in with your Discord account.', 200, { passwords: hasTeamLogins(env) });
+      return page('Sign in to see player feedback.', 200, { passwords: hasTeamLogins(env) });
     }
     if (path.startsWith('/api/')) {
       try {
