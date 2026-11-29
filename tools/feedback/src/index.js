@@ -1,7 +1,7 @@
 import APP_HTML from './app.html';
 import { currentUser, login, callback, logout, page } from './auth.js';
 import { syncAll, fetchThreadMessages, BUDGET } from './sync.js';
-import { classifyPending, relabelOnce, backfillMood, MOODS } from './ai.js';
+import { classifyPending, relabelOnce } from './ai.js';
 import { guessCategory, SYSTEMS } from './parse.js';
 
 const STATUSES = ['new', 'reviewed', 'planned', 'in_progress', 'fixed', 'wontfix'];
@@ -55,10 +55,6 @@ async function updateItem(env, id, body, user) {
       log.push([added.length ? `added tag ${added.join(', ')}` : '', removed.length ? `removed tag ${removed.join(', ')}` : ''].filter(Boolean).join(' and '));
     }
   }
-  // Ánimo corregido por el equipo (la IA solo llena los vacíos, así que no lo vuelve a pisar).
-  if (body.sentiment !== undefined && (body.sentiment === null || MOODS.includes(body.sentiment)) && body.sentiment !== cur.sentiment) {
-    sets.push('sentiment = ?'); vals.push(body.sentiment); log.push(`set mood to ${body.sentiment || 'none'}`);
-  }
   if (typeof body.notes === 'string' && body.notes !== (cur.notes || '')) {
     sets.push('notes = ?'); vals.push(body.notes.slice(0, 5000)); log.push('edited the notes');
   }
@@ -102,7 +98,7 @@ async function api(req, env, user, path) {
   if (path === '/api/items' && method === 'GET') {
     const rows = await env.DB.prepare(
       `SELECT id, source, url, author_name, title, content, fields, attachments, forum_tags, build, context, mode, reactions, replies,
-       created_at, status, category, auto_category, systems, systems_by_team, liked, voice, sentiment, ai_at, ai_title, priority, tags, notes, duplicate_of, updated_at, updated_by,
+       created_at, status, category, auto_category, systems, systems_by_team, liked, voice, ai_at, ai_title, priority, tags, notes, duplicate_of, updated_at, updated_by,
        (SELECT COUNT(*) FROM team_messages t WHERE t.item_id = items.id) AS team_count,
        (SELECT MAX(created_at) FROM team_messages t WHERE t.item_id = items.id) AS team_last
        FROM items ORDER BY created_at DESC`,
@@ -180,10 +176,6 @@ async function runSync(env) {
   const report = await syncAll(env);
   try { const r = await relabelOnce(env); if (r) report.relabel = r; } catch (e) { report.relabel = { error: String(e.message || e) }; }
   try { report.ai = await classifyPending(env, Math.min(15, 46 - (report.calls || BUDGET))); } catch (e) { report.ai = { error: String(e.message || e) }; }
-  // Con lo nuevo ya leído, rellena el ánimo del histórico de a poco (1 llamada a la IA cada 5 minutos).
-  if (report.ai && !report.ai.error && report.ai.left === 0 && (report.ai.classified || 0) < 10) {
-    try { const r = await backfillMood(env, 1); if (r && (r.filled || r.error)) report.mood = r; } catch (e) { report.mood = { error: String(e.message || e) }; }
-  }
   return report;
 }
 
