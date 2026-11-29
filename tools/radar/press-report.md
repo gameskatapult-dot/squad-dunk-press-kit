@@ -1,6 +1,6 @@
-# Prensa DUNK — 2026-11-28
+# Prensa DUNK — 2026-11-29
 
-40 artículos · 28 en el sitio · 11 idiomas
+41 artículos · 28 en el sitio · 11 idiomas
 
 ## Para revisar
 
@@ -8,6 +8,7 @@
 |---|---|---|---|---|---|---|
 | 2026-11-26 | Vandal | [GTA 6: Todas las misiones de Dunk](https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos/misiones-de-dunk) | es | DUNK + basket + juego | revisar | `d15248f4ff` |
 | 2026-11-26 | ゲームハック | [オトメイト新作「MIX DUNK -KING OF BASKETBALL-」本日発売！](https://gamehack.jp/387869/) | ja | DUNK + basket + juego | revisar | `e8762a170b` |
+| 2026-11-26 | GameWith | [『MIX DUNK -KING OF BASKETBALL-』のゲーム紹介【最新情報まとめ】 - ゲームウィズ](https://gamewith.jp/gamedb/15974) | ja | DUNK + basket + juego | revisar | `6aa1848963` |
 | 2026-11-24 | note | ["SLAM DUNK" Hanamichi Sakuragi: A Genius at Turning Things into Passions? - To Nationals i](https://note.com/firm_murre4709/n/n4731b6c1ac78?hl=en) | ja | DUNK + basket + juego | revisar | `eba96523a5` |
 | 2026-11-23 | Project N | [Notas da Famitsu: MIX DUNK e Taxi Chaos 2 no Switch](https://projectn.com.br/notas-famitsu-mix-dunk-taxi-chaos-2-21-novembro/) | pt | DUNK + basket + juego | revisar | `84ad6f872e` |
 | 2026-11-21 | selecta bisso | [DUNK-SPIEL: Toulouse verwandelt Basketball im Grand Palais des Sports in ein wahres Spekta](https://selectabisso.com/de/Dunk-Game-Toulouse-verwandelt-Basketball-im-Grand-Palais-des-Sports-in-eine-wahre-Show./) | de | DUNK + basket + juego | revisar | `2221d61c8a` |
