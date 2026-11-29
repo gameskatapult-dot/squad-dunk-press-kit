@@ -10,6 +10,14 @@ const SURE = ['dunk', 'layup', 'steal', 'dribble', 'stamina', 'shooting', 'camer
 // Se puede cambiar con la variable AI_MODEL (wrangler.toml).
 const DEFAULT_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const TOPICS = [...Object.keys(CATEGORIES), 'praise', 'other', 'spam'];
+export const MOODS = ['positive', 'mixed', 'negative', 'neutral'];
+// Reglas del ánimo (sentimiento): se usan en el prompt principal y en el relleno del histórico.
+const MOOD_RULES = `mood: how the player feels about the game OVERALL, exactly one of positive, mixed, negative, neutral.
+- positive: they enjoy the game. A small suggestion or a minor complaint next to clear enjoyment is still positive ("fun game, add more maps").
+- negative: frustrated, disappointed, angry, bored or quitting, or the complaints clearly outweigh anything good.
+- mixed: real praise AND a real complaint of similar weight.
+- neutral: no feeling shown: a plain bug report, a plain request, a question, or spam.
+The in-game survey ALWAYS asks for something they enjoyed AND something frustrating, so answering both is NOT automatically mixed: judge the tone and how strong each part is. "Not answered", "nothing" or "no" to the frustrating question is a good sign. Reporting a bug calmly is neutral, not negative.`;
 const SYSTEM_HELP = {
   shooting: 'shooting, throwing, shot meter, aiming',
   layup: 'layups',
@@ -33,7 +41,7 @@ const SYSTEM_HELP = {
 
 const PROMPT = `You sort player feedback for DUNK, an online 3v3 arcade basketball game.
 Reply with ONLY a JSON object, no other text:
-{"title": "...", "topic": "...", "systems": ["..."], "voice": {"love": [], "pain": [], "want": []}, "spam": false}
+{"title": "...", "topic": "...", "systems": ["..."], "voice": {"love": [], "pain": [], "want": []}, "mood": "...", "spam": false}
 
 title: a short English headline of 3 to 8 words that says what the feedback is about, like "Steals feel random" or "Disconnected mid match" or "Wants a 1v1 mode". No quotes, no period.
 
@@ -58,18 +66,21 @@ Do not guess: if a part is not named or clearly described, leave it out. Never a
 
 voice: only for the in-game survey, which has 3 questions: "What did you enjoy most?" (love), "Was anything frustrating or confusing?" (pain) and "If you could add one thing, what would it be?" (want). For EACH answer, list the parts of the game (same list as systems) that THAT answer talks about. An answer that names no part gets []. For any other feedback, voice is {}.
 
+${MOOD_RULES}
+
 spam: true only when topic is spam.
 Forum posts may say "Tags chosen by the player": use them as a strong hint (Settings -> ui, Customisation -> cosmetics, Bug -> bug), but the text decides if it says something more specific.
 The answer to "What did you enjoy most?" is praise, not a problem: use it for systems but do not let it decide the topic if there are other answers.
 
 Examples:
-"steals are confusing, sometimes i press and nothing happens" -> {"title":"Steals feel unresponsive","topic":"gameplay","systems":["steal"],"voice":{},"spam":false}
-"cant find where to change sensitivity in the menu" -> {"title":"Sensitivity setting hard to find","topic":"ui","systems":["ui"],"spam":false}
-"let us dunk without a teammate" -> {"title":"Wants solo dunks","topic":"idea","systems":["dunk","bots"],"spam":false}
-"shooting from far is way too easy" -> {"title":"Long shots too easy","topic":"balance","systems":["shooting"],"spam":false}
-"i didnt understand how to play at first" -> {"title":"Hard to learn how to play","topic":"gameplay","systems":["tutorial"],"spam":false}
-"What did you enjoy most?: BAMSKETBALL / Was anything frustrating or confusing?: layups were not explained / If you could add one thing?: diving" -> {"title":"Layups not explained, wants diving","topic":"gameplay","systems":["layup","tutorial","movement"],"voice":{"love":[],"pain":["layup","tutorial"],"want":["movement"]},"spam":false}
-"fun game" -> {"title":"Fun game","topic":"praise","systems":[],"voice":{},"spam":false}`;
+"steals are confusing, sometimes i press and nothing happens" -> {"title":"Steals feel unresponsive","topic":"gameplay","systems":["steal"],"voice":{},"mood":"negative","spam":false}
+"cant find where to change sensitivity in the menu" -> {"title":"Sensitivity setting hard to find","topic":"ui","systems":["ui"],"mood":"neutral","spam":false}
+"let us dunk without a teammate" -> {"title":"Wants solo dunks","topic":"idea","systems":["dunk","bots"],"mood":"neutral","spam":false}
+"shooting from far is way too easy" -> {"title":"Long shots too easy","topic":"balance","systems":["shooting"],"mood":"neutral","spam":false}
+"i didnt understand how to play at first" -> {"title":"Hard to learn how to play","topic":"gameplay","systems":["tutorial"],"mood":"neutral","spam":false}
+"What did you enjoy most?: BAMSKETBALL / Was anything frustrating or confusing?: layups were not explained / If you could add one thing?: diving" -> {"title":"Layups not explained, wants diving","topic":"gameplay","systems":["layup","tutorial","movement"],"voice":{"love":[],"pain":["layup","tutorial"],"want":["movement"]},"mood":"positive","spam":false}
+"What did you enjoy most?: nothing, the game is broken / Was anything frustrating or confusing?: everything, lag and i fall through the floor" -> {"title":"Lag and falling through floor","topic":"bug","systems":["network"],"voice":{"love":[],"pain":["network"],"want":[]},"mood":"negative","spam":false}
+"fun game" -> {"title":"Fun game","topic":"praise","systems":[],"voice":{},"mood":"positive","spam":false}`;
 
 export function itemText(it) {
   const fields = typeof it.fields === 'string' ? JSON.parse(it.fields || '[]') : it.fields || [];
@@ -100,7 +111,12 @@ export function parseAnswer(raw) {
     for (const k of VOICES) if (Array.isArray(o.voice[k])) voice[k] = [...new Set(o.voice[k].map((x) => String(x).toLowerCase().trim()).filter((x) => x in SYSTEMS))];
   }
   const title = String(o.title || '').replace(/^["'\s]+|["'.\s]+$/g, '').slice(0, 90) || null;
-  return { topic, systems, title, voice };
+  return { topic, systems, title, voice, mood: normMood(o.mood ?? o.sentiment) };
+}
+
+export function normMood(m) {
+  m = String(m || '').toLowerCase().trim();
+  return MOODS.includes(m) ? m : null;
 }
 
 export async function classify(env, it) {
@@ -108,7 +124,7 @@ export async function classify(env, it) {
   if (!text.trim()) return { topic: 'spam', systems: [], title: null };
   const raw = await env.AI.run(env.AI_MODEL || DEFAULT_MODEL, {
     messages: [{ role: 'system', content: PROMPT }, { role: 'user', content: text }],
-    max_tokens: 160,
+    max_tokens: 180,
     temperature: 0,
   });
   return parseAnswer(raw);
@@ -139,7 +155,8 @@ export async function classifyPending(env, limit = 10) {
   for (const it of rows.results) {
     let r;
     try { r = await classify(env, it); } catch (e) { error = String(e.message || e); break; } // sin cuota o caído: sigue la próxima vez
-    if (!r) { failed++; r = { topic: null, systems: null, title: null }; }
+    if (!r) { failed++; r = { topic: null, systems: null, title: null, mood: null }; }
+    if (r.topic === 'spam') r.mood = 'neutral';
     // Un feedback con imagen o tag del foro nunca es spam.
     const hasStuff = JSON.parse(it.attachments || '[]').length || JSON.parse(it.forum_tags || '[]').length;
     if (r.topic === 'spam' && hasStuff) r.topic = 'other';
@@ -149,8 +166,8 @@ export async function classifyPending(env, limit = 10) {
     const tagSystems = systemsFromTags(JSON.parse(it.forum_tags || '[]'));
     const systems = it.systems_by_team ? null : r.systems ? [...new Set([...r.systems, ...guessSystems(itemText(it)).filter((s) => SURE.includes(s)), ...tagSystems])] : null;
     const voice = surveyVoice(it, r.voice);
-    await env.DB.prepare(`UPDATE items SET ai_at = ?, auto_category = COALESCE(?, auto_category), systems = COALESCE(?, systems), ai_title = ?, voice = COALESCE(?, voice) WHERE id = ?`)
-      .bind(now, r.topic, systems ? JSON.stringify(systems) : null, r.topic === 'spam' ? null : r.title, voice ? JSON.stringify(voice) : null, it.id).run();
+    await env.DB.prepare(`UPDATE items SET ai_at = ?, auto_category = COALESCE(?, auto_category), systems = COALESCE(?, systems), ai_title = ?, voice = COALESCE(?, voice), sentiment = COALESCE(sentiment, ?) WHERE id = ?`)
+      .bind(now, r.topic, systems ? JSON.stringify(systems) : null, r.topic === 'spam' ? null : r.title, voice ? JSON.stringify(voice) : null, r.mood || null, it.id).run();
     done++;
   }
   const left = await env.DB.prepare('SELECT COUNT(*) AS n FROM items WHERE ai_at IS NULL').first();
@@ -182,4 +199,46 @@ export async function relabelOnce(env) {
   for (let i = 0; i < stmts.length; i += 50) await env.DB.batch(stmts.slice(i, i + 50));
   await env.DB.prepare('INSERT INTO cursors (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').bind(RELABEL_KEY, new Date().toISOString()).run();
   return changed;
+}
+
+// Relleno del histórico: los feedbacks que la IA leyó antes de que existiera el ánimo.
+// Manda varios por llamada (el prompt corto se paga una sola vez) y escribe todo junto.
+const BACKFILL_PROMPT = `You read player feedback for DUNK, an online 3v3 arcade basketball game, and say how each player feels.
+${MOOD_RULES}
+You get several numbered feedbacks separated by "=====". Reply with ONLY a JSON object mapping each number to its mood, like {"1":"positive","2":"neutral"}.`;
+export async function backfillMood(env, calls = 1, per = 12) {
+  if (!env.AI || calls <= 0) return null;
+  let done = 0;
+  let error;
+  for (let c = 0; c < calls; c++) {
+    const rows = await env.DB.prepare("SELECT id, title, content, fields, forum_tags, auto_category, category FROM items WHERE sentiment IS NULL AND ai_at IS NOT NULL ORDER BY created_at DESC LIMIT ?").bind(per).all();
+    const list = rows.results;
+    if (!list.length) { if (!c) return { filled: 0, left: 0 }; break; }
+    const out = {};
+    const ask = [];
+    list.forEach((it) => {
+      const text = itemText(it).slice(0, 700);
+      if ((it.category || it.auto_category) === 'spam' || !text.trim()) out[it.id] = 'neutral';
+      else ask.push([it.id, text]);
+    });
+    if (ask.length) {
+      let raw;
+      try {
+        raw = await env.AI.run(env.AI_MODEL || DEFAULT_MODEL, {
+          messages: [{ role: 'system', content: BACKFILL_PROMPT }, { role: 'user', content: ask.map(([, t], i) => `${i + 1}.\n${t}`).join('\n=====\n') }],
+          max_tokens: 20 + ask.length * 10,
+          temperature: 0,
+        });
+      } catch (e) { error = String(e.message || e); break; } // sin cuota: sigue la próxima vez
+      const res = typeof raw === 'string' ? raw : raw?.response ?? raw;
+      let o = res && typeof res === 'object' ? res : null;
+      if (!o) { const m = String(res ?? '').match(/\{[\s\S]*\}/); try { o = m ? JSON.parse(m[0]) : {}; } catch { o = {}; } }
+      // Si la IA no contestó alguno, queda "neutral" para no volver a pedirlo para siempre.
+      ask.forEach(([id], i) => { out[id] = normMood(o[i + 1] ?? o[String(i + 1)]) || 'neutral'; });
+    }
+    await env.DB.batch(Object.entries(out).map(([id, m]) => env.DB.prepare('UPDATE items SET sentiment = ? WHERE id = ? AND sentiment IS NULL').bind(m, id)));
+    done += Object.keys(out).length;
+  }
+  const left = await env.DB.prepare('SELECT COUNT(*) AS n FROM items WHERE sentiment IS NULL AND ai_at IS NOT NULL').first();
+  return { filled: done, left: left?.n ?? null, ...(error ? { error } : {}) };
 }

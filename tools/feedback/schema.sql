@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS items (
   systems TEXT NOT NULL DEFAULT '[]',  -- JSON: sistemas del juego mencionados (shooting, dunk, steal…)
   liked TEXT,                          -- lo que le gustó al jugador (respuesta del formulario)
   voice TEXT NOT NULL DEFAULT '{}',    -- JSON {love,pain,want}: partes del juego por cada una de las 3 preguntas
+  sentiment TEXT,                      -- ánimo: positive | mixed | negative | neutral (NULL = sin leer)
   ai_title TEXT,                       -- título corto que puso la IA
   systems_by_team INTEGER DEFAULT 0,   -- 1 = el equipo corrigió los systems; la IA no los toca
   ai_at TEXT,                          -- cuándo lo clasificó la IA (NULL = pendiente)
@@ -81,3 +82,4 @@ CREATE INDEX IF NOT EXISTS idx_team_created ON team_messages(created_at);
 CREATE INDEX IF NOT EXISTS idx_items_ai ON items(ai_at);
 CREATE INDEX IF NOT EXISTS idx_items_submission ON items(submission_id);
 CREATE INDEX IF NOT EXISTS idx_items_ai_created ON items(ai_at, created_at);
+CREATE INDEX IF NOT EXISTS idx_items_sentiment ON items(sentiment, created_at);
