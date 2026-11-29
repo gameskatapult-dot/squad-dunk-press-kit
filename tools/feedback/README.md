@@ -156,9 +156,9 @@ El 8-nov la app pasó el límite diario gratis de D1 (5 millones de filas leída
 
 ## Ánimo de los jugadores (nov 2026)
 
-La IA ahora también dice cómo se siente el jugador en cada feedback: positive, mostly_positive, mostly_negative, negative o neutral (sin opinión clara), en la columna `sentiment`. No hay "mixto": si hay elogio y queja, la IA decide para qué lado pesa más. Va en la misma llamada que ya clasifica el tema, así que no gasta llamadas extra. Lo viejo se rellena solo de a poco: cuando no queda nada nuevo por leer, cada corrida (cada 5 min) manda 12 feedbacks viejos en una sola llamada (unas 8 horas para ~1.200).
+La IA ahora también dice cómo se siente el jugador en cada feedback: positivo, mixto, negativo o sin opinión clara (columna `sentiment`). Va en la misma llamada que ya clasifica el tema, así que no gasta llamadas extra. Lo viejo se rellena solo de a poco: cuando no queda nada nuevo por leer, cada corrida (cada 5 min) manda 12 feedbacks viejos en una sola llamada (unas 8 horas para ~1.200).
 
-**Por ahora está escondido:** el equipo no ve nada del ánimo. Para verlo, abrir el panel con `?mood` al final (https://dunk-feedback.dunk-trapo.workers.dev/?mood). Ahí aparece "How players feel about DUNK": % positivo o mayormente positivo de los últimos 30 días, el cambio contra los 30 días anteriores y columnas por semana o por versión. Cuenta solo opiniones (encuesta del juego, #player-feedback, #beta-feedback). Quedan afuera bug-reports (ahí solo se escribe cuando algo se rompe), el spam y lo que no muestra opinión. Los duplicados sí cuentan: son personas distintas. Con `?mood` también aparecen el campo "Mood" en el detalle (para corregirlo), el filtro "Any mood" y la columna "Mood" en el Excel.
+La página principal muestra "How players feel about DUNK": % positivo de los últimos 30 días, el cambio contra los 30 días anteriores y columnas por semana o por versión. Cuenta solo opiniones (encuesta del juego, #player-feedback, #beta-feedback). Quedan afuera bug-reports (ahí solo se escribe cuando algo se rompe), el spam y lo que no muestra opinión. Los duplicados sí cuentan: son personas distintas. El equipo puede corregir el ánimo en el detalle (campo "Mood"), hay filtro "Any mood" y columna "Mood" en el Excel.
 
 ```
 npx wrangler d1 execute dunk-feedback --remote --file migrations/0006_sentiment.sql

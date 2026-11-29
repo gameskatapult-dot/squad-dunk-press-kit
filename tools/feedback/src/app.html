@@ -13,7 +13,7 @@
   --accent: #e2602b; --accent-ink: #fff; --accent-soft: #fdeee6;
   --grid: #ebe9e3;
   --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
-  --pos: #1baf7a; --pos2: #8fd4b6; --neg2: #f2a988; --neg: #e2602b;
+  --pos: #1baf7a; --mix: #8d8b84; --neg: #e2602b;
   --st-new: #2a78d6; --st-reviewed: #6250d6; --st-planned: #eda100; --st-in_progress: #eb6834; --st-fixed: #1baf7a; --st-wontfix: #9a9890;
   --seq-0: #f0efec; --seq-1: #cde2fb; --seq-2: #9ec5f4; --seq-3: #6da7ec; --seq-4: #3987e5; --seq-5: #256abf; --seq-6: #184f95;
   --shadow: 0 1px 2px rgba(20, 20, 18, .05), 0 4px 16px rgba(20, 20, 18, .04);
@@ -27,7 +27,7 @@
     --accent: #eb6834; --accent-ink: #1a0d02; --accent-soft: #2e1a10;
     --grid: #262624;
     --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
-  --pos: #199e70; --pos2: #145f45; --neg2: #8a3b1a; --neg: #d95926;
+  --pos: #199e70; --mix: #6f6e68; --neg: #d95926;
     --st-new: #3987e5; --st-reviewed: #9085e9; --st-planned: #c98500; --st-in_progress: #d95926; --st-fixed: #199e70; --st-wontfix: #6f6e68;
     --seq-0: #232321; --seq-1: #0d366b; --seq-2: #104281; --seq-3: #184f95; --seq-4: #256abf; --seq-5: #3987e5; --seq-6: #6da7ec;
     --shadow: none;
@@ -40,7 +40,7 @@
   --accent: #eb6834; --accent-ink: #1a0d02; --accent-soft: #2e1a10;
   --grid: #262624;
   --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
-  --pos: #199e70; --pos2: #145f45; --neg2: #8a3b1a; --neg: #d95926;
+  --pos: #199e70; --mix: #6f6e68; --neg: #d95926;
   --st-new: #3987e5; --st-reviewed: #9085e9; --st-planned: #c98500; --st-in_progress: #d95926; --st-fixed: #199e70; --st-wontfix: #6f6e68;
   --seq-0: #232321; --seq-1: #0d366b; --seq-2: #104281; --seq-3: #184f95; --seq-4: #256abf; --seq-5: #3987e5; --seq-6: #6da7ec;
   --shadow: none;
@@ -379,12 +379,9 @@ const VOICE = { love: 'Enjoyed', pain: 'Frustrating', want: 'Want added' };
 const VOICE_ICON = { love: '👍', pain: '😤', want: '➕' };
 const VOICE_COLOR = { love: 'var(--s3)', pain: 'var(--s2)', want: 'var(--s1)' };
 // Ánimo del jugador (lo lee la IA; el equipo lo puede corregir).
-const MOOD = { positive: 'Positive', mostly_positive: 'Mostly positive', mostly_negative: 'Mostly negative', negative: 'Negative', neutral: 'No clear opinion' };
-const MOOD_COLOR = { positive: 'var(--pos)', mostly_positive: 'var(--pos2)', mostly_negative: 'var(--neg2)', negative: 'var(--neg)', neutral: 'var(--line-strong)' };
-const MOOD_ICON = { positive: '😀', mostly_positive: '🙂', mostly_negative: '😕', negative: '🙁', neutral: '·' };
-const MOOD_SCALE = ['positive', 'mostly_positive', 'mostly_negative', 'negative'];
-// Página escondida por ahora: se ve solo con ?mood en la dirección.
-const SHOW_MOOD = /[?&]mood\b/.test(location.search);
+const MOOD = { positive: 'Positive', mixed: 'Mixed', negative: 'Negative', neutral: 'No clear opinion' };
+const MOOD_COLOR = { positive: 'var(--pos)', mixed: 'var(--mix)', negative: 'var(--neg)', neutral: 'var(--line-strong)' };
+const MOOD_ICON = { positive: '🙂', mixed: '😐', negative: '🙁', neutral: '·' };
 // Canales donde los jugadores dan su opinión. bug-reports queda afuera: ahí solo se escribe cuando algo se rompe.
 const OPINION_SRC = ['game', 'player-feedback', 'beta-feedback'];
 const isOpinion = (it) => OPINION_SRC.includes(it.source) && !isSpam(it);
@@ -625,7 +622,7 @@ function filtered({ tab = state.tab } = {}) {
     if (state.cat !== 'spam' && isSpam(it)) return false;
     if (state.build && buildOf(it) !== state.build) return false;
     if (state.played && playedGroup(it) !== state.played) return false;
-    if (SHOW_MOOD && state.mood && it.sentiment !== state.mood) return false;
+    if (state.mood && it.sentiment !== state.mood) return false;
     if (state.opin && !OPINION_SRC.includes(it.source)) return false;
     if (state.voice) {
       const v = (it.voice || {})[state.voice] || [];
@@ -727,7 +724,7 @@ function renderSimple() {
       <div class="tile" data-go="talk"><span class="label">Team chats</span><span class="value">${fmt(talkN)}</span><span class="sub">${unreadN ? `<span class="trend-up">${fmt(unreadN)} with new comments</span>` : 'nothing new'}</span>
         <span class="go"><button class="link-btn" data-go="talk">See conversations →</button></span></div>
     </div>
-    ${SHOW_MOOD ? moodCard(pool, vb) : ''}
+    ${moodCard(pool, vb)}
     ${voiceCard}
     <div class="cards">
       <div class="card"><div class="card-h"><h2>Most requested</h2><span class="muted small">still open</span><div class="spacer"></div><button class="link-btn" data-go="top">See all</button></div>
@@ -755,10 +752,9 @@ let drawDays = () => {};
 // Cuenta solo opiniones (encuesta del juego, #player-feedback, #beta-feedback) y sí cuenta duplicados:
 // cada uno es una persona distinta diciendo lo que siente.
 function moodCounts(list) {
-  const c = { positive: 0, mostly_positive: 0, mostly_negative: 0, negative: 0, neutral: 0, unread: 0 };
+  const c = { positive: 0, mixed: 0, negative: 0, neutral: 0, unread: 0 };
   for (const it of list) { if (it.sentiment) c[it.sentiment]++; else c.unread++; }
-  c.n = c.positive + c.mostly_positive + c.mostly_negative + c.negative;
-  c.good = c.positive + c.mostly_positive;
+  c.n = c.positive + c.mixed + c.negative;
   return c;
 }
 const pct = (v, n) => (n ? Math.round((v / n) * 100) : 0);
@@ -771,15 +767,15 @@ function moodCard(pool, vb) {
   const useAll = cur.n < 10; // con muy pocos en 30 días, se muestra todo
   const c = useAll ? all : cur;
   const bugs = pool.filter((i) => i.source === 'bug-reports').length;
-  const dPos = !useAll && prev.n >= 10 ? pct(cur.positive + cur.mostly_positive, cur.n) - pct(prev.positive + prev.mostly_positive, prev.n) : null;
+  const dPos = !useAll && prev.n >= 10 ? pct(cur.positive, cur.n) - pct(prev.positive, prev.n) : null;
   const unreadTxt = all.unread ? ` The AI is still reading ${fmt(all.unread)} older ${all.unread === 1 ? 'one' : 'ones'}; this fills in over the next hours.` : '';
   if (!all.n) return `<div class="card mood-card"><div class="card-h"><h2>How players feel about DUNK</h2></div><div class="empty">Nothing yet. The AI is reading the mood of each feedback; this fills in over the next hours.</div></div>`;
   return `<div class="card mood-card"><div class="card-h"><h2>How players feel about DUNK</h2><span class="muted small">${useAll ? 'all time' : 'last 30 days'}${vb ? ` · ${vb === NO_VERSION ? vb : 'version ' + esc(vb)}` : ''} · from ${fmt(c.n)} player opinions</span>
       <div class="spacer"></div><div class="seg" role="group" aria-label="Group by"><button class="${state.moodBy !== 'version' ? 'on' : ''}" data-moodby="week">By week</button><button class="${state.moodBy === 'version' ? 'on' : ''}" data-moodby="version">By version</button></div></div>
     <div class="mood-top">
-      <div><div class="mood-big">${pct(c.good, c.n)}%<small>positive or mostly positive</small></div>
-        <div class="mood-sub">${dPos === null ? '' : `${dPos >= 0 ? '+' : '−'}${Math.abs(dPos)} pts vs the 30 days before · `}${pct(c.positive, c.n)}% fully positive · ${pct(c.negative, c.n)}% fully negative</div></div>
-      <div class="legend mood-legend">${[...MOOD_SCALE, 'neutral'].map((k) => `<button data-moodq="${k}|" title="See them"><i style="background:${MOOD_COLOR[k]}"></i>${MOOD[k]} <b>${fmt(c[k])}</b></button>`).join('')}</div>
+      <div><div class="mood-big">${pct(c.positive, c.n)}%<small>positive</small></div>
+        <div class="mood-sub">${dPos === null ? '' : `${dPos >= 0 ? '+' : '−'}${Math.abs(dPos)} pts vs the 30 days before · `}${pct(c.mixed, c.n)}% mixed · ${pct(c.negative, c.n)}% negative</div></div>
+      <div class="legend mood-legend">${['positive', 'mixed', 'negative', 'neutral'].map((k) => `<button data-moodq="${k}|" title="See them"><i style="background:${MOOD_COLOR[k]}"></i>${MOOD[k]} <b>${fmt(c[k])}</b></button>`).join('')}</div>
     </div>
     <div id="cMood"></div>
     <p class="mood-note">Counts in-game surveys, #player-feedback and #beta-feedback. Left out: ${fmt(bugs)} bug reports (people only post there when something breaks), spam, and feedback with no clear opinion. The AI judges the overall tone of each one; the team can fix it on any feedback.${unreadTxt}</p>
@@ -821,24 +817,24 @@ function stack100(el, groups) {
     const op = d.n < FEW ? ' opacity=".35"' : '';
     if (d.n) {
       let acc = 0;
-      const segs = MOOD_SCALE.filter((k) => d[k]);
+      const segs = ['positive', 'mixed', 'negative'].filter((k) => d[k]);
       segs.forEach((k, si) => {
         const p = d[k] / d.n, y0 = y(acc), y1 = y(acc + p);
         const hgt = Math.max(1, y0 - y1 - (si ? 2 : 0));
         bars += si === segs.length - 1 ? `<path d="${topRounded(x, y1, bw, hgt, 4)}" fill="${MOOD_COLOR[k]}"${op} data-seg="${k}|${i}"/>` : `<rect x="${x}" y="${y1}" width="${bw}" height="${hgt}" fill="${MOOD_COLOR[k]}"${op} data-seg="${k}|${i}"/>`;
         acc += p;
       });
-      if (step >= 34 || i % every === 0 || i === groups.length - 1) labels += `<text x="${x + bw / 2}" y="${T - 5}" text-anchor="middle" class="vlabel">${d.n < FEW ? 'few' : pct(d.good, d.n) + '%'}</text>`;
+      if (step >= 34 || i % every === 0 || i === groups.length - 1) labels += `<text x="${x + bw / 2}" y="${T - 5}" text-anchor="middle" class="vlabel">${d.n < FEW ? 'few' : pct(d.positive, d.n) + '%'}</text>`;
     } else labels += `<text x="${x + bw / 2}" y="${y(0) - 4}" text-anchor="middle">–</text>`;
     hits += `<rect x="${L + i * step}" y="${T}" width="${step}" height="${ih}" fill="transparent" data-i="${i}" style="cursor:${d.n ? 'pointer' : 'default'}"/>`;
     if (i % every === 0) labels += `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle">${esc(d.label)}</text>`;
   });
-  el.innerHTML = `<div class="chart"><svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Share of positive and negative player opinions"><g class="axis">${g}${labels}</g><g>${bars}</g><g>${hits}</g></svg></div>`;
+  el.innerHTML = `<div class="chart"><svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Share of positive, mixed and negative player opinions"><g class="axis">${g}${labels}</g><g>${bars}</g><g>${hits}</g></svg></div>`;
   const svg = el.querySelector('svg');
   svg.addEventListener('mousemove', (e) => {
     const r = e.target.closest('[data-i]'); if (!r) return hideTip();
     const d = groups[+r.dataset.i];
-    const rows = d.n ? MOOD_SCALE.slice().reverse().map((k) => `<div class="tr"><span><i class="sw" style="background:${MOOD_COLOR[k]}"></i>${MOOD[k]}</span><b>${fmt(d[k])} · ${pct(d[k], d.n)}%</b></div>`).join('') : '';
+    const rows = d.n ? ['negative', 'mixed', 'positive'].map((k) => `<div class="tr"><span><i class="sw" style="background:${MOOD_COLOR[k]}"></i>${MOOD[k]}</span><b>${fmt(d[k])} · ${pct(d[k], d.n)}%</b></div>`).join('') : '';
     showTip(e, `<div class="tt">${esc(d.title)}</div>${rows}<div class="tr"><span>Player opinions</span><b>${fmt(d.n)}</b></div>${d.n && d.n < FEW ? '<div class="tr"><span>Too few to trust</span></div>' : ''}${d.n ? '<div class="tr"><span class="muted">Click to read them</span></div>' : ''}`);
   });
   svg.addEventListener('mouseleave', hideTip);
@@ -848,7 +844,7 @@ function stack100(el, groups) {
     // Abre el color que se tocó (por la altura del clic). Por versión, solo esa versión.
     const b = svg.getBoundingClientRect(), p = 1 - ((e.clientY - b.top) * (H / b.height) - T) / ih;
     let acc = 0, mood = 'negative';
-    for (const k of MOOD_SCALE) { acc += d[k] / d.n; if (p <= acc) { mood = k; break; } }
+    for (const k of ['positive', 'mixed', 'negative']) { acc += d[k] / d.n; if (p <= acc) { mood = k; break; } }
     goAdvanced('all', { opin: '1', build: d.build || '', dups: true, mood });
   });
 }
@@ -900,7 +896,7 @@ function toolbar() {
     <select class="select" id="fSys" aria-label="Game system"><option value="">All game systems</option>${Object.entries(SYS).map(([k, v]) => `<option value="${k}" ${state.sys === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     <select class="select" id="fVoice" aria-label="Answer"><option value="">Any answer</option>${Object.entries(VOICE).map(([k, v]) => `<option value="${k}" ${state.voice === k ? 'selected' : ''}>${VOICE_ICON[k]} ${v}</option>`).join('')}</select>
     <select class="select" id="fBuild" aria-label="Version"><option value="">All versions</option>${builds().map((x) => `<option value="${esc(x)}" ${state.build === x ? 'selected' : ''}>${esc(x === NO_VERSION ? x : 'Version ' + x)}</option>`).join('')}</select>
-    ${SHOW_MOOD ? `<select class="select" id="fMood" aria-label="Mood"><option value="">Any mood</option>${Object.entries(MOOD).map(([k, v]) => `<option value="${k}" ${state.mood === k ? 'selected' : ''}>${MOOD_ICON[k]} ${v}</option>`).join('')}</select>` : ''}
+    <select class="select" id="fMood" aria-label="Mood"><option value="">Any mood</option>${Object.entries(MOOD).map(([k, v]) => `<option value="${k}" ${state.mood === k ? 'selected' : ''}>${MOOD_ICON[k]} ${v}</option>`).join('')}</select>
     <select class="select" id="fPlayed" aria-label="Played"><option value="">Any time played</option>${Object.entries(PLAYED).map(([k, v]) => `<option value="${k}" ${state.played === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     ${state.tab === 'all' ? `<label class="toggle"><input type="checkbox" id="fDups" ${state.dups ? 'checked' : ''}> Show duplicates</label>` : ''}
   </div>` : ''}
@@ -1115,8 +1111,8 @@ function renderDetail(it, full) {
       <div class="fields">
         <div class="f"><label for="dCat">Topic ${it.category ? '' : `<span class="suggested">· ${it.ai_at ? 'AI suggests' : 'suggested'}: ${CAT_ONE[it.auto_category || 'other']}</span>`}</label>
           <select id="dCat"><option value="">Confirm topic…</option>${Object.entries(CAT_ONE).map(([k, v]) => `<option value="${k}" ${it.category === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
-        ${SHOW_MOOD ? `<div class="f"><label for="dMood">Mood ${it.sentiment ? '' : `<span class="suggested">· ${it.ai_at ? 'AI reads it soon' : 'not read yet'}</span>`}</label>
-          <select id="dMood"><option value="">Not set</option>${Object.entries(MOOD).map(([k, v]) => `<option value="${k}" ${it.sentiment === k ? 'selected' : ''}>${MOOD_ICON[k]} ${v}</option>`).join('')}</select></div>` : ''}
+        <div class="f"><label for="dMood">Mood ${it.sentiment ? '' : `<span class="suggested">· ${it.ai_at ? 'AI reads it soon' : 'not read yet'}</span>`}</label>
+          <select id="dMood"><option value="">Not set</option>${Object.entries(MOOD).map(([k, v]) => `<option value="${k}" ${it.sentiment === k ? 'selected' : ''}>${MOOD_ICON[k]} ${v}</option>`).join('')}</select></div>
         <div class="f"><label for="dPrio">Priority</label>
           <select id="dPrio"><option value="">None</option>${Object.entries(PRIO).map(([k, v]) => `<option value="${k}" ${it.priority == k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
       </div>
@@ -1228,14 +1224,14 @@ function exportSheet(list, label) {
   const D = 'date', N = 'num';
   const cols = [
     ['Date', 16, D], ['Version', 9], ['Channel', 15], ['Author', 16], ['Title', 32], ['Feedback', 60],
-    ['Liked', 30], ['Frustrating', 30], ['Would add', 30], ['Discord tags', 18], ['Topic', 12], ...(SHOW_MOOD ? [['Mood', 14]] : []), ['Game systems', 22],
+    ['Liked', 30], ['Frustrating', 30], ['Would add', 30], ['Discord tags', 18], ['Topic', 12], ['Mood', 12], ['Game systems', 22],
     ['Status', 11], ['Priority', 9], ['Team tags', 16], ['Moment', 12], ['Mode', 10], ['Matches played', 9, N], ['Hours played', 9, N], ['People asking', 8, N], ['Reactions', 8, N],
     ['Replies', 8, N], ['Duplicate of', 22], ['Team notes', 30], ['Team comments', 8, N], ['Attachments', 8, N], ['Link', 40], ['ID', 22],
   ];
   const rows = list.map((it) => [
     new Date(it.created_at), it.build || '', SRC[it.source] || it.source, it.author_name || '', it.title || it.ai_title || '', answersOf(it).length ? plainFeedback(it) : it.content || '',
     surveyAnswer(it, 'Liked'), surveyAnswer(it, 'Frustrating'), surveyAnswer(it, 'Would add'), (it.forum_tags || []).join(', '),
-    CAT_ONE[catOf(it)] || catOf(it), ...(SHOW_MOOD ? [MOOD[it.sentiment] || ''] : []), (it.systems || []).map((x) => SYS[x] || x).join(', '), STATUS[it.status] || it.status, PRIO[it.priority] || '',
+    CAT_ONE[catOf(it)] || catOf(it), MOOD[it.sentiment] || '', (it.systems || []).map((x) => SYS[x] || x).join(', '), STATUS[it.status] || it.status, PRIO[it.priority] || '',
     (it.tags || []).join(', '), it.context || '', it.mode || '', playOf(it)?.matches ?? '', playOf(it)?.hours ?? '', it.duplicate_of ? '' : asked(it), it.reactions || 0,
     it.replies || 0, it.duplicate_of || '', it.notes || '', it.team_count || 0, (it.attachments || []).length, it.url || '', it.id,
   ]);
