@@ -269,6 +269,9 @@ details.sec > summary .hint { font-weight: 400; color: var(--muted); font-size: 
 details.sec[open] { padding-bottom: 16px; }
 details.sec[open] > summary { color: var(--text); }
 .tabhelp { padding: 10px 20px 0; color: var(--muted); font-size: 13px; }
+.countline { font-size: 13px; color: var(--muted); padding: 8px 20px; border-bottom: 1px solid var(--line); }
+.countline b { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
+.countline button { font-size: 13px; }
 .fbtn.on { border-color: var(--text-2); color: var(--text); }
 .fpanel { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 12px; align-items: center; border-bottom: 1px solid var(--line); margin-top: -1px; }
 .fchips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 20px 12px; align-items: center; }
@@ -863,7 +866,7 @@ function renderAdvanced() {
   const inboxN = real(items).filter((i) => i.status === 'new' && !i.duplicate_of).length;
   const app = $('#app');
   app.innerHTML = `<div class="adv">
-    <nav class="subnav">${TABS.map(([k, l]) => `<button class="${state.tab === k ? 'on' : ''}" data-tab="${k}">${l}${k === 'inbox' ? `<span class="n">${fmt(inboxN)}</span>` : ''}</button>`).join('')}</nav>
+    <nav class="subnav">${TABS.map(([k, l]) => `<button class="${state.tab === k ? 'on' : ''}" data-tab="${k}">${l}${k === 'inbox' ? `<span class="n">${fmt(inboxN)}</span>` : k === 'all' ? `<span class="n" title="Every feedback received">${fmt(items.length)}</span>` : ''}</button>`).join('')}</nav>
     ${TAB_HELP[state.tab] ? `<div class="tabhelp">${TAB_HELP[state.tab]}</div>` : ''}
     <div id="advBody"></div></div>`;
   if (state.tab === 'insights') return renderInsights();
@@ -917,7 +920,7 @@ function renderToolbarAndList() {
     return;
   }
   current = filtered();
-  body.innerHTML = toolbar() + `<div class="work"><div class="list" id="list"></div><div class="detail" id="detail"></div></div>`;
+  body.innerHTML = toolbar() + countLine() + `<div class="work"><div class="list" id="list"></div><div class="detail" id="detail"></div></div>`;
   const fs = $('#fSort'); if (fs) fs.value = state.sort;
   $('#list').innerHTML = current.length ? current.map(rowHtml).join('')
     : (state.tab === 'inbox' && !state.q && !state.src && !state.cat && !state.build ? '<div class="empty"><b>All caught up 🎉</b>Everything new has been reviewed.</div>' : '<div class="empty"><b>No results</b>Try clearing some filters.</div>');
@@ -927,6 +930,18 @@ function renderToolbarAndList() {
     <div class="kbd-hint">Keyboard: <kbd>J</kbd> <kbd>K</kbd> move · <kbd>A</kbd> reviewed · <kbd>S</kbd> spam · <kbd>C</kbd> comment · <kbd>/</kbd> search</div></div>`;
   fitWork();
   renderBulk();
+}
+// Cuántos se ven y cuántos hay en total (y qué quedó afuera).
+function countLine() {
+  const total = items.length;
+  const spam = state.cat === 'spam' ? 0 : items.filter(isSpam).length;
+  const dups = state.dups ? 0 : items.filter((i) => i.duplicate_of && !isSpam(i)).length;
+  const parts = [];
+  if (dups && state.tab === 'all') parts.push(`<button class="link-btn" data-showdups="1" title="Show them in the list">${fmt(dups)} duplicates grouped</button>`);
+  if (spam) parts.push(`<button class="link-btn" data-go="spam">${fmt(spam)} spam hidden</button>`);
+  const filteredOut = total - current.length - (state.tab === 'all' ? dups : 0) - spam;
+  if (state.tab === 'all' && filteredOut > 0) parts.push(`${fmt(filteredOut)} filtered out`);
+  return `<div class="countline">Showing <b>${fmt(current.length)}</b> of <b>${fmt(total)}</b> feedback in total${parts.length ? ' · ' + parts.join(' · ') : ''}</div>`;
 }
 // La lista ocupa justo el alto que queda en pantalla.
 function fitWork() {
@@ -1367,6 +1382,7 @@ document.addEventListener('click', async (e) => {
   if (t.id === 'dismissWelcome') { state.welcomed = true; render(); return; }
   if (t.closest('#fToggle')) { state.fOpen = !state.fOpen; render(); return; }
   const unf = t.closest('[data-unf]'); if (unf) { state[unf.dataset.unf] = unf.dataset.unf === 'dups' ? false : ''; render(); return; }
+  if (t.closest('[data-showdups]')) { state.dups = true; render(); return; }
   if (t.id === 'clearF') { Object.assign(state, { q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', mood: '', opin: '', dups: false }); render(); return; }
   const id = state.sel;
   const sb = t.closest('[data-status]');
