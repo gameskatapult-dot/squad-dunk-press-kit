@@ -196,6 +196,7 @@ const THEMES_EVERY = 12 * 3600 * 1000;
 const THEMES_MAX_ITEMS = 300;
 const BATCH = 50;
 const KINDS = ['problem', 'request', 'praise'];
+const THEMES_V = 2; // los guardados con otra versión se rehacen enseguida
 
 const NAMES_PROMPT = `You read player feedback for DUNK, an online 3v3 arcade basketball game, and list the themes that come up the most, so the team knows what to look at this week.
 Reply with ONLY a JSON object, no other text:
@@ -222,7 +223,7 @@ Reply with ONLY a JSON object mapping each feedback number to its theme numbers,
 
 export async function getThemes(env) {
   const row = await env.DB.prepare('SELECT value FROM cursors WHERE key = ?').bind(THEMES_KEY).first();
-  try { return row ? JSON.parse(row.value) : null; } catch { return null; }
+  try { const t = row ? JSON.parse(row.value) : null; return t && t.v === THEMES_V ? t : null; } catch { return null; }
 }
 async function getKey(env, key) {
   const row = await env.DB.prepare('SELECT value FROM cursors WHERE key = ?').bind(key).first();
@@ -290,7 +291,7 @@ export async function themesStep(env, { force = false } = {}) {
   job.next += part.length;
   if (job.next < job.list.length) { await putKey(env, JOB_KEY, job); return { step: 'assign', done: job.next, of: job.list.length }; }
   const themes = job.themes.map((t, i) => ({ ...t, items: job.hits[i] })).filter((t) => t.items.length >= 2).sort((a, b) => b.items.length - a.items.length);
-  await putKey(env, THEMES_KEY, { at: new Date().toISOString(), since: job.since, total: job.list.length, themes });
+  await putKey(env, THEMES_KEY, { v: THEMES_V, at: new Date().toISOString(), since: job.since, total: job.list.length, themes });
   await env.DB.prepare('DELETE FROM cursors WHERE key = ?').bind(JOB_KEY).run();
   return { step: 'saved', themes: themes.length };
 }
