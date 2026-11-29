@@ -183,3 +183,71 @@ export async function relabelOnce(env) {
   await env.DB.prepare('INSERT INTO cursors (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').bind(RELABEL_KEY, new Date().toISOString()).run();
   return changed;
 }
+
+// ---------- Temas de la semana ----------
+// La IA lee lo que llegó en los últimos 7 días y lo agrupa en temas con nombre ("Steals feel random" ×12).
+// Una sola llamada cada 12 horas (o cuando alguien toca "Update now"); el resultado queda guardado en cursors.
+const THEMES_KEY = 'themes_v1';
+const THEMES_EVERY = 12 * 3600 * 1000;
+const THEMES_MAX_ITEMS = 300;
+const THEMES_PROMPT = `You group player feedback for DUNK, an online 3v3 arcade basketball game, into themes so the team sees what comes up the most this week.
+You get numbered feedbacks, one per line. Reply with ONLY a JSON object, no other text:
+{"themes":[{"name":"...","kind":"problem","items":[1,5,9]}]}
+
+- name: 2 to 6 plain English words naming ONE specific thing, like "Steals feel random", "Shot power hard to judge", "Wants more dribble moves", "Lag and high ping", "Wants bots to practice", "Fun with friends". Never vague names like "Gameplay issues" or "Feature requests".
+- kind: "problem" (something is wrong, hard, broken or annoying), "request" (they want something new or more of something) or "praise" (what they like).
+- items: the numbers of EVERY feedback that talks about that theme. A feedback can be in up to 3 themes (for example one problem, one request and one praise).
+- Make between 8 and 20 themes. Only make a theme if at least 2 feedbacks share it. Skip feedback that says nothing specific.
+- Merge themes that mean the same thing ("steals too easy" and "ball always gets stolen" are one theme).`;
+
+export async function getThemes(env) {
+  const row = await env.DB.prepare('SELECT value FROM cursors WHERE key = ?').bind(THEMES_KEY).first();
+  try { return row ? JSON.parse(row.value) : null; } catch { return null; }
+}
+
+function themeLine(it) {
+  const fields = JSON.parse(it.fields || '[]').filter((f) => !isStatField(f.q) && !isJunkAnswer(f.a));
+  let text;
+  if (fields.length) text = fields.map((f) => { const k = answerKind(f.q); return `${k === 'love' ? 'liked' : k === 'pain' ? 'problem' : k === 'want' ? 'wants' : 'says'}: ${String(f.a).replace(/\s+/g, ' ').slice(0, 75)}`; }).join('; ');
+  else text = `${it.title ? it.title + ': ' : ''}${String(it.content || '').replace(/\s+/g, ' ')}`.slice(0, 160);
+  return text;
+}
+
+export async function buildThemes(env, { force = false } = {}) {
+  if (!env.AI) return null;
+  const cur = await getThemes(env);
+  if (!force && cur && Date.now() - new Date(cur.at) < THEMES_EVERY) return null;
+  const since = new Date(Date.now() - 7 * 86400000).toISOString();
+  const rows = await env.DB.prepare(`SELECT id, title, content, fields FROM items
+    WHERE created_at >= ? AND COALESCE(category, auto_category, '') != 'spam' ORDER BY created_at DESC LIMIT ?`).bind(since, THEMES_MAX_ITEMS).all();
+  const list = rows.results.map((it) => ({ id: it.id, text: themeLine(it) })).filter((x) => x.text.trim().length > 2);
+  if (list.length < 5) return null;
+  const raw = await env.AI.run(env.AI_MODEL || DEFAULT_MODEL, {
+    messages: [{ role: 'system', content: THEMES_PROMPT }, { role: 'user', content: list.map((x, i) => `${i + 1}. ${x.text}`).join('\n') }],
+    max_tokens: 2500,
+    temperature: 0,
+  });
+  const themes = parseThemes(raw, list.map((x) => x.id));
+  if (!themes.length) return { error: 'the AI answer could not be read' };
+  const out = { at: new Date().toISOString(), since, total: list.length, themes };
+  await env.DB.prepare('INSERT INTO cursors (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').bind(THEMES_KEY, JSON.stringify(out)).run();
+  return { themes: themes.length, from: list.length };
+}
+
+export function parseThemes(raw, ids) {
+  const res = typeof raw === 'string' ? raw : raw?.response ?? raw;
+  let o = res && typeof res === 'object' ? res : null;
+  if (!o) { const m = String(res ?? '').match(/\{[\s\S]*\}/); try { o = m ? JSON.parse(m[0]) : null; } catch { o = null; } }
+  const arr = Array.isArray(o?.themes) ? o.themes : Array.isArray(o) ? o : [];
+  const seen = new Map();
+  for (const t of arr) {
+    const name = String(t?.name || '').replace(/^["'\s]+|["'.\s]+$/g, '').slice(0, 60);
+    const kind = ['problem', 'request', 'praise'].includes(t?.kind) ? t.kind : 'problem';
+    const items = [...new Set((Array.isArray(t?.items) ? t.items : []).map(Number).filter((n) => n >= 1 && n <= ids.length).map((n) => ids[n - 1]))];
+    if (!name || !items.length) continue;
+    const key = name.toLowerCase();
+    if (seen.has(key)) { const e = seen.get(key); e.items = [...new Set([...e.items, ...items])]; continue; }
+    seen.set(key, { name, kind, items });
+  }
+  return [...seen.values()].filter((t) => t.items.length >= 2).sort((a, b) => b.items.length - a.items.length).slice(0, 24);
+}

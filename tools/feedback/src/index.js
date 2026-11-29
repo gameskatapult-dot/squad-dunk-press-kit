@@ -1,7 +1,7 @@
 import APP_HTML from './app.html';
 import { currentUser, login, callback, logout, page } from './auth.js';
 import { syncAll, fetchThreadMessages, BUDGET } from './sync.js';
-import { classifyPending, relabelOnce } from './ai.js';
+import { classifyPending, relabelOnce, buildThemes, getThemes } from './ai.js';
 import { guessCategory, SYSTEMS } from './parse.js';
 
 const STATUSES = ['new', 'reviewed', 'planned', 'in_progress', 'fixed', 'wontfix'];
@@ -164,6 +164,28 @@ async function api(req, env, user, path) {
     return json({ ok: true, count: ids.length });
   }
 
+  // Temas de la semana (los arma la IA cada 12 horas; "Update now" los rehace).
+  if (path === '/api/themes' && method === 'GET') return json(await getThemes(env));
+  if (path === '/api/themes' && method === 'POST') {
+    const cur = await getThemes(env);
+    if (cur && Date.now() - new Date(cur.at) < 30 * 60 * 1000) return json(cur); // como mucho cada 30 min (cuida la cuota de IA)
+    try { const r = await buildThemes(env, { force: true }); if (r?.error) return json(r, 502); } catch (e) { return json({ error: String(e.message || e) }, 502); }
+    return json(await getThemes(env));
+  }
+
+  // Marca como vistos ("Reviewed") todos los nuevos anteriores a una fecha. Queda en el historial de cada uno.
+  if (path === '/api/mark-seen' && method === 'POST') {
+    const { before } = await req.json();
+    if (!before || isNaN(new Date(before))) return json({ error: 'invalid date' }, 400);
+    const now = new Date().toISOString();
+    const cut = new Date(before).toISOString();
+    const [, r] = await env.DB.batch([
+      env.DB.prepare("INSERT INTO activity (item_id, user_name, action, at) SELECT id, ?, 'marked as seen (bulk)', ? FROM items WHERE status = 'new' AND created_at < ?").bind(user.name, now, cut),
+      env.DB.prepare("UPDATE items SET status = 'reviewed', updated_at = ?, updated_by = ? WHERE status = 'new' AND created_at < ?").bind(now, user.name, cut),
+    ]);
+    return json({ ok: true, count: r.meta.changes });
+  }
+
   if (path === '/api/sync' && method === 'POST') {
     return json(await runSync(env));
   }
@@ -176,6 +198,10 @@ async function runSync(env) {
   const report = await syncAll(env);
   try { const r = await relabelOnce(env); if (r) report.relabel = r; } catch (e) { report.relabel = { error: String(e.message || e) }; }
   try { report.ai = await classifyPending(env, Math.min(15, 46 - (report.calls || BUDGET))); } catch (e) { report.ai = { error: String(e.message || e) }; }
+  // Con todo lo nuevo ya leído por la IA, rehace los temas de la semana (como mucho cada 6 horas).
+  if (report.ai && !report.ai.error && report.ai.left === 0) {
+    try { const r = await buildThemes(env); if (r) report.themes = r; } catch (e) { report.themes = { error: String(e.message || e) }; }
+  }
   return report;
 }
 
