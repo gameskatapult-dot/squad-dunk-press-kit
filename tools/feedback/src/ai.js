@@ -185,69 +185,120 @@ export async function relabelOnce(env) {
 }
 
 // ---------- Temas de la semana ----------
-// La IA lee lo que llegó en los últimos 7 días y lo agrupa en temas con nombre ("Steals feel random" ×12).
-// Una sola llamada cada 12 horas (o cuando alguien toca "Update now"); el resultado queda guardado en cursors.
+// En dos pasos, porque una sola llamada no sabe repartir 300 feedbacks (dejaba temas con pocos y nombres vagos):
+// 1) la IA lee todo lo de los últimos 7 días y propone los temas (solo nombres);
+// 2) en tandas de 50, la IA dice a qué temas pertenece cada feedback. Contamos nosotros.
+// Cada corrida (cada 5 min) hace un paso, así no pasa el límite de llamadas; "Update now" hace todos seguidos.
+// Se rehace cada 12 horas. El resultado queda en cursors (themes_v1) y el trabajo a medias en themes_job.
 const THEMES_KEY = 'themes_v1';
+const JOB_KEY = 'themes_job';
 const THEMES_EVERY = 12 * 3600 * 1000;
 const THEMES_MAX_ITEMS = 300;
-const THEMES_PROMPT = `You group player feedback for DUNK, an online 3v3 arcade basketball game, into themes so the team sees what comes up the most this week.
-You get numbered feedbacks, one per line. Reply with ONLY a JSON object, no other text:
-{"themes":[{"name":"...","kind":"problem","items":[1,5,9]}]}
+const BATCH = 50;
+const KINDS = ['problem', 'request', 'praise'];
 
-- name: 2 to 6 plain English words naming ONE specific thing, like "Steals feel random", "Shot power hard to judge", "Wants more dribble moves", "Lag and high ping", "Wants bots to practice", "Fun with friends". Never vague names like "Gameplay issues" or "Feature requests".
-- kind: "problem" (something is wrong, hard, broken or annoying), "request" (they want something new or more of something) or "praise" (what they like).
-- items: the numbers of EVERY feedback that talks about that theme. A feedback can be in up to 3 themes (for example one problem, one request and one praise).
-- Make between 8 and 20 themes. Only make a theme if at least 2 feedbacks share it. Skip feedback that says nothing specific.
-- Merge themes that mean the same thing ("steals too easy" and "ball always gets stolen" are one theme).`;
+const NAMES_PROMPT = `You read player feedback for DUNK, an online 3v3 arcade basketball game, and list the themes that come up the most, so the team knows what to look at this week.
+Reply with ONLY a JSON object, no other text:
+{"themes":[{"name":"...","kind":"problem"}]}
+
+kind is one of:
+- "problem": something is wrong, broken, hard, confusing, unfair or annoying.
+- "request": they ask for something new or more of something.
+- "praise": something they enjoy.
+
+Rules for names:
+- 2 to 6 plain English words that name the specific thing AND what players say about it. A good name says what is wrong, wanted or liked.
+- Never use vague words like "issues", "problems", "mechanics", "options", "feedback", "improvements" or "general". Bad: "Dribbling issues", "Shooting mechanics", "Game performance", "Customization options". Say what about it instead.
+- One idea per theme. Do not make two themes that mean the same thing.
+
+Make 6 to 9 problem themes, 6 to 9 request themes and 5 to 8 praise themes (players praise many different things: name each one, like a specific move, feeling or mode they enjoy), starting with the ones that come up most. Only themes that several players mention.`;
+
+const ASSIGN_PROMPT = (themes) => `You sort player feedback for DUNK, an online 3v3 arcade basketball game, into themes.
+Themes:
+${themes.map((t, i) => `${i + 1}. ${t.name} (${t.kind})`).join('\n')}
+
+You get numbered feedbacks, one per line. For EACH feedback, list the numbers of the themes it clearly talks about (0 to 3 themes; [] when none fits). A problem theme only fits if the player complains about that; a praise theme only if they like that; a request theme only if they ask for that.
+Reply with ONLY a JSON object mapping each feedback number to its theme numbers, like {"1":[2],"2":[],"3":[1,7]}.`;
 
 export async function getThemes(env) {
   const row = await env.DB.prepare('SELECT value FROM cursors WHERE key = ?').bind(THEMES_KEY).first();
   try { return row ? JSON.parse(row.value) : null; } catch { return null; }
 }
+async function getKey(env, key) {
+  const row = await env.DB.prepare('SELECT value FROM cursors WHERE key = ?').bind(key).first();
+  try { return row ? JSON.parse(row.value) : null; } catch { return null; }
+}
+const putKey = (env, key, value) => env.DB.prepare('INSERT INTO cursors (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').bind(key, JSON.stringify(value)).run();
 
-function themeLine(it) {
+function themeLine(it, max = 75) {
   const fields = JSON.parse(it.fields || '[]').filter((f) => !isStatField(f.q) && !isJunkAnswer(f.a));
-  let text;
-  if (fields.length) text = fields.map((f) => { const k = answerKind(f.q); return `${k === 'love' ? 'liked' : k === 'pain' ? 'problem' : k === 'want' ? 'wants' : 'says'}: ${String(f.a).replace(/\s+/g, ' ').slice(0, 75)}`; }).join('; ');
-  else text = `${it.title ? it.title + ': ' : ''}${String(it.content || '').replace(/\s+/g, ' ')}`.slice(0, 160);
-  return text;
+  if (fields.length) return fields.map((f) => { const k = answerKind(f.q); return `${k === 'love' ? 'liked' : k === 'pain' ? 'problem' : k === 'want' ? 'wants' : 'says'}: ${String(f.a).replace(/\s+/g, ' ').slice(0, max)}`; }).join('; ');
+  return `${it.title ? it.title + ': ' : ''}${String(it.content || '').replace(/\s+/g, ' ')}`.slice(0, max * 2);
 }
-
-export async function buildThemes(env, { force = false } = {}) {
-  if (!env.AI) return null;
-  const cur = await getThemes(env);
-  if (!force && cur && Date.now() - new Date(cur.at) < THEMES_EVERY) return null;
-  const since = new Date(Date.now() - 7 * 86400000).toISOString();
-  const rows = await env.DB.prepare(`SELECT id, title, content, fields FROM items
-    WHERE created_at >= ? AND COALESCE(category, auto_category, '') != 'spam' ORDER BY created_at DESC LIMIT ?`).bind(since, THEMES_MAX_ITEMS).all();
-  const list = rows.results.map((it) => ({ id: it.id, text: themeLine(it) })).filter((x) => x.text.trim().length > 2);
-  if (list.length < 5) return null;
-  const raw = await env.AI.run(env.AI_MODEL || DEFAULT_MODEL, {
-    messages: [{ role: 'system', content: THEMES_PROMPT }, { role: 'user', content: list.map((x, i) => `${i + 1}. ${x.text}`).join('\n') }],
-    max_tokens: 2500,
-    temperature: 0,
-  });
-  const themes = parseThemes(raw, list.map((x) => x.id));
-  if (!themes.length) return { error: 'the AI answer could not be read' };
-  const out = { at: new Date().toISOString(), since, total: list.length, themes };
-  await env.DB.prepare('INSERT INTO cursors (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').bind(THEMES_KEY, JSON.stringify(out)).run();
-  return { themes: themes.length, from: list.length };
-}
-
-export function parseThemes(raw, ids) {
+function readJson(raw) {
   const res = typeof raw === 'string' ? raw : raw?.response ?? raw;
-  let o = res && typeof res === 'object' ? res : null;
-  if (!o) { const m = String(res ?? '').match(/\{[\s\S]*\}/); try { o = m ? JSON.parse(m[0]) : null; } catch { o = null; } }
-  const arr = Array.isArray(o?.themes) ? o.themes : Array.isArray(o) ? o : [];
-  const seen = new Map();
+  if (res && typeof res === 'object') return res;
+  const m = String(res ?? '').match(/\{[\s\S]*\}/);
+  try { return m ? JSON.parse(m[0]) : null; } catch { return null; }
+}
+const run = (env, system, user, max_tokens) => env.AI.run(env.AI_MODEL || DEFAULT_MODEL, { messages: [{ role: 'system', content: system }, { role: 'user', content: user }], max_tokens, temperature: 0 });
+
+export function parseNames(raw) {
+  const o = readJson(raw);
+  const arr = Array.isArray(o?.themes) ? o.themes : [];
+  const seen = new Set();
+  const out = [];
   for (const t of arr) {
     const name = String(t?.name || '').replace(/^["'\s]+|["'.\s]+$/g, '').slice(0, 60);
-    const kind = ['problem', 'request', 'praise'].includes(t?.kind) ? t.kind : 'problem';
-    const items = [...new Set((Array.isArray(t?.items) ? t.items : []).map(Number).filter((n) => n >= 1 && n <= ids.length).map((n) => ids[n - 1]))];
-    if (!name || !items.length) continue;
-    const key = name.toLowerCase();
-    if (seen.has(key)) { const e = seen.get(key); e.items = [...new Set([...e.items, ...items])]; continue; }
-    seen.set(key, { name, kind, items });
+    if (!name || seen.has(name.toLowerCase())) continue;
+    seen.add(name.toLowerCase());
+    out.push({ name, kind: KINDS.includes(t?.kind) ? t.kind : 'problem' });
   }
-  return [...seen.values()].filter((t) => t.items.length >= 2).sort((a, b) => b.items.length - a.items.length).slice(0, 24);
+  return out.slice(0, 26);
+}
+export function parseAssign(raw, n, nThemes) {
+  const o = readJson(raw) || {};
+  const out = [];
+  for (let i = 1; i <= n; i++) {
+    const v = o[i] ?? o[String(i)];
+    out.push([...new Set((Array.isArray(v) ? v : []).map(Number).filter((x) => x >= 1 && x <= nThemes).map((x) => x - 1))].slice(0, 3));
+  }
+  return out;
+}
+
+// Un paso del trabajo. Devuelve qué hizo (o null si no había nada que hacer).
+export async function themesStep(env, { force = false } = {}) {
+  if (!env.AI) return null;
+  let job = await getKey(env, JOB_KEY);
+  if (!job) {
+    const cur = await getThemes(env);
+    if (!force && cur && Date.now() - new Date(cur.at) < THEMES_EVERY) return null;
+    const since = new Date(Date.now() - 7 * 86400000).toISOString();
+    const rows = await env.DB.prepare(`SELECT id, title, content, fields FROM items
+      WHERE created_at >= ? AND COALESCE(category, auto_category, '') != 'spam' ORDER BY created_at DESC LIMIT ?`).bind(since, THEMES_MAX_ITEMS).all();
+    const list = rows.results.map((it) => ({ id: it.id, text: themeLine(it) })).filter((x) => x.text.trim().length > 2);
+    if (list.length < 5) return null;
+    const themes = parseNames(await run(env, NAMES_PROMPT, list.map((x) => `- ${themeLine({ fields: '[]', content: x.text }, 60)}`).join('\n'), 900));
+    if (themes.length < 3) return { error: 'the AI answer could not be read' };
+    job = { since, started: new Date().toISOString(), themes, list, next: 0, hits: themes.map(() => []) };
+    await putKey(env, JOB_KEY, job);
+    return { step: 'names', themes: themes.length, items: list.length };
+  }
+  const part = job.list.slice(job.next, job.next + BATCH);
+  const res = parseAssign(await run(env, ASSIGN_PROMPT(job.themes), part.map((x, i) => `${i + 1}. ${x.text}`).join('\n'), 40 + part.length * 9), part.length, job.themes.length);
+  res.forEach((ts, i) => ts.forEach((t) => job.hits[t].push(part[i].id)));
+  job.next += part.length;
+  if (job.next < job.list.length) { await putKey(env, JOB_KEY, job); return { step: 'assign', done: job.next, of: job.list.length }; }
+  const themes = job.themes.map((t, i) => ({ ...t, items: job.hits[i] })).filter((t) => t.items.length >= 2).sort((a, b) => b.items.length - a.items.length);
+  await putKey(env, THEMES_KEY, { at: new Date().toISOString(), since: job.since, total: job.list.length, themes });
+  await env.DB.prepare('DELETE FROM cursors WHERE key = ?').bind(JOB_KEY).run();
+  return { step: 'saved', themes: themes.length };
+}
+
+// "Update now": todos los pasos seguidos (unas 7 llamadas a la IA).
+export async function buildThemesNow(env) {
+  await env.DB.prepare('DELETE FROM cursors WHERE key = ?').bind(JOB_KEY).run();
+  let r = await themesStep(env, { force: true });
+  for (let i = 0; i < 12 && r && !r.error && r.step !== 'saved'; i++) r = await themesStep(env);
+  return r;
 }

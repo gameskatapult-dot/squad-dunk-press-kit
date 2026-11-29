@@ -156,7 +156,7 @@ El 8-nov la app pasó el límite diario gratis de D1 (5 millones de filas leída
 
 ## Temas de la semana (nov 2026)
 
-El inicio ya no abre con "N to review" (casi nadie marca estados). Ahora muestra cuántos llegaron esta semana y la tarjeta "This week's topics": la IA lee lo de los últimos 7 días (hasta 300, sin spam) y lo agrupa en temas con nombre, separados en Problems / Requests / What they like, con cuántos feedbacks hay en cada uno. Tocar un tema abre esos feedbacks. Se rehace sola dos veces por día (cuando no queda nada nuevo por leer) y con "Update now" (como mucho cada 30 min, para cuidar la cuota de IA). Se guarda en `cursors` (clave `themes_v1`); no necesita migración.
+El inicio ya no abre con "N to review" (casi nadie marca estados). Ahora muestra cuántos llegaron esta semana y la tarjeta "This week's topics": la IA lee lo de los últimos 7 días (hasta 300, sin spam), propone temas con nombre y después, en tandas de 50, dice a qué tema va cada feedback (unas 7 llamadas, de a una por corrida), separados en Problems / Requests / What they like, con cuántos feedbacks hay en cada uno. Tocar un tema abre esos feedbacks. Se rehace sola dos veces por día (cuando no queda nada nuevo por leer) y con "Update now" (como mucho cada 30 min, para cuidar la cuota de IA). Se guarda en `cursors` (clave `themes_v1`); no necesita migración.
 
 "Most requested" pasó a llamarse "Most reactions on Discord" (las encuestas del juego no tienen reacciones). En "To review" hay un botón para marcar como "Reviewed" todo lo nuevo de hace más de una semana (queda anotado en el historial de cada uno).
 
