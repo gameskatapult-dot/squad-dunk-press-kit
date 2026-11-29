@@ -196,29 +196,38 @@ const THEMES_EVERY = 12 * 3600 * 1000;
 const THEMES_MAX_ITEMS = 300;
 const BATCH = 50;
 const KINDS = ['problem', 'request', 'praise'];
-const THEMES_V = 2; // los guardados con otra versión se rehacen enseguida
+const THEMES_V = 3; // los guardados con otra versión se rehacen enseguida
 
-const NAMES_PROMPT = `You read player feedback for DUNK, an online 3v3 arcade basketball game, and list the themes that come up the most, so the team knows what to look at this week.
+const NAMES_PROMPT = `You read player feedback for DUNK, an online 3v3 arcade basketball game, and list the problems and requests that come up the most, so the team knows what to look at this week.
 Reply with ONLY a JSON object, no other text:
 {"themes":[{"name":"...","kind":"problem"}]}
 
 kind is one of:
 - "problem": something is wrong, broken, hard, confusing, unfair or annoying.
-- "request": they ask for something new or more of something.
-- "praise": something they enjoy.
+- "request": they ask for something new or more of something. Start request names with "Wants", like "Wants a ranked mode".
 
 Rules for names:
 - 2 to 6 plain English words that name the specific thing AND what players say about it. A good name says what is wrong, wanted or liked.
 - Never use vague words like "issues", "problems", "mechanics", "options", "feedback", "improvements" or "general". Bad: "Dribbling issues", "Shooting mechanics", "Game performance", "Customization options". Say what about it instead.
 - One idea per theme. Do not make two themes that mean the same thing.
 
-Make 6 to 9 problem themes, 6 to 9 request themes and 5 to 8 praise themes (players praise many different things: name each one, like a specific move, feeling or mode they enjoy), starting with the ones that come up most. Only themes that several players mention.`;
+Make 7 to 10 problem themes and 7 to 10 request themes, starting with the ones that come up most. Only themes that several players mention. Do not list praise here.`;
+
+// Lo que les gusta va aparte y solo con las partes buenas: si no, la IA lo junta todo en "el juego es divertido".
+const PRAISE_PROMPT = `You read what players of DUNK, an online 3v3 arcade basketball game, said they ENJOYED, and list the specific things they like, so the team knows what to protect.
+Reply with ONLY a JSON object, no other text:
+{"themes":[{"name":"...","kind":"praise"}]}
+
+- Make 6 to 9 themes, each one a SPECIFIC thing they enjoy: a move or mechanic, a mode, playing with other people, the feel, the style or look, the voice chat, the physics, the competition… whatever they actually name.
+- 2 to 5 plain English words, like "Playing with friends" or "Smooth movement". Never generic names like "Gameplay is fun", "Good game" or "Everything".
+- Add ONE last theme named exactly "Fun overall" for praise that names nothing specific.
+- Only themes that several players mention.`;
 
 const ASSIGN_PROMPT = (themes) => `You sort player feedback for DUNK, an online 3v3 arcade basketball game, into themes.
 Themes:
 ${themes.map((t, i) => `${i + 1}. ${t.name} (${t.kind})`).join('\n')}
 
-You get numbered feedbacks, one per line. For EACH feedback, list the numbers of the themes it clearly talks about (0 to 3 themes; [] when none fits). A problem theme only fits if the player complains about that; a praise theme only if they like that; a request theme only if they ask for that.
+You get numbered feedbacks, one per line. For EACH feedback, list the numbers of the themes it clearly talks about (0 to 4 themes; [] when none fits). A problem theme only fits if the player complains about that; a praise theme only if they like that (the "liked:" part or clear praise); a request theme only if they ask for that. Use "Fun overall" only when the praise names nothing more specific.
 Reply with ONLY a JSON object mapping each feedback number to its theme numbers, like {"1":[2],"2":[],"3":[1,7]}.`;
 
 export async function getThemes(env) {
@@ -255,14 +264,14 @@ export function parseNames(raw) {
     seen.add(name.toLowerCase());
     out.push({ name, kind: KINDS.includes(t?.kind) ? t.kind : 'problem' });
   }
-  return out.slice(0, 26);
+  return out.slice(0, 30);
 }
 export function parseAssign(raw, n, nThemes) {
   const o = readJson(raw) || {};
   const out = [];
   for (let i = 1; i <= n; i++) {
     const v = o[i] ?? o[String(i)];
-    out.push([...new Set((Array.isArray(v) ? v : []).map(Number).filter((x) => x >= 1 && x <= nThemes).map((x) => x - 1))].slice(0, 3));
+    out.push([...new Set((Array.isArray(v) ? v : []).map(Number).filter((x) => x >= 1 && x <= nThemes).map((x) => x - 1))].slice(0, 4));
   }
   return out;
 }
@@ -279,8 +288,12 @@ export async function themesStep(env, { force = false } = {}) {
       WHERE created_at >= ? AND COALESCE(category, auto_category, '') != 'spam' ORDER BY created_at DESC LIMIT ?`).bind(since, THEMES_MAX_ITEMS).all();
     const list = rows.results.map((it) => ({ id: it.id, text: themeLine(it) })).filter((x) => x.text.trim().length > 2);
     if (list.length < 5) return null;
-    const themes = parseNames(await run(env, NAMES_PROMPT, list.map((x) => `- ${themeLine({ fields: '[]', content: x.text }, 60)}`).join('\n'), 900));
-    if (themes.length < 3) return { error: 'the AI answer could not be read' };
+    const bad = list.map((x) => x.text.split('; ').filter((p) => !p.startsWith('liked: ')).join('; ')).filter(Boolean);
+    const good = list.map((x) => x.text.split('; ').filter((p) => p.startsWith('liked: ')).map((p) => p.slice(7)).join('; ')).filter(Boolean);
+    const named = parseNames(await run(env, NAMES_PROMPT, bad.map((t) => `- ${t.slice(0, 120)}`).join('\n'), 700)).filter((t) => t.kind !== 'praise');
+    const praise = good.length >= 5 ? parseNames(await run(env, PRAISE_PROMPT, good.map((t) => `- ${t.slice(0, 80)}`).join('\n'), 400)).map((t) => ({ ...t, kind: 'praise' })) : [];
+    const themes = [...named, ...praise];
+    if (named.length < 3) return { error: 'the AI answer could not be read' };
     job = { since, started: new Date().toISOString(), themes, list, next: 0, hits: themes.map(() => []) };
     await putKey(env, JOB_KEY, job);
     return { step: 'names', themes: themes.length, items: list.length };
