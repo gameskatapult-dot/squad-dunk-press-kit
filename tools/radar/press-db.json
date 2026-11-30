@@ -856,6 +856,21 @@
    "reason": "DUNK + basket + juego",
    "source": "google: DUNK バスケ ゲーム",
    "firstSeen": "2026-11-29"
+  },
+  "gamewith.jp/gamedb/6054/articles/66473": {
+   "id": "564b8bef70",
+   "url": "https://gamewith.jp/gamedb/6054/articles/66473",
+   "outlet": "GameWith",
+   "host": "gamewith.jp",
+   "title": "本格ストリートバスケ スマホ向け対戦型ゲーム『スマッシュダンク』×「黒子のバスケ」復刻コラボが開催！ログインイベントやコラボ限定ガチャなどが登場！ - ゲームウィズ",
+   "desc": "2026年11月30日(月)、ファイブクロスが贈る本格ストリートバスケ スマホ向け対戦型ゲーム『スマッシュダンク』は、人気アニメ「黒子のバスケ」との復刻コラボイベントを開催した。",
+   "image": "https://img.gamewith.jp/article/thumbnail/gamearticle/6054/rectangle/66473.png?t=1796028796",
+   "lang": "ja",
+   "date": "2026-11-30",
+   "status": "revisar",
+   "reason": "DUNK + basket + juego",
+   "source": "google: DUNK バスケ ゲーム",
+   "firstSeen": "2026-11-30"
   }
  },
  "rejected": {
@@ -942,30 +957,10 @@
   "gn:CBMiqwFBVV95cUxPM29xRnRucTBVWjFhaVBTTW9PaTQ5NHlCeG9mMDVWVWt0VjJLTExqMVBjckEyNFI5YWQzNWRsZ0dGcFpRX1NzcXZNX2ZlaXJhMFJyR3M5NGhLX0NjN2xqVmloRHJBVVJQcC1CLW0wczhhQW1fVVNOR3lGcmVxZk0xTGs3NmhnWFU3bmJxaGcwb3hpQkRlbklUVzNZY3FTSm9IbUtMblZiX3FNVmPSAasBQVVfeXFMTzNvcUZ0bnEwVVoxYWlQU01vT2k0OTR5QnhvZjA1VlVrdFYyS0xMajFQY3JBMjRSOWFkMzVkbGdHRnBaUV9Tc3F2TV9mZWlyYTBSckdzOTRoS19DYzdsalZpaERyQVVSUHAtQi1tMHM4YUFtX1VTTkd5RnJlcWZNMUxrNzZoZ1hVN25icWhnMG94aUJEZW5JVFczWWNxU0pvSG1LTG5WYl9xTVZj": "2026-11-27",
   "gn:CBMiQEFVX3lxTE1Tc2hPRU12N19XMWFLRzlZdWFqMUVON0hqWU9CTHpuUUZCZS1qMHoxU1NlYUR0ZFM5NE9lNy1xQzg": "2026-11-27",
   "gn:CBMiR0FVX3lxTFBmUkVFaWItaVY1Z3RBSmJnMi1FUFl1MmZGSV9LUzhPVXlZbFdFQTJFbk1zS203dFlUTWJpaVJvdmQ1UGx0UjhF": "2026-11-29",
-  "gn:CBMiSkFVX3lxTE92QjhZZFZMYnZnVVpNNkVPZ05VZHh2UnJTY2FLNWlxZXVLMkwtT2Nmb01xSzhCdUZ6LThJVVdNcmVldjhXa1FOQTh3": "2026-11-29"
+  "gn:CBMiSkFVX3lxTE92QjhZZFZMYnZnVVpNNkVPZ05VZHh2UnJTY2FLNWlxZXVLMkwtT2Nmb01xSzhCdUZ6LThJVVdNcmVldjhXa1FOQTh3": "2026-11-29",
+  "gn:CBMiWkFVX3lxTE9hZ2lJQUZXbm9hYWpkT0k3ZDQtV0xrcmd4WjBaYmZpbmcycUpiRkkyUG9MRUhjR3BuaF9MX2J3VGNYMGRsaVJvMXo3bVY5X1pxNjgtR3pWN1o4QQ": "2026-11-30"
  },
  "runs": [
-  {
-   "date": "2026-11-13T00:35:40.873Z",
-   "command": "scan",
-   "found": 1,
-   "requests": 28,
-   "kb": 611
-  },
-  {
-   "date": "2026-11-13T00:35:44.060Z",
-   "command": "approve",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-11-13T00:35:44.295Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
   {
    "date": "2026-11-14T21:46:53.645Z",
    "command": "scan",
@@ -1290,6 +1285,27 @@
   },
   {
    "date": "2026-11-29T13:43:28.614Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-11-30T11:35:25.568Z",
+   "command": "scan",
+   "found": 1,
+   "requests": 30,
+   "kb": 1521
+  },
+  {
+   "date": "2026-11-30T11:35:25.774Z",
+   "command": "approve",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-11-30T11:35:25.998Z",
    "command": "site",
    "found": 0,
    "requests": 0,

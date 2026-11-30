@@ -1,11 +1,12 @@
-# Prensa DUNK — 2026-11-29
+# Prensa DUNK — 2026-11-30
 
-41 artículos · 28 en el sitio · 11 idiomas
+42 artículos · 28 en el sitio · 11 idiomas
 
 ## Para revisar
 
 | Fecha | Medio | Título | Idioma | Por qué | Estado | id |
 |---|---|---|---|---|---|---|
+| 2026-11-30 | GameWith | [本格ストリートバスケ スマホ向け対戦型ゲーム『スマッシュダンク』×「黒子のバスケ」復刻コラボが開催！ログインイベントやコラボ限定ガチャなどが登場！ - ゲームウィズ](https://gamewith.jp/gamedb/6054/articles/66473) | ja | DUNK + basket + juego | revisar | `564b8bef70` |
 | 2026-11-26 | Vandal | [GTA 6: Todas las misiones de Dunk](https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos/misiones-de-dunk) | es | DUNK + basket + juego | revisar | `d15248f4ff` |
 | 2026-11-26 | ゲームハック | [オトメイト新作「MIX DUNK -KING OF BASKETBALL-」本日発売！](https://gamehack.jp/387869/) | ja | DUNK + basket + juego | revisar | `e8762a170b` |
 | 2026-11-26 | GameWith | [『MIX DUNK -KING OF BASKETBALL-』のゲーム紹介【最新情報まとめ】 - ゲームウィズ](https://gamewith.jp/gamedb/15974) | ja | DUNK + basket + juego | revisar | `6aa1848963` |
