@@ -1,12 +1,12 @@
 # Radar DUNK — 2026-11-30
 
-301 posts · 6.4 M visitas en total · 193 creadores
+301 posts · 6.9 M visitas en total · 193 creadores
 
 | Origen | Posts | Visitas |
 |---|---:|---:|
 | Jestr | 0 | 0 |
 | orgánico | 0 | 0 |
-| sin marcar | 301 | 6.4 M |
+| sin marcar | 301 | 6.9 M |
 
 ## Para revisar
 
@@ -189,24 +189,24 @@
 
 | Red | Creador | Título | Visitas | +24h | Fecha | Origen | Estado |
 |---|---|---|---:|---:|---|---|---|
-| instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfZyn2-EVbr/) | I Am UNGUARDABLE!!! | 1.6 M | +0 | 2026-11-06 | ? | en-sitio |
+| instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfZyn2-EVbr/) | I Am UNGUARDABLE!!! | 2.1 M | +475 mil | 2026-11-06 | ? | en-sitio |
 | instagram | [@misly_official](https://www.instagram.com/misly_official/reel/DfDKv7xkQkU/) | 3 CO-OP games to play with your friends | 834 mil | +0 | 2026-10-28 | ? | en-sitio |
 | instagram | [@prestonxdc](https://www.instagram.com/prestonxdc/reel/DfCs5MUlNL_/) | The BEST Basketball Game I've Ever Played | 475 mil | +0 | 2026-10-28 | ? · pagado | en-sitio |
+| instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfCmSz6FSUZ/) | HE CAN'T BE STOPPED!!! #gaming #indiegames #gamingmemes #dunk | 460 mil | +56 mil | 2026-10-28 | ? · pagado | en-sitio |
 | instagram | [@garimpandojogosoficial](https://www.instagram.com/garimpandojogosoficial/reel/DfDM1M1hHbp/) | Nesse jogo você pode dar um toco no seu amigo até na Lua | 439 mil | +0 | 2026-10-28 | ? | en-sitio |
-| instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfCmSz6FSUZ/) | HE CAN'T BE STOPPED!!! #gaming #indiegames #gamingmemes #dunk | 404 mil | +0 | 2026-10-28 | ? · pagado | en-sitio |
 | youtube | [@theRadBrad](https://www.youtube.com/watch?v=XUPaBn0zVyA) | GTA 6 Walkthrough Gameplay Part 10 - SLAM DUNK (GRAND THEFT AUTO 6) | 371 mil | +43 mil | 2026-11-27 | ? | revisar |
 | instagram | [@imjustjarrod](https://www.instagram.com/imjustjarrod/reel/DfDYuLYKXXe/) | Physics-based, first-person basketball, and it gets chaotic fast | 241 mil | +0 | 2026-10-28 | ? · pagado | en-sitio |
 | youtube | [@NBA](https://www.youtube.com/watch?v=P6J3X2f8T6A) | Cooper Flagg Went AIRBORNE with a Windmill Dunk | 216 mil | +1.472 | 2026-11-06 | ? | revisar |
+| instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfDdNQEkgZQ/) | HOW DID HE HIT THAT?! #gaming #indiegames #gamingmemes #dunk | 172 mil | +15 mil | 2026-10-28 | ? · pagado | en-sitio |
 | tiktok | [@garimpandojogos](https://www.tiktok.com/@garimpandojogos/video/7701805584739290374) | NESSE JOGO VOCÊ PODE DAR UM TOCO NO SEU AMIGO ATÉ NA LUA — DUNK! DUNK! | 164 mil | +0 | 2026-10-28 | ? | en-sitio |
 | youtube | [@TAMEROYUN](https://www.youtube.com/watch?v=CG6fy9hU-R8) | BÜYÜK SOYGUN! GTA 6 TÜRKÇE DUBLAJ 11. Bölüm | 164 mil | +37 mil | 2026-11-28 | ? | revisar |
-| instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfDdNQEkgZQ/) | HOW DID HE HIT THAT?! #gaming #indiegames #gamingmemes #dunk | 157 mil | +0 | 2026-10-28 | ? · pagado | en-sitio |
 | youtube | [@capjoga](https://www.youtube.com/watch?v=-nzfxktqUR8) | 4 IDIOTAS JOGANDO BASQUETE EM PRIMEIRA PESSOA | 153 mil | +3.344 | 2026-11-14 | ? | revisar |
 | instagram | [@don_indies](https://www.instagram.com/don_indies/reel/DfC7w0EOYpK/) | El faul no existe y nadie te va a cobrar nada | 101 mil | +0 | 2026-10-28 | ? | en-sitio |
 | instagram | [@tayancruz](https://www.instagram.com/tayancruz/reel/DfCncNhD-QN/) | Nesse basquete dá pra derrubar seu amigo no ar | 65 mil | +0 | 2026-10-28 | ? · pagado | en-sitio |
 | instagram | [@duckinvaders](https://www.instagram.com/duckinvaders/reel/DfCs-zKRLeW/) | An actually good basketball video game #gaming #pcgaming #indiegame | 60 mil | +0 | 2026-10-28 | ? | en-sitio |
+| instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfDsnQ0Pe_p/) | Welcome To Dunk City!!! #gaming #indiegame #dunk #memes | 53 mil | +13 mil | 2026-10-29 | ? · pagado | en-sitio |
 | instagram | [@oyundem](https://www.instagram.com/oyundem/reel/DfKOBcCuauj/) | Arkadaşlarınızla beraber sokak basketbolu maçları yapabileceğiniz fizi | 47 mil | +0 | 2026-10-31 | ? | en-sitio |
 | youtube | [@euroleague](https://www.youtube.com/watch?v=0GqyEqHTups) | TOP 10 PLAYS / HUGE BLOCKS, DUNKS & A HALF-COURT BUZZER! / RS ROUND 13 | 42 mil | +1.156 | 2026-11-21 | ? | revisar |
-| instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfDsnQ0Pe_p/) | Welcome To Dunk City!!! #gaming #indiegame #dunk #memes | 40 mil | +0 | 2026-10-29 | ? · pagado | en-sitio |
 | instagram | [@prestonxdc](https://www.instagram.com/prestonxdc/reel/DfDb7nvFJT9/) | Most Fun I've had Playing a Basketball Game #gaming #dunk | 35 mil | +0 | 2026-10-28 | ? · pagado | en-sitio |
 | youtube | [@ZalalenA](https://www.youtube.com/watch?v=OWqNb47WSw4) | Dennis Rodman’s Spectacular Fast-Break Dunk Over Larry Bird | 34 mil | +925 | 2026-11-24 | ? | revisar |
 | youtube | [@JXIY_au](https://www.youtube.com/watch?v=Eel7yjKMc3g) | HE KEPT BANKING THREES… THEN DID THIS?! 😭🏀 | 30 mil | +3 | 2026-11-02 | ? | revisar |
@@ -524,9 +524,9 @@
 - [@chewyradar](https://www.instagram.com/p/DfCmVDaS4z3/) — 838 (último dato 2026-11-08T21:00Z)
 - [@prestonxdc](https://www.instagram.com/prestonxdc/reel/DfDb7nvFJT9/) — 35 mil (último dato 2026-11-08T21:00Z)
 - [@sointhisgame](https://www.instagram.com/sointhisgame/reel/DfKVMb3uREd/) — 3.872 (último dato 2026-11-08T21:00Z)
-- [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfCmSz6FSUZ/) — 404 mil (último dato 2026-11-08T21:00Z)
-- [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfDdNQEkgZQ/) — 157 mil (último dato 2026-11-08T21:00Z)
-- [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfDsnQ0Pe_p/) — 40 mil (último dato 2026-11-08T21:00Z)
+- [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfCmSz6FSUZ/) — 460 mil (último dato 2026-11-30T11:00Z)
+- [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfDdNQEkgZQ/) — 172 mil (último dato 2026-11-30T11:00Z)
+- [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfDsnQ0Pe_p/) — 53 mil (último dato 2026-11-30T11:00Z)
 - [@duckinvaders](https://www.instagram.com/duckinvaders/reel/DfCs-zKRLeW/) — 60 mil (último dato 2026-11-08T21:00Z)
 - [@oyundem](https://www.instagram.com/oyundem/reel/DfKOBcCuauj/) — 47 mil (último dato 2026-11-08T21:00Z)
 - [@proximo.save](https://www.instagram.com/proximo.save/reel/DfJ5Nq2DyPF/) — 7.322 (último dato 2026-11-08T21:00Z)
@@ -542,6 +542,6 @@
 - [@viewie25](https://www.instagram.com/viewie25/reel/DfDWSP0J_8Y/) — 641 (último dato 2026-11-08T01:00Z)
 - [@iam.calypto](https://www.instagram.com/iam.calypto/reel/DfCm6q3O4yk/) — 20 mil (último dato 2026-11-08T21:00Z)
 - [@strooba.indiegames](https://www.instagram.com/strooba.indiegames/reel/DfDXgIZyX4Z/) — 2.337 (último dato 2026-11-08T21:00Z)
-- [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfZyn2-EVbr/) — 1.6 M (último dato 2026-11-08T21:00Z)
+- [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfZyn2-EVbr/) — 2.1 M (último dato 2026-11-30T11:00Z)
 - [@glowyxp](https://www.instagram.com/glowyxp/reel/DfPlyxpIthu/) — 1.323 (último dato 2026-11-08T21:00Z)
 - [@little.acrimony](https://www.instagram.com/little.acrimony/reel/DfUPW4jGdqF/) — 2.690 (último dato 2026-11-08T21:00Z)
