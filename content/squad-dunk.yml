@@ -402,7 +402,7 @@ localization:
               acción, no desde una cámara distante.
           - icon: ""
             title: SIENTE LA FÍSICA
-            body: DUNK usa mecánicas basadas en físicas para que el básquetbol se sienta más vivo,
+            body: DUNK usa mecánicas basadas en físicas para que el baloncesto se sienta más vivo,
               físico e impredecible. Bloqueos, tiros, robos, rebotes, movimiento y
               contacto forman parte de cada momento.
           - icon: ""
@@ -499,7 +499,7 @@ localization:
           platform: "Plataforma"
           platform_value: "PC · Steam"
           players: "Jugadores"
-          players_value: "1⁠–⁠8 · en línea de 1v1 a 4v4"
+          players_value: "1⁠–⁠8 · en línea de 1c1 a 4c4"
           release: "Lanzamiento"
           release_value: "Por anunciar"
           price: "Precio"
@@ -521,7 +521,7 @@ localization:
             about: Acerca de
             press: Prensa
           eyebrow: Vídeo del juego
-          tagline: Básquetbol en primera persona para 1⁠–⁠8 jugadores. De 1v1 a 4v4.
+          tagline: Baloncesto en primera persona para 1⁠–⁠8 jugadores. De 1c1 a 4c4.
           play: Ver vídeo del juego
           close: Cerrar video
           fallback: Abrir en YouTube
@@ -580,7 +580,7 @@ localization:
             - PC — Steam
           tags_items:
             - Deportes
-            - Básquetbol
+            - Baloncesto
             - Cooperativo en línea
             - Físicas
             - JcJ
@@ -602,14 +602,14 @@ localization:
         features:
           title: Características
           items:
-            - Básquetbol en primera persona para 1⁠–⁠8 jugadores
-            - Partidas online de 1v1 a 4v4
+            - Baloncesto en primera persona para 1⁠–⁠8 jugadores
+            - Partidas online de 1c1 a 4c4
             - Pases, bloqueos, derribos y dunks basados en físicas
             - Juego en solitario para perfeccionar tu habilidad
             - Chat de proximidad
-            - Canchas de colegio, jungla y luna con mecánicas propias
+            - Canchas de colegio, selva y luna con mecánicas propias
             - Apariencias, cosméticos y gestos desbloqueables
-            - Salas privadas, incluidas partidas 5v1
+            - Salas privadas, incluidas partidas 5c1
         media:
           title: "Material"
           videos: Videos
@@ -619,24 +619,24 @@ localization:
           original: Original ↗
           video_cards:
             - title: Avance del juego
-              description: Preview de gameplay de básquetbol en primera persona basado en físicas.
+              description: Preview de gameplay de baloncesto en primera persona basado en físicas.
               label: Ver en YouTube
             - title: Tráiler de presentación
               description: Próximamente
               label: Próximamente
           items:
             - title: Arena
-              alt: Un estadio de básquetbol repleto, con la ciudad y globos aerostáticos de fondo.
+              alt: Un estadio de baloncesto repleto, con la ciudad y globos aerostáticos de fondo.
             - title: Partido en el colegio
-              alt: Partido de básquetbol en primera persona en una cancha de colegio al atardecer.
+              alt: Partido de baloncesto en primera persona en una cancha de colegio al atardecer.
             - title: Bandeja
-              alt: Una bandeja en primera persona, con la pelota sobre el aro al atardecer.
-            - title: Cancha de la jungla
-              alt: Otro jugador en la cancha de básquetbol de la jungla.
+              alt: Una bandeja en primera persona, con el balón sobre el aro al atardecer.
+            - title: Cancha de la selva
+              alt: Otro jugador en la cancha de baloncesto de la selva.
             - title: El equipo
               alt: Jugadores reunidos en la cancha exterior del colegio.
             - title: Cancha lunar
-              alt: Una cancha de básquetbol en la luna, con la Tierra en el cielo nocturno.
+              alt: Una cancha de baloncesto en la luna, con la Tierra en el cielo nocturno.
             - title: Tienda
               alt: La tienda, con percheros de ropa, balones y el mostrador.
         branding:
