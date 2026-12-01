@@ -34,17 +34,20 @@ jobs:
       - name: Refresh counts
         run: node scripts/refresh-community.js
 
+      - name: Complete hand-added fan tweets (avatars)
+        run: node tools/radar/tweets.mjs fill
+
       - name: Commit and deploy when counts changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- pages/community/community.json; then
+          if git diff --quiet -- pages/community/community.json pages/community/tweets.json && [ -z "$(git status --porcelain -- pages/community/tweets tools/radar/tweets.json)" ]; then
             echo "No changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add pages/community/community.json
+          git add pages/community/community.json pages/community/tweets.json pages/community/tweets tools/radar/tweets.json
           git commit -m "Refresh community view counts"
           git push origin HEAD:main
           gh workflow run pages.yml --ref main
