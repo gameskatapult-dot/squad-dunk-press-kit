@@ -1,12 +1,12 @@
-# Radar DUNK — 2026-11-30
+# Radar DUNK — 2026-12-01
 
-301 posts · 7.2 M visitas en total · 193 creadores
+300 posts · 7.1 M visitas en total · 192 creadores
 
 | Origen | Posts | Visitas |
 |---|---:|---:|
 | Jestr | 0 | 0 |
 | orgánico | 0 | 0 |
-| sin marcar | 301 | 7.2 M |
+| sin marcar | 300 | 7.1 M |
 
 ## Para revisar
 
@@ -63,7 +63,6 @@
 | youtube | [@21Game-q3m](https://www.youtube.com/watch?v=ftwW1L1PLO8) | This Dunk Literally Made It Rain 💸🏀 | 8.340 | +3 | 2026-11-13 | ? | revisar |
 | youtube | [@OneSportsPHL](https://www.youtube.com/watch?v=HxLOIvvgLeo) | Jedric Solomon THROWS ONE-HANDED DUNK for NU vs UE in 1Q / UAAP Season | 485 | +3 | 2026-11-13 | ? | revisar |
 | youtube | [@palubrr](https://www.youtube.com/watch?v=eDgSyYzTEBM) | ENCONTREI UM JOGO DE BASQUETE DIFERENTE DE TUDO! 🏀 / DUNK Playtest | 1.540 | +27 | 2026-11-14 | ? | revisar |
-| youtube | [@capjoga](https://www.youtube.com/watch?v=-nzfxktqUR8) | 4 IDIOTAS JOGANDO BASQUETE EM PRIMEIRA PESSOA | 153 mil | +3.344 | 2026-11-14 | ? | revisar |
 | youtube | [@GurmeetMishri](https://www.youtube.com/watch?v=vkU9Is33UDQ) | THIS BASKETBALL DUNK WAS INSANE! 😱🔥 / What a Jump! | 11 | +0 | 2026-11-14 | ? | revisar |
 | youtube | [@SqueezyGirlHD](https://www.youtube.com/watch?v=igUi7NnPpKw) | 🏀🔥 Insane Dunk Challenge 😱 / Jump Dunk 3D Game 🎮 #JumpDunk3D #Gami | 1.006 | +0 | 2026-11-14 | ? | revisar |
 | youtube | [@SqueezyGirlHD](https://www.youtube.com/watch?v=KoafkVzZynA) | 🏀 Jump Dunk 3D 🔥 / Crazy Dunk Challenge 😱 / Best Basketball Gamepla | 582 | +0 | 2026-11-13 | ? | revisar |
@@ -160,7 +159,6 @@
 | youtube | [@HitsuraangKulisaw](https://www.youtube.com/watch?v=jpqFqbXPRlY) | This is why we love school ball 🏀🔥 #basketball #shorts | 1.008 | +24 | 2026-11-28 | ? | revisar |
 | youtube | [@HitsuraangKulisaw](https://www.youtube.com/watch?v=IuBPpiezioE) | The best play of the game right here 😤🔥 #basketball #shorts | 1.009 | +8 | 2026-11-27 | ? | revisar |
 | bilibili | [颜天玥](https://www.bilibili.com/video/BV1AU1uzhEM9) | 「MIX DUNK -KING OF BASKETBALL-」发售倒计时语音合集（附OP+PV） | 58 |  | 2026-11-28 | ? | revisar |
-| youtube | [@ztmsecond](https://www.youtube.com/watch?v=Ao03xtsI0f8) | Posterized 360 Dunk / DUNK Playtest  FPS Basketball Game | 1.494 | +181 | 2026-11-28 | ? | revisar |
 | youtube | [@DunkLabHQ](https://www.youtube.com/watch?v=SyEdpl7kftE) | Alperen Sengun Posterized Rayan Rupert | 1.007 | +856 | 2026-11-29 | ? | revisar |
 | youtube | [@cs2playdemo](https://www.youtube.com/watch?v=RJ3vKPx9NRw) | DONK'S DUNK / BASKETBALL AI VERSION / #basketball #donk | 1.115 | +21 | 2026-11-28 | ? | revisar |
 | youtube | [@Daniq7777](https://www.youtube.com/watch?v=CwAAZAfRhU8) | Which Dunk Is Cleaner: 1, 2, or 3? 🔥🏀 | 3 |  | 2026-11-28 | ? | revisar |
@@ -200,7 +198,6 @@
 | instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfDdNQEkgZQ/) | HOW DID HE HIT THAT?! #gaming #indiegames #gamingmemes #dunk | 172 mil | +15 mil | 2026-10-28 | ? · pagado | en-sitio |
 | tiktok | [@garimpandojogos](https://www.tiktok.com/@garimpandojogos/video/7701805584739290374) | NESSE JOGO VOCÊ PODE DAR UM TOCO NO SEU AMIGO ATÉ NA LUA — DUNK! DUNK! | 164 mil | +0 | 2026-10-28 | ? | en-sitio |
 | youtube | [@TAMEROYUN](https://www.youtube.com/watch?v=CG6fy9hU-R8) | BÜYÜK SOYGUN! GTA 6 TÜRKÇE DUBLAJ 11. Bölüm | 164 mil | +37 mil | 2026-11-28 | ? | revisar |
-| youtube | [@capjoga](https://www.youtube.com/watch?v=-nzfxktqUR8) | 4 IDIOTAS JOGANDO BASQUETE EM PRIMEIRA PESSOA | 153 mil | +3.344 | 2026-11-14 | ? | revisar |
 | instagram | [@don_indies](https://www.instagram.com/don_indies/reel/DfC7w0EOYpK/) | El faul no existe y nadie te va a cobrar nada | 111 mil | +9.567 | 2026-10-28 | ? | en-sitio |
 | instagram | [@tayancruz](https://www.instagram.com/tayancruz/reel/DfCncNhD-QN/) | Nesse basquete dá pra derrubar seu amigo no ar | 70 mil | +4.354 | 2026-10-28 | ? · pagado | en-sitio |
 | instagram | [@duckinvaders](https://www.instagram.com/duckinvaders/reel/DfCs-zKRLeW/) | An actually good basketball video game #gaming #pcgaming #indiegame | 63 mil | +2.220 | 2026-10-28 | ? | en-sitio |
@@ -307,7 +304,7 @@
 | tiktok | [@sphinx.d.saiyan](https://www.tiktok.com/@sphinx.d.saiyan/video/7701832351403330846) | HOW DID HE HIT THAT?! #gaming #indiegames #gamingmemes #dunk | 1.539 | +0 | 2026-10-28 | ? · pagado | en-sitio |
 | instagram | [@lofichay_](https://www.instagram.com/lofichay_/reel/DfCnB8TBIqZ/) | ¡Imagina jugar al baloncesto con tus amigos, pero en la Luna! | 1.535 | +6 | 2026-10-28 | ? · pagado | en-sitio |
 | youtube | [@ChromusHomus](https://www.youtube.com/watch?v=AfP1SsLF3Ls) | Grand Theft Dunko 6 | 1.495 | +0 | 2026-11-22 | ? | revisar |
-| youtube | [@ztmsecond](https://www.youtube.com/watch?v=Ao03xtsI0f8) | Posterized 360 Dunk / DUNK Playtest  FPS Basketball Game | 1.494 | +181 | 2026-11-28 | ? | revisar |
+| youtube | [@ztmsecond](https://www.youtube.com/watch?v=Ao03xtsI0f8) | Posterized 360 Dunk / DUNK Playtest  FPS Basketball Game | 1.494 | +181 | 2026-11-28 | ? | en-sitio |
 | instagram | [@bullet.hammer](https://www.instagram.com/bullet.hammer/reel/DfC0NU6xuXV/) | Game: DUNK. PEAK but just the basketball part | 1.477 | +0 | 2026-10-28 | ? · pagado | en-sitio |
 | youtube | [@MNCHdoughnuts](https://www.youtube.com/watch?v=g8fFG7M1udA) | Bro told me to pass 💀 | 1.473 | +8 | 2026-11-18 | ? | en-sitio |
 | instagram | [@wyrigo.indiegames](https://www.instagram.com/wyrigo.indiegames/reel/DfDWLt9Spht/) | How To Dunk on Your Friends | 1.472 | +1 | 2026-10-28 | ? | en-sitio |
