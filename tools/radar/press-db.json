@@ -958,30 +958,10 @@
   "gn:CBMiQEFVX3lxTE1Tc2hPRU12N19XMWFLRzlZdWFqMUVON0hqWU9CTHpuUUZCZS1qMHoxU1NlYUR0ZFM5NE9lNy1xQzg": "2026-11-27",
   "gn:CBMiR0FVX3lxTFBmUkVFaWItaVY1Z3RBSmJnMi1FUFl1MmZGSV9LUzhPVXlZbFdFQTJFbk1zS203dFlUTWJpaVJvdmQ1UGx0UjhF": "2026-11-29",
   "gn:CBMiSkFVX3lxTE92QjhZZFZMYnZnVVpNNkVPZ05VZHh2UnJTY2FLNWlxZXVLMkwtT2Nmb01xSzhCdUZ6LThJVVdNcmVldjhXa1FOQTh3": "2026-11-29",
-  "gn:CBMiWkFVX3lxTE9hZ2lJQUZXbm9hYWpkT0k3ZDQtV0xrcmd4WjBaYmZpbmcycUpiRkkyUG9MRUhjR3BuaF9MX2J3VGNYMGRsaVJvMXo3bVY5X1pxNjgtR3pWN1o4QQ": "2026-11-30"
+  "gn:CBMiWkFVX3lxTE9hZ2lJQUZXbm9hYWpkT0k3ZDQtV0xrcmd4WjBaYmZpbmcycUpiRkkyUG9MRUhjR3BuaF9MX2J3VGNYMGRsaVJvMXo3bVY5X1pxNjgtR3pWN1o4QQ": "2026-11-30",
+  "gn:CBMie0FVX3lxTE50czN6d01hYW5YaTFYV2JNbFpycDF1bS1ucW14eE5FVERGTXV0ZmJyXzZfajJSbWhrNlVKTldNUk1FeHpTVWZxODVoeG9uMUowUGlhNEwtT19BQ2RDNmtrWm00LWVZR3JvR2dfQnJUckQtekg2MjN4emJ2SQ": "2026-12-01"
  },
  "runs": [
-  {
-   "date": "2026-11-14T21:46:53.645Z",
-   "command": "scan",
-   "found": 2,
-   "requests": 31,
-   "kb": 1636
-  },
-  {
-   "date": "2026-11-14T21:46:53.881Z",
-   "command": "approve",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-11-14T21:46:54.125Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
   {
    "date": "2026-11-15T11:38:58.368Z",
    "command": "scan",
@@ -1306,6 +1286,27 @@
   },
   {
    "date": "2026-11-30T11:35:25.998Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-01T13:04:24.394Z",
+   "command": "scan",
+   "found": 0,
+   "requests": 30,
+   "kb": 1489
+  },
+  {
+   "date": "2026-12-01T13:04:24.603Z",
+   "command": "approve",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-01T13:04:24.842Z",
    "command": "site",
    "found": 0,
    "requests": 0,
