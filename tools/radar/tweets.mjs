@@ -3,6 +3,7 @@
 // Usage: node tools/radar/tweets.mjs add <x.com status url> [--text "shorter quote"]
 //        node tools/radar/tweets.mjs remove <id>
 //        node tools/radar/tweets.mjs site
+//        node tools/radar/tweets.mjs fill   (fetch avatar/likes for entries added by hand without one; runs in CI)
 // Tweet text, name and avatar come from X's public embed endpoint (no login). Avatars are saved next to
 // tweets.json so the site never hotlinks X.
 import fs from 'node:fs'
@@ -52,8 +53,21 @@ async function add (url) {
   console.log(`  + @${entry.handle} — ${entry.text}`)
 }
 
+// Entries can be added to tweets.json by hand (id, url, name, handle, date, text) when X can't be reached;
+// `fill` completes them from the embed endpoint. The site skips any entry still missing its avatar.
+async function fill () {
+  for (const entry of list.filter(t => !t.avatar)) {
+    try {
+      const tweet = await fetchTweet(entry.id)
+      Object.assign(entry, { url: `https://x.com/${tweet.handle}/status/${entry.id}`, name: entry.name || tweet.name, handle: tweet.handle, date: tweet.date, text: entry.text || tweet.text, likes: tweet.likes, avatar: await saveAvatar(tweet) })
+      console.log(`  + @${entry.handle}`)
+    } catch (e) { console.error(`  ${entry.id}: ${e.message}`) }
+  }
+  save()
+}
+
 function site () {
-  const out = list.map(({ id, url, name, handle, date, text, avatar }) => ({ id, url, name, handle, date, text, avatar }))
+  const out = list.filter(t => t.avatar).map(({ id, url, name, handle, date, text, avatar }) => ({ id, url, name, handle, date, text, avatar }))
   fs.writeFileSync(SITE_JSON, '[\n' + out.map(t => '  ' + JSON.stringify(t)).join(',\n') + '\n]\n')
   console.log(`Sitio: ${out.length} tweets.`)
 }
@@ -62,4 +76,5 @@ const [cmd, arg] = process.argv.slice(2)
 if (cmd === 'add') await add(arg)
 else if (cmd === 'remove') { const n = list.length; list.splice(0, n, ...list.filter(t => t.id !== arg)); save(); console.log(n === list.length ? 'no estaba' : 'quitado') }
 else if (cmd === 'site') site()
-else console.log('node tools/radar/tweets.mjs add <url> [--text "..."] | remove <id> | site')
+else if (cmd === 'fill') { await fill(); site() }
+else console.log('node tools/radar/tweets.mjs add <url> [--text "..."] | remove <id> | site | fill')
