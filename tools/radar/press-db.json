@@ -959,30 +959,11 @@
   "gn:CBMiR0FVX3lxTFBmUkVFaWItaVY1Z3RBSmJnMi1FUFl1MmZGSV9LUzhPVXlZbFdFQTJFbk1zS203dFlUTWJpaVJvdmQ1UGx0UjhF": "2026-11-29",
   "gn:CBMiSkFVX3lxTE92QjhZZFZMYnZnVVpNNkVPZ05VZHh2UnJTY2FLNWlxZXVLMkwtT2Nmb01xSzhCdUZ6LThJVVdNcmVldjhXa1FOQTh3": "2026-11-29",
   "gn:CBMiWkFVX3lxTE9hZ2lJQUZXbm9hYWpkT0k3ZDQtV0xrcmd4WjBaYmZpbmcycUpiRkkyUG9MRUhjR3BuaF9MX2J3VGNYMGRsaVJvMXo3bVY5X1pxNjgtR3pWN1o4QQ": "2026-11-30",
-  "gn:CBMie0FVX3lxTE50czN6d01hYW5YaTFYV2JNbFpycDF1bS1ucW14eE5FVERGTXV0ZmJyXzZfajJSbWhrNlVKTldNUk1FeHpTVWZxODVoeG9uMUowUGlhNEwtT19BQ2RDNmtrWm00LWVZR3JvR2dfQnJUckQtekg2MjN4emJ2SQ": "2026-12-01"
+  "gn:CBMie0FVX3lxTE50czN6d01hYW5YaTFYV2JNbFpycDF1bS1ucW14eE5FVERGTXV0ZmJyXzZfajJSbWhrNlVKTldNUk1FeHpTVWZxODVoeG9uMUowUGlhNEwtT19BQ2RDNmtrWm00LWVZR3JvR2dfQnJUckQtekg2MjN4emJ2SQ": "2026-12-01",
+  "gn:CBMivwFBVV95cUxOclNseDFOMnB2U2lScHpIVzlXRGsyV3hkcW5HcWtHRGp2QVBVYzZkS0dka3B6b29iUWwtUDNwVnpsMU9UMm9sbzNEM0FEOUh0NzFPaVkyZjhQU1FCM2F1VE5FM3dTZzdQX1hzTVJlNl82R2RYVEFTckIzSTRwSDRxSGJtb3VYYXEyWXg2VU1XWk15ZXZGMFIxMXJ2cDhPWS1BSTQ5Z3hjbHoyQkV5ZHBYMXhmNS1mSUMydkpDTTdQaw": "2026-12-02",
+  "gn:CBMidkFVX3lxTFA5b0Z5aDgxcDFCdWl2OE9HS1NUajJ1dUJxdFRjUjNWRjZVcEZXdUxHQUsyQ1F0MGptYm4yYWEwZ2NWRnVQM1F0aXl1QTZ1T1hqWDQ2RjNHVllvUUs3LUx5S1U4Ukc2emZmbGhHWEtCYm9uYVlTTVE": "2026-12-02"
  },
  "runs": [
-  {
-   "date": "2026-11-15T11:38:58.368Z",
-   "command": "scan",
-   "found": 0,
-   "requests": 28,
-   "kb": 527
-  },
-  {
-   "date": "2026-11-15T11:39:02.158Z",
-   "command": "approve",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-11-15T11:39:02.377Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
   {
    "date": "2026-11-16T17:48:34.285Z",
    "command": "scan",
@@ -1307,6 +1288,27 @@
   },
   {
    "date": "2026-12-01T13:04:24.842Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-02T11:12:13.717Z",
+   "command": "scan",
+   "found": 0,
+   "requests": 33,
+   "kb": 2059
+  },
+  {
+   "date": "2026-12-02T11:12:28.457Z",
+   "command": "approve",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-02T11:12:28.712Z",
    "command": "site",
    "found": 0,
    "requests": 0,
