@@ -38,11 +38,14 @@ export async function ensureTables(env) {
       changes TEXT NOT NULL DEFAULT '[]', matched_at TEXT, created_at TEXT NOT NULL, created_by TEXT)`),
   ]);
   // Los updates que Trapo pegó en el hilo se cargan una sola vez.
+  // Si la lista cambió (se sumaron versiones), se agregan las que falten, sin duplicar.
   const seeded = await env.DB.prepare("SELECT value FROM cursors WHERE key = 'updates_seed'").first();
-  if (!seeded && SEED_UPDATES.length) {
-    const stmts = SEED_UPDATES.map((u) => env.DB.prepare('INSERT INTO updates (version, released_at, body, changes, created_at, created_by) VALUES (?, ?, ?, ?, ?, ?)')
-      .bind(u.version || null, u.released_at, u.body, JSON.stringify(splitChanges(u.body)), now(), 'Discord updates'));
-    stmts.push(env.DB.prepare("INSERT INTO cursors (key, value) VALUES ('updates_seed', ?) ON CONFLICT(key) DO NOTHING").bind(now()));
+  const want = JSON.stringify(SEED_UPDATES.length);
+  if (seeded?.value !== want && SEED_UPDATES.length) {
+    const stmts = SEED_UPDATES.map((u) => env.DB.prepare(`INSERT INTO updates (version, released_at, body, changes, created_at, created_by)
+      SELECT ?, ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM updates WHERE version = ?)`)
+      .bind(u.version || null, u.released_at, u.body, JSON.stringify(splitChanges(u.body)), now(), 'Discord updates', u.version || ''));
+    stmts.push(env.DB.prepare("INSERT INTO cursors (key, value) VALUES ('updates_seed', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(want));
     await env.DB.batch(stmts);
   }
   ready = true;
@@ -184,7 +187,10 @@ async function knownTopics(env) {
 
 // Qué playtest toca leer: primero los que nunca se leyeron (del más viejo al más nuevo), después el último si llegó harto feedback nuevo.
 async function nextPlaytest(env) {
-  const pts = await listPlaytests(env);
+  const real = await listPlaytests(env);
+  if (!real.length) return null;
+  // Lo de antes del primer playtest también se lee (como un "playtest" más), para comparar con los updates viejos.
+  const pts = [{ id: 'before', start_at: '0000' }, ...real];
   for (let i = 0; i < pts.length; i++) {
     const p = pts[i];
     const until = pts[i + 1]?.start_at || '9999';
@@ -310,7 +316,30 @@ export async function matchStep(env) {
     return { step: 'match', update: u.version || u.id, fixed: pairs.length };
   }
   await putKey(env, 'match_sig', sig);
-  return null;
+  const n = await applyFixes(env);
+  return n ? { step: 'apply', items: n } : null;
+}
+
+// Los feedbacks cuyo tema (todos sus temas de problema/pedido) ya arregló un update, y que se mandaron antes de ese update,
+// pasan a estado "Fixed". Solo toca los que siguen abiertos; queda anotado en el historial de cada uno.
+export async function applyFixes(env) {
+  const fixed = (await env.DB.prepare("SELECT id, fixed_in, fixed_at FROM topics WHERE status = 'fixed' AND fixed_at IS NOT NULL AND merged_into IS NULL AND kind != 'praise'").all()).results;
+  if (!fixed.length) return 0;
+  const rows = (await env.DB.prepare(`SELECT x.item_id, x.topic_id, t.status AS tstatus, t.kind, t.fixed_at, t.fixed_in, i.created_at, i.status
+    FROM item_topics x JOIN topics t ON t.id = x.topic_id JOIN items i ON i.id = x.item_id
+    WHERE i.status IN ('new', 'reviewed', 'planned', 'in_progress') AND t.kind != 'praise' AND t.merged_into IS NULL
+      AND x.item_id IN (SELECT y.item_id FROM item_topics y JOIN topics u ON u.id = y.topic_id WHERE u.status = 'fixed')`).all()).results;
+  const byItem = new Map();
+  for (const r of rows) { if (!byItem.has(r.item_id)) byItem.set(r.item_id, []); byItem.get(r.item_id).push(r); }
+  const at = now(), stmts = [];
+  for (const [id, ts] of byItem) {
+    if (!ts.every((t) => t.tstatus === 'fixed' && t.fixed_at && ts[0].created_at < t.fixed_at)) continue;
+    const v = ts.map((t) => t.fixed_in).filter(Boolean).sort().at(-1) || 'an update';
+    stmts.push(env.DB.prepare("UPDATE items SET status = 'fixed', updated_at = ?, updated_by = ? WHERE id = ?").bind(at, `Update ${v}`, id));
+    stmts.push(env.DB.prepare('INSERT INTO activity (item_id, user_name, action, at) VALUES (?, ?, ?, ?)').bind(id, 'Game updates', `set status to Fixed (fixed in ${v})`, at));
+  }
+  for (let i = 0; i < stmts.length; i += 50) await env.DB.batch(stmts.slice(i, i + 50));
+  return stmts.length / 2;
 }
 
 // "Update now": varios pasos seguidos.
@@ -371,7 +400,8 @@ export async function editTopic(env, id, body, user) {
   if (!sets.length) return { ok: true };
   sets.push('updated_at = ?', 'updated_by = ?'); vals.push(at, user.name);
   await env.DB.prepare(`UPDATE topics SET ${sets.join(', ')} WHERE id = ?`).bind(...vals, t.id).run();
-  return { ok: true };
+  const applied = body.status === 'fixed' ? await applyFixes(env) : 0;
+  return { ok: true, applied };
 }
 
 export async function addUpdate(env, body, user) {

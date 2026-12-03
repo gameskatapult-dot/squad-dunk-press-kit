@@ -1,7 +1,227 @@
 // Updates del juego publicados en #beta-updates de Discord (pegados por Trapo el 2026-12-03).
 // Se cargan solos una vez (clave updates_seed en cursors). Los nuevos se pegan desde el panel.
-// Solo desde la v0.6.8: lo anterior es de antes de que el panel tuviera feedback.
+// Todas desde la v0.5.12 (la v0.5.12 no tenía hora, va al mediodía).
 export const SEED_UPDATES = [
+  {
+    version: 'v0.5.12', released_at: '2026-07-12T12:00:00Z', body: `First Beta Update
+- Early Jungle environment
+- Smoother environment switching
+- Saved character customization
+- Fixes for the dab animation and head movement`,
+  },
+  {
+    version: 'v0.5.13', released_at: '2026-07-12T20:00:00Z', body: `v0.5.13 Beta Update
+- Environment-specific team palettes, including a colour-blind-friendly red/blue option
+- Coloured sweatbands so teams are easier to identify
+- Game Settings and Match Settings menus
+- Full controls screen (F1)
+- Cancel a charged jump with Ctrl
+- Buzzer-beater support: shots released before time expires still count
+- Reworked teammate boosts: jump as you reach another player's hands
+- Fixed the Jungle ball respawning near the fences`,
+  },
+  {
+    version: 'v0.5.14', released_at: '2026-07-13T10:58:00Z', body: `Update v0.5.14 - Small improvements
+- Clearer scoreboard and countdown timer UI
+- Improved hoop score detection and net physics
+- Shots only count when the ball goes down through the hoop
+- More saturated Jungle team shirts
+- Fixed the Jungle referee T-pose`,
+  },
+  {
+    version: 'v0.5.16', released_at: '2026-07-20T12:42:00Z', body: `Update v0.5.16 - New Crossover Dribble
+- New crossover move while dribbling (Middle Mouse Button)
+- Regular dribble sits more naturally at the player's side
+- Layups take vertical aim into account
+- Refined ball and hoop net interaction`,
+  },
+  {
+    version: 'v0.5.17', released_at: '2026-07-21T09:47:00Z', body: `Update v0.5.17 - Gameplay Polish
+- Referee animation at match start
+- Players fade out when too close to your camera
+- Audio for the crossover
+- Fixed right hand stuck in a pose after passing while moving`,
+  },
+  {
+    version: 'v0.5.18', released_at: '2026-07-21T19:20:00Z', body: `Update v0.5.18 - Further Polish
+- Dynamic hairstyles with secondary motion
+- Camera keeps wider field of view while airborne and running
+- Boosts activate automatically in a teammate's boost area; opponents can't boost each other
+- Fixed the Jungle scoreboard showing no text`,
+  },
+  {
+    version: 'v0.5.24', released_at: '2026-07-24T09:14:00Z', body: `Update v0.5.24 - Dynamic Ball Reactions
+- Players in defensive stance react when hit by a fast ball
+- Referee reacts when hit by a ball
+- More reliable ball impact sounds
+- Match setting to mute the opposing team's voice chat
+- Fixed dynamic hair not working in builds
+- Fixed not being able to jump straight up to finish a play after a gather
+- Host disconnect returns players to the main menu with a clear message`,
+  },
+  {
+    version: 'v0.5.34', released_at: '2026-07-28T16:57:00Z', body: `Update v0.5.34 - New Moon Environment
+- New Moon court with lower gravity
+- Head follows free-look more naturally
+- Legs extend during airborne shots`,
+  },
+  {
+    version: 'v0.5.38', released_at: '2026-08-05T11:32:00Z', body: `Update v0.5.38 - New name DUNK, Moon Court Improvements and General Polish
+- Moon hoop graphics, force field around the Moon court, impact effects and sounds
+- Leaving the Moon court makes you suffocate and lose stamina
+- Sand footstep and landing sounds on the Moon
+- Jumping into a ceiling slows you smoothly
+- Dunks require a valid height range and the correct side of the backboard
+- Fixed ball misbehaving when the host dunked
+- Left and right handed dunks and boost jumps
+- Cleaner layup release
+- Menus no longer leave basketball controls active in the background
+- Fixed jump animation not playing right after grabbing the ball`,
+  },
+  {
+    version: 'v0.5.42', released_at: '2026-08-10T15:59:00Z', body: `Update v0.5.42 - Emote Wheel, Spectator Mode and Gameplay Improvements
+- Emote wheel (G) and new emotes
+- Spectator mode with free camera
+- Steal attempts can slap nearby empty-handed players, with an off-screen hit indicator
+- Fewer cases of players in the wrong position, falling through the map or camera jumps after loading
+- Fixed head snapping during dunks for non-host players
+- Fewer ball jumps, delayed handoffs and position corrections after throws for non-host players
+- Fixed head rotating erratically when looking up or down
+- Name tags stay centred above heads
+- Better blocking around the Moon force field
+- Matches no longer require every player to be inside the court to start`,
+  },
+  {
+    version: 'v0.5.43', released_at: '2026-08-11T08:56:00Z', body: `Update v0.5.43 - Practice Progression and Audio Controls
+- Practice baskets count towards your personal total, with streaks
+- Separate volume sliders for voice chat, sound effects and music
+- Fixed other players' shots, passes and layups freezing mid-air
+- Fixed head freezing during crossovers
+- More reliable when several players join at once`,
+  },
+  {
+    version: 'v0.5.45', released_at: '2026-08-21T14:01:00Z', body: `Update v0.5.45 - Procedural Catching, Eye Tracking and Knockouts
+- Reworked catching: keep the incoming ball in view to catch automatically; E only picks up stationary balls
+- Eyes follow nearby players and the ball
+- Fast balls can knock players down; knocked-out players are dazed
+- Ball hits cause recoil and drain stamina
+- Settings toggles to hide the HUD and name tags
+- Controller support for spectator mode
+- Fixed a valid basket sometimes failing to register
+- Smaller referee
+- Minimum-charge jumps slightly stronger; full charge slightly faster`,
+  },
+  {
+    version: 'v0.5.47', released_at: '2026-08-25T15:20:00Z', body: `Update v0.5.47 - Knockout Voice Effect, Free Look Throws and Catching Polish
+- Knocked out players' voice is muffled instead of muted
+- Temporarily ungrabbable balls show a red highlight
+- Throw aiming works while using free look
+- Setting to prevent knockouts during practice
+- Very light hits no longer drain stamina
+- Steadier procedural catching
+- Fixed not being able to grab the ball right after a match started
+- Knockouts need a stronger, more direct impact
+- Automatic recovery when stuck against corners, slopes or the School statue
+- Fixed new players seeing someone holding the ball when they weren't
+- Fewer hitches when several people join`,
+  },
+  {
+    version: 'v0.5.50', released_at: '2026-09-05T16:00:00Z', body: `Update v0.5.50 - More Customisation, Bigger Courts and Smoother Multiplayer
+- Six new character presets, new hairstyles, clothing, mouths and eyes
+- Large court layout in the School environment for bigger teams
+- Court size options in match settings
+- Better hoop net movement on swishes
+- New match music track
+- Gameplay tips on the loading screen
+- Game starts straight in your own session without a main menu
+- Join someone's session several times without restarting`,
+  },
+  {
+    version: 'v0.5.53', released_at: '2026-09-14T10:46:00Z', body: `Update v0.5.53 - Pass Calls and Custom Controls
+- Call for Pass action (Middle Click)
+- Reworked shooting animations with a more natural release
+- Layups can be steered with sideways and backward input
+- Dunks start automatically at a valid position
+- Buzzer-beater support for airborne plays and dunks
+- Crossover right after getting the ball starts a dribble with the other hand
+- Controls can be changed from the F1 screen
+- Option to hide input hints
+- Clearer scoring feedback
+- High-five the referee
+- Defensive stance no longer makes nearby players snap upward`,
+  },
+  {
+    version: 'v0.5.55', released_at: '2026-09-18T13:26:00Z', body: `Update v0.5.55 - New Lobby Environment, Pause Menu and Public Lobbies
+- New lobby environment
+- New pause menu with lobby player list
+- Browse public lobbies (worldwide, nearby, friends), sorted by ping, players or name
+- Public or Friends Only lobbies with optional password
+- Connection quality indicator and FPS counter
+- On-court hints for new players
+- Smoother shooting animation
+- Practice baskets give 20 or 30 points
+- Running into a defender stops your momentum
+- Jump colliders match the character's body
+- Smoother match start`,
+  },
+  {
+    version: 'v0.5.63', released_at: '2026-09-25T16:47:00Z', body: `Update v0.5.63 - Jungle Vine Swinging and Layup Lessons
+- Refreshed Jungle scenery
+- Vine swinging in the Jungle
+- Talk to the Lobby referee and shopkeeper
+- Layup Lesson from the Lobby referee
+- Join requests for Friends Only lobbies
+- Hosts can kick players
+- Refined layup releases
+- Landing keeps horizontal momentum more smoothly
+- Fixed clothing clipping at the waist`,
+  },
+  {
+    version: 'v0.5.68', released_at: '2026-10-03T23:52:00Z', body: `Update v0.5.68 - Find a Match, Track Your Stats and Show Off
+- Matchmaking from the pause menu, solo or with a party of up to three
+- Matchmade games last seven minutes; opponents' voice muted
+- Ready Check for lobbies of two or three
+- Ball Spin emote
+- Dunks can fail and hit the rim if you're not close enough
+- Full-charge shots take slightly longer; layups need a quicker tap
+- Teams line up in formation at match start
+- New stamina bar look
+- Large court in Jungle and Moon
+- Clearer early-game guidance and shooting instructions
+- End-of-match stats, team totals and MVP
+- Match history and profiles
+- Anonymous feedback from the pause menu and a post-match questionnaire`,
+  },
+  {
+    version: 'v0.5.75', released_at: '2026-10-06T22:15:00Z', body: `Update v0.5.75 - Defensive Pressure, Pump Fakes and Matchmaking Improvements
+- Defenders put more pressure on dribblers; ball handlers shield the ball and slow down
+- New Pump Fake (Middle Mouse while aiming)
+- Starting a steal takes you out of defensive stance
+- Balls less likely to get stuck on hoop supports, and get freed if they do
+- Dunk camera shake, with a Reduce Motion setting
+- Match searches widen sooner (2v2 after 3 min, 1v1 after 5 min)
+- Matchmaking with distant friends works more reliably
+- Lobby stays open while searching
+- Match results show portraits; view stats, Steam profile or add friend
+- Recently Played With on Steam
+- Smoke puffs on sprint, jump and land
+- Improved lobby scenery`,
+  },
+  {
+    version: 'v0.5.83', released_at: '2026-10-16T17:35:00Z', body: `Update v0.5.83 - The Shop Is Open, Tickets, New Languages and Gameplay Improvements
+- Lobby shop with hairstyles and clothing, unlocked with tickets
+- Tickets from practice baskets (streak bonus) and completed matches
+- More practice balls for bigger groups
+- Improved dunk animations
+- Reworked pause menu with a matchmaking panel
+- Guests can leave a lobby to return to their own
+- Keep playing while waiting for a join request
+- Hosts can assign teams
+- Voice chat opt-in on first launch; crossed-out speaker icon
+- Pause-menu controls for voice chat and microphone
+- Spanish translation; change language without restarting
+- Improved overall game performance`,
+  },
   {
     version: 'v0.6.8', released_at: '2026-11-05T12:05:00Z', body: `Playtest Update v0.6.8: Rematches, Voice Chat, Discord Presence and more
 - Rematch voting after matchmade games
