@@ -54,6 +54,16 @@ h1, h2, h3 { margin: 0; }
 
 /* Header */
 .top { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.ptbar { background: var(--accent-soft); border-bottom: 1px solid var(--line); }
+.ptbar-in { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; padding: 12px 20px; max-width: 1400px; margin: 0 auto; }
+.ptbar .pt-k { font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.ptbar .pt-n { font-size: 20px; font-weight: 750; }
+.ptbar .pt-s { color: var(--text-2); font-size: 13.5px; }
+.ptbar .pt-tag { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
+.ptbar .pt-tag.old { background: var(--s4); color: #1a1100; }
+.ptbar .pt-tag.all { background: var(--surface-2); color: var(--text-2); }
+.ptbar .spacer { flex: 1; }
+@media (max-width: 700px) { .ptbar-in { padding: 10px 16px; } .ptbar .pt-n { font-size: 17px; } }
 .top-in { display: flex; align-items: center; gap: 14px; padding: 10px 20px; max-width: 1400px; margin: 0 auto; }
 .brand { font-weight: 800; font-size: 16px; letter-spacing: .2px; white-space: nowrap; }
 .brand b { color: var(--accent); }
@@ -382,6 +392,7 @@ details.sec[open] > summary { color: var(--text); }
   <img class="avatar" id="avatar" alt="">
   <a href="/auth/logout" class="signout">Sign out</a>
 </div></header>
+<div id="ptbar"></div>
 <main id="app"></main>
 <div class="bulk" id="bulk"></div>
 <div class="tip" id="tip"></div>
@@ -675,6 +686,7 @@ function render() {
   persist();
   document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === state.mode));
   hideTip();
+  renderPtBar();
   if (state.mode === 'simple') renderSimple(); else renderAdvanced();
 }
 
@@ -728,8 +740,7 @@ function renderSimple() {
       <li><b>Start reviewing</b> shows new feedback one at a time. Pick a status and the next one opens.</li>
       <li><b>Advanced</b> (top left) has every feedback with filters, the weekly review and more charts.</li></ol></div>
       <button class="btn" id="dismissWelcome">Got it</button></div>`}
-    <div class="topbar-row"><span>Showing</span>
-      <select class="select" id="sPt" aria-label="Playtest">${ptOptions()}</select>
+    <div class="topbar-row">
       <div class="spacer"></div>
       ${spamN ? `<button class="link-btn muted-link" data-go="spam" title="Nonsense answers are hidden from the inbox and charts">${fmt(spamN)} hidden as spam</button>` : ''}
       <button class="icon-btn dl" id="exportSimple" title="Download every feedback as an Excel file (also opens in Google Sheets)">${DL_ICON}<span>Download sheet</span></button></div>
@@ -879,6 +890,24 @@ function pendingCard() {
     <div class="list-simple">${list.slice(0, 6).map(row).join('') || '<div class="empty">Nothing pending from earlier playtests.</div>'}</div></div>`;
 }
 
+// Franja de arriba: qué playtest se está mirando, bien visible.
+function renderPtBar() {
+  const el = $('#ptbar');
+  const show = PT.playtests.length && (state.mode === 'simple' || ['all', 'inbox'].includes(state.tab));
+  if (!show) { el.innerHTML = ''; return; }
+  const sel = ptSel(), p = ptById(sel), latest = sel && sel === ptLatest();
+  const n = real(items.filter((i) => inPt(i, sel) && !i.duplicate_of)).length;
+  const range = p ? (() => { const s = new Date(p.start_at), e = new Date(p.end_at); const f = (d) => d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); return `${f(s)} – ${f(e)}`; })() : '';
+  const tag = !sel ? '<span class="pt-tag all">Every playtest</span>' : p.live ? '<span class="pt-tag">Happening now</span>' : latest ? '<span class="pt-tag">Latest playtest</span>' : '<span class="pt-tag old">Older playtest</span>';
+  el.innerHTML = `<div class="ptbar"><div class="ptbar-in">
+    <div><div class="pt-k">You're looking at</div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="pt-n">${sel ? esc(p.name) : 'All playtests'}</span>${tag}</div>
+      <div class="pt-s">${sel ? `${range}${p.build ? ' · mostly v' + esc(p.build) : ''} · ${fmt(n)} feedback (plus what arrived until the next playtest)` : `${fmt(n)} feedback from every playtest`}</div></div>
+    <div class="spacer"></div>
+    ${sel && !latest ? '<button class="btn" id="ptLatest">Back to the latest</button>' : ''}
+    <label class="small muted" style="display:flex;align-items:center;gap:8px">Change <select class="select" id="sPt" aria-label="Playtest">${ptOptions()}</select></label>
+  </div></div>`;
+}
+
 // Pestaña "Topics & fixes".
 const TVIEW = { pending: 'Still open', back: 'Back after a fix', fixed: 'Fixed', all: 'All topics' };
 function renderTopicsTab() {
@@ -967,7 +996,6 @@ function toolbar() {
   return `<div class="toolbar">
     <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input type="search" id="q" placeholder="Search feedback…" value="${esc(state.q)}"></div>
-    ${PT.playtests.length ? `<select class="select" id="fPt" aria-label="Playtest">${ptOptions()}</select>` : ''}
     <select class="select" id="fCat" aria-label="Topic"><option value="">All topics</option>${Object.entries(CAT).map(([k, v]) => `<option value="${k}" ${state.cat === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     <button class="icon-btn fbtn ${state.fOpen ? 'on' : ''}" id="fToggle" aria-expanded="${state.fOpen}">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters${nHidden ? ` · ${nHidden}` : ''}</button>
@@ -1451,6 +1479,7 @@ document.addEventListener('click', async (e) => {
     if (!fromHome) state.pt = 'all';
     goAdvanced('all', { ids: new Set(topicItemsIn(x, fromHome ? ptSel() : null)), idsLabel: x.name, sort: 'new' }); return;
   }
+  if (t.id === 'ptLatest') { state.pt = 'latest'; state.ids = null; state.idsLabel = ''; render(); return; }
   if (t.id === 'ptNow') {
     t.disabled = true; t.textContent = 'The AI is reading… (up to a minute)';
     try { PT = await call('/api/playtests/refresh', { method: 'POST', body: '{}' }); rebuildPT(); toast('Topics updated'); } catch (err) { toast("Couldn't update: " + err.message); }
