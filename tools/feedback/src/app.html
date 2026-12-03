@@ -123,9 +123,24 @@ h1, h2, h3 { margin: 0; }
 .tbadge { display: inline-block; font-size: 11px; font-weight: 600; line-height: 1.5; padding: 0 7px; border-radius: 999px; white-space: nowrap; background: var(--surface-2); color: var(--text-2); }
 .tbadge.new { background: color-mix(in srgb, var(--s1) 16%, transparent); color: var(--s1); }
 .tbadge.rep { background: color-mix(in srgb, var(--s4) 20%, transparent); color: var(--text); }
+.tbadge.tune { background: color-mix(in srgb, var(--s3) 14%, transparent); color: var(--text-2); }
 .tbadge.bad { background: color-mix(in srgb, var(--s2) 18%, transparent); color: var(--s2); }
 .tbadge.good { background: color-mix(in srgb, var(--s3) 18%, transparent); color: var(--s3); }
 .card.listen { border: 2px solid color-mix(in srgb, var(--s3) 45%, var(--line)); }
+.dgrid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; align-items: center; }
+.dbig { display: grid; place-items: center; }
+.donut path { cursor: pointer; } .donut path:hover { opacity: .85; }
+.donut .dc { font-weight: 800; fill: var(--text); } .donut .ds { fill: var(--muted); }
+.dside { display: flex; flex-direction: column; gap: 10px; }
+.dleg { display: flex; gap: 10px; align-items: flex-start; }
+.dleg i { width: 14px; height: 14px; border-radius: 4px; margin-top: 6px; flex: none; }
+.dleg b { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.dleg span { color: var(--text-2); font-size: 14px; }
+.dleg small { display: block; color: var(--muted); font-size: 12px; }
+.dminis-h { font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-top: 6px; }
+.dminis { display: flex; flex-wrap: wrap; gap: 12px; }
+.dmini { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: var(--text-2); }
+@media (max-width: 700px) { .dgrid { grid-template-columns: 1fr; } }
 .shead h2 { font-size: 20px; font-weight: 750; line-height: 1.25; margin: 0 0 6px; }
 .shead p { margin: 0 0 16px; color: var(--text-2); font-size: 14px; max-width: 900px; }
 .story { display: flex; flex-direction: column; }
@@ -779,7 +794,7 @@ function renderSimple() {
       <div class="spacer"></div>
       ${spamN ? `<button class="link-btn muted-link" data-go="spam" title="Nonsense answers are hidden from the inbox and charts">${fmt(spamN)} hidden as spam</button>` : ''}
       <button class="icon-btn dl" id="exportSimple" title="Download every feedback as an Excel file (also opens in Google Sheets)">${DL_ICON}<span>Download sheet</span></button></div>
-    ${listeningCard()}
+    ${donutCard()}
     <section class="hero">
       <div style="flex:1;min-width:220px">
         ${sel ? `<h1>${fmt(pool.length)} feedback from ${esc(ptName(sel))}</h1>
@@ -794,7 +809,7 @@ function renderSimple() {
         <span class="go"><button class="link-btn" data-go="inbox">Start reviewing →</button></span></div>
       <div class="tile" data-go="bugs"><span class="label">Open bugs</span><span class="value">${fmt(openBugs)}</span><span class="sub">not fixed yet</span>
         <span class="go"><button class="link-btn" data-go="bugs">See bugs →</button></span></div>
-      <div class="tile" data-go="topics"><span class="label">Still open from past playtests</span><span class="value">${fmt(pendN)}</span><span class="sub">${backN ? `<span class="trend-up">${fmt(backN)} came back after a fix</span>` : 'topics nobody marked as fixed'}</span>
+      <div class="tile" data-go="topics"><span class="label">On our list from past playtests</span><span class="value">${fmt(pendN)}</span><span class="sub">${backN ? `<span class="trend-up">${fmt(backN)} fixed, still fine-tuning</span>` : 'topics we are working through'}</span>
         <span class="go"><button class="link-btn" data-go="topics">See topics →</button></span></div>
     </div>
     ${PT.playtests.length ? ptTopicsCard(sel) : themesCard()}
@@ -884,7 +899,7 @@ const fixedAfter = (t, pid) => t.status === 'fixed' && t.fixed_at ? t.items.filt
 const isBack = (t, pid) => fixedAfter(t, pid) >= MIN_SEEN;
 const seenIn = (t) => PT.playtests.filter((p) => tCount(t, p.id) >= MIN_SEEN);
 function topicBadge(t, pid) {
-  if (t.status === 'fixed') return isBack(t, pid) ? ['bad', `Back after fix${t.fixed_in ? ' (' + t.fixed_in + ')' : ''}`] : ['good', `Fixed${t.fixed_in ? ' in ' + t.fixed_in : ''}`];
+  if (t.status === 'fixed') return isBack(t, pid) ? ['tune', `Fixed${t.fixed_in ? ' in ' + t.fixed_in : ''} · fine-tuning`] : ['good', `Fixed${t.fixed_in ? ' in ' + t.fixed_in : ''}`];
   if (t.status === 'wontfix') return ['muted', "Won't fix"];
   const idx = pid ? PT.playtests.findIndex((p) => p.id === pid) : PT.playtests.length;
   const before = PT.playtests.slice(0, Math.max(0, idx));
@@ -913,8 +928,8 @@ function fixOf(it) {
   else if (before.length) r = { kind: before.length === ts.length ? 'fixed' : 'part', t: before[0] };
   return (it._fix = r);
 }
-const fixLabel = (f) => f.kind === 'back' ? `Still happening after ${f.t.fixed_in || 'the fix'}` : `${f.kind === 'part' ? 'Partly fixed' : 'Fixed'} in ${f.t.fixed_in || 'an update'}`;
-const fixBadge = (it) => { const f = fixOf(it); return f ? `<span class="tbadge ${f.kind === 'back' ? 'bad' : 'good'}" title="${esc(f.t.name)}${f.t.fix_note ? ': ' + esc(f.t.fix_note) : ''}">${f.kind === 'back' ? '⚠ ' : '✓ '}${esc(fixLabel(f))}</span>` : ''; };
+const fixLabel = (f) => f.kind === 'back' ? `Sent after the fix in ${f.t.fixed_in || 'an update'}` : `${f.kind === 'part' ? 'Partly fixed' : 'Fixed'} in ${f.t.fixed_in || 'an update'}`;
+const fixBadge = (it) => { const f = fixOf(it); return f ? `<span class="tbadge ${f.kind === 'back' ? 'tune' : 'good'}" title="${esc(f.t.name)}${f.t.fix_note ? ': ' + esc(f.t.fix_note) : ''}">${f.kind === 'back' ? '' : '✓ '}${esc(fixLabel(f))}</span>` : ''; };
 const FIXF = { fixed: 'Fixed by an update', back: 'Still happening after a fix', open: 'Not fixed yet' };
 const liveTopics = () => [...topicById.values()].filter((t) => !t.merged_into);
 
@@ -929,7 +944,7 @@ function ptTopicsCard(sel) {
     const rows = list.filter((x) => x.kind === k).sort((a, b) => tCount(b, sel) - tCount(a, sel)).slice(0, 8);
     return `<div><h3><i style="background:${THEME_KIND[k][1]}"></i>${THEME_KIND[k][0]}</h3>${rows.map((x) => `<button class="theme pt" data-topic="${x.id}" title="${esc(x.name)}: ${tCount(x, sel)} feedback"><span class="tnw"><span class="tn">${esc(x.name)}</span>${k === 'praise' ? '' : badgeHtml(topicBadge(x, sel))}</span><span class="tb" style="width:${Math.max(4, (tCount(x, sel) / max) * 100)}%;background:${THEME_KIND[k][1]}"></span><span class="tc">${fmt(tCount(x, sel))}</span></button>`).join('') || '<div class="muted small" style="padding:7px 0;border-top:1px solid var(--line)">Nothing here.</div>'}</div>`;
   };
-  return `<div class="card themes-card"><div class="card-h"><h2>Topics ${sel ? 'in this playtest' : 'across all playtests'}</h2><span class="muted small">what players brought up the most · <span class="tbadge new">New</span> first time · <span class="tbadge rep">Repeated</span> came up before · <span class="tbadge bad">Back after fix</span></span></div>
+  return `<div class="card themes-card"><div class="card-h"><h2>Topics ${sel ? 'in this playtest' : 'across all playtests'}</h2><span class="muted small">what players brought up the most · <span class="tbadge new">New</span> first time · <span class="tbadge rep">Repeated</span> came up before · <span class="tbadge tune">Fine-tuning after a fix</span></span></div>
     <div class="themes">${['problem', 'request', 'praise'].map(col).join('')}</div>${foot}</div>`;
 }
 // Lo que salió en playtests anteriores y sigue sin resolverse.
@@ -941,8 +956,8 @@ function pendingTopics() {
 function pendingCard() {
   const list = pendingTopics(), last = ptLatest();
   const row = (t) => { const s = seenIn(t); const inLast = tCount(t, last) >= MIN_SEEN; return `<div class="li" data-topic="${t.id}"><div style="min-width:0"><div class="li-t">${esc(t.name)}</div>
-    <div class="li-s">${isBack(t) ? `<span class="tbadge bad">Back after fix${t.fixed_in ? ' (' + esc(t.fixed_in) + ')' : ''}</span> ` : ''}${s.length} ${s.length === 1 ? 'playtest' : 'playtests'} · ${inLast ? 'still coming up in the latest' : 'last seen in ' + esc(s.at(-1)?.name || '')}</div></div>${ptDots(t)}</div>`; };
-  return `<div class="card"><div class="card-h"><h2>Still open from past playtests</h2><span class="muted small">not marked as fixed yet</span><div class="spacer"></div>${list.length > 6 ? `<button class="link-btn" data-go="topics">See all ${fmt(list.length)}</button>` : ''}</div>
+    <div class="li-s">${isBack(t) ? `<span class="tbadge tune">Fixed${t.fixed_in ? ' in ' + esc(t.fixed_in) : ''} · fine-tuning</span> ` : ''}${s.length} ${s.length === 1 ? 'playtest' : 'playtests'} · ${inLast ? 'still coming up in the latest' : 'last seen in ' + esc(s.at(-1)?.name || '')}</div></div>${ptDots(t)}</div>`; };
+  return `<div class="card"><div class="card-h"><h2>On our list from past playtests</h2><span class="muted small">what we're still working through</span><div class="spacer"></div>${list.length > 6 ? `<button class="link-btn" data-go="topics">See all ${fmt(list.length)}</button>` : ''}</div>
     <div class="list-simple">${list.slice(0, 6).map(row).join('') || '<div class="empty">Nothing pending from earlier playtests.</div>'}</div></div>`;
 }
 
@@ -977,6 +992,65 @@ function listeningData() {
   const rows = [...per.values()].filter((r) => r.fixed || r.after).sort((a, b) => a.u.released_at.localeCompare(b.u.released_at));
   return { total: withTopic.length, fixed, back, rows };
 }
+// Torta: todo el feedback de todos los playtests, por tema, pintado según si un update ya lo arregló.
+const DSTATE = { fixed: ['Fixed', 'var(--s3)'], back: ['Fixed, still fine-tuning', 'color-mix(in srgb, var(--s3) 50%, var(--surface))'], open: ['On our list', 'var(--line-strong)'] };
+const tState = (t) => (t.status === 'fixed' ? (isBack(t) ? 'back' : 'fixed') : 'open');
+const itemState = (it) => { const f = fixOf(it); return f ? (f.kind === 'back' ? 'back' : 'fixed') : 'open'; };
+function arcPath(cx, cy, r0, r1, a0, a1) {
+  const p = (r, a) => `${(cx + r * Math.sin(a)).toFixed(2)} ${(cy - r * Math.cos(a)).toFixed(2)}`;
+  const big = a1 - a0 > Math.PI ? 1 : 0;
+  return `M${p(r1, a0)} A${r1} ${r1} 0 ${big} 1 ${p(r1, a1)} L${p(r0, a1)} A${r0} ${r0} 0 ${big} 0 ${p(r0, a0)} Z`;
+}
+function donutSvg(slices, size, { thick = 0.3, center = '', sub = '' } = {}) {
+  const total = slices.reduce((a, x) => a + x.value, 0) || 1, c = size / 2, r1 = c - 2, r0 = r1 * (1 - thick);
+  let a = 0;
+  const paths = slices.filter((x) => x.value).map((x) => {
+    const a1 = a + (x.value / total) * Math.PI * 2;
+    const d = slices.length === 1 || x.value === total ? `M${c} ${c - r1} A${r1} ${r1} 0 1 1 ${c - 0.01} ${c - r1} L${c - 0.01} ${c - r0} A${r0} ${r0} 0 1 0 ${c} ${c - r0} Z` : arcPath(c, c, r0, r1, a, a1);
+    a = a1;
+    return `<path d="${d}" fill="${x.color}" stroke="var(--surface)" stroke-width="2" ${x.attr || ''} data-tip="${x.tip}"></path>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" class="donut">${paths}
+    ${center ? `<text x="${c}" y="${c + (sub ? 2 : size * 0.06)}" text-anchor="middle" class="dc" style="font-size:${size * 0.2}px">${center}</text>` : ''}
+    ${sub ? `<text x="${c}" y="${c + size * 0.14}" text-anchor="middle" class="ds" style="font-size:${Math.max(10, size * 0.06)}px">${sub}</text>` : ''}</svg>`;
+}
+function donutCard() {
+  const topics = liveTopics().filter((t) => t.kind !== 'praise' && t.items.length);
+  if (!topics.length) return '';
+  const pool = real(items).filter((it) => !it.duplicate_of && (itemTopicIds.get(it.id) || []).some((id) => topicById.get(id)?.kind !== 'praise'));
+  const cnt = { fixed: 0, back: 0, open: 0 };
+  for (const it of pool) cnt[itemState(it)]++;
+  const pct = pool.length ? Math.round(((cnt.fixed + cnt.back) / pool.length) * 100) : 0;
+  // Tajadas: por estado del feedback y, dentro de cada estado, por tema (el primero de cada feedback). Los chicos se juntan.
+  const order = ['fixed', 'back', 'open'];
+  const groups = { fixed: new Map(), back: new Map(), open: new Map() };
+  for (const it of pool) {
+    const st = itemState(it), f = fixOf(it);
+    const tid = f ? f.t.id : (itemTopicIds.get(it.id) || []).find((id) => topicById.get(id)?.kind !== 'praise');
+    groups[st].set(tid, (groups[st].get(tid) || 0) + 1);
+  }
+  const slices = [];
+  for (const st of order) {
+    const ts = [...groups[st]].sort((x, y) => y[1] - x[1]);
+    for (const [tid, n] of ts.slice(0, 8)) { const t = topicById.get(tid); slices.push({ value: n, color: DSTATE[st][1], attr: `data-topic="${tid}"`, tip: `${esc(t?.name || '')}: ${fmt(n)} feedback · ${DSTATE[st][0]}${st !== 'open' && t?.fixed_in ? ' (' + esc(t.fixed_in) + ')' : ''}` }); }
+    const rest = ts.slice(8);
+    if (rest.length) slices.push({ value: rest.reduce((x, r) => x + r[1], 0), color: DSTATE[st][1], tip: `${rest.length} smaller topics · ${DSTATE[st][0]}` });
+  }
+  const tCount = (st) => groups[st].size;
+  const minis = PT.playtests.map((p) => {
+    const its = pool.filter((it) => ptOf(it) === p.id);
+    if (!its.length) return '';
+    const c = { fixed: 0, back: 0, open: 0 }; for (const it of its) c[itemState(it)]++;
+    const pp = Math.round(((c.fixed + c.back) / its.length) * 100);
+    return `<div class="dmini">${donutSvg(order.map((st) => ({ value: c[st], color: DSTATE[st][1], tip: `${esc(p.name)} · ${DSTATE[st][0]}: ${fmt(c[st])}` })), 84, { thick: 0.32, center: pp + '%' })}<span>${esc(p.name.replace('Playtest ', ''))}</span></div>`;
+  }).join('');
+  return `<div class="card listen dcard"><div class="card-h"><h2>Players talk, we fix 💪</h2><span class="muted small">all feedback from every playtest · each slice is a topic</span></div>
+    <div class="dgrid"><div class="dbig">${donutSvg(slices, 230, { thick: 0.34, center: pct + '%', sub: 'already answered' })}</div>
+      <div class="dside">${order.map((st) => `<div class="dleg"><i style="background:${DSTATE[st][1]}"></i><div><b>${fmt(cnt[st])}</b> <span>feedback · ${DSTATE[st][0].toLowerCase()}</span><small>across ${fmt(tCount(st))} ${tCount(st) === 1 ? 'topic' : 'topics'}</small></div></div>`).join('')}
+        ${minis ? `<div class="dminis-h">Per playtest</div><div class="dminis">${minis}</div>` : ''}</div></div>
+    <div class="themes-foot"><button class="link-btn" data-tab-go="updates">See which update fixed what →</button></div></div>`;
+}
+
 function listeningCard({ full = false } = {}) {
   const d = listeningData();
   // Temas de problemas y pedidos con al menos 3 feedbacks, en el orden en que aparecieron.
@@ -1020,7 +1094,7 @@ function listeningCard({ full = false } = {}) {
 }
 
 // Pestaña "Topics & fixes".
-const TVIEW = { pending: 'Still open', back: 'Back after a fix', fixed: 'Fixed', all: 'All topics' };
+const TVIEW = { pending: 'On our list', back: 'Fine-tuning after a fix', fixed: 'Fixed', all: 'All topics' };
 function renderTopicsTab() {
   const v = state.tView || 'pending';
   const all = liveTopics();
