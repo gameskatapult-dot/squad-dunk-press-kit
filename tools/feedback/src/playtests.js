@@ -210,8 +210,11 @@ export async function topicsStep(env) {
   await ensureTables(env);
   let job = await getKey(env, JOB_KEY);
   if (!job) {
+    // Entre playtest y playtest se cruzan los temas que ya hay con los updates, así los arreglos aparecen sin esperar a que se lea todo.
+    const m = await matchStep(env);
+    if (m) return m;
     const next = await nextPlaytest(env);
-    if (!next) return matchStep(env);
+    if (!next) return null;
     const rows = await env.DB.prepare(`SELECT id, title, content, fields, created_at FROM items
       WHERE created_at >= ? AND created_at < ? AND COALESCE(category, auto_category, '') != 'spam' AND duplicate_of IS NULL ORDER BY created_at`).bind(next.from, next.until).all();
     const list = rows.results.map((it) => ({ id: it.id, at: it.created_at, text: itemLine(it) })).filter((x) => x.text.trim().length > 2);
