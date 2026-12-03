@@ -125,6 +125,8 @@ h1, h2, h3 { margin: 0; }
 .tbadge.rep { background: color-mix(in srgb, var(--s4) 20%, transparent); color: var(--text); }
 .tbadge.bad { background: color-mix(in srgb, var(--s2) 18%, transparent); color: var(--s2); }
 .tbadge.good { background: color-mix(in srgb, var(--s3) 18%, transparent); color: var(--s3); }
+.card.listen { border: 2px solid color-mix(in srgb, var(--s3) 45%, var(--line)); }
+.card.listen h2 { font-size: 18px; }
 .lstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
 .lstats div { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
 .lstats b { font-size: 24px; font-weight: 750; font-variant-numeric: tabular-nums; }
@@ -760,6 +762,7 @@ function renderSimple() {
       <div class="spacer"></div>
       ${spamN ? `<button class="link-btn muted-link" data-go="spam" title="Nonsense answers are hidden from the inbox and charts">${fmt(spamN)} hidden as spam</button>` : ''}
       <button class="icon-btn dl" id="exportSimple" title="Download every feedback as an Excel file (also opens in Google Sheets)">${DL_ICON}<span>Download sheet</span></button></div>
+    ${listeningCard()}
     <section class="hero">
       <div style="flex:1;min-width:220px">
         ${sel ? `<h1>${fmt(pool.length)} feedback from ${esc(ptName(sel))}</h1>
@@ -779,7 +782,6 @@ function renderSimple() {
     </div>
     ${PT.playtests.length ? ptTopicsCard(sel) : themesCard()}
     ${pendingCard()}
-    ${listeningCard()}
     ${voiceCard}
     <div class="cards">
       <div class="card"><div class="card-h"><h2>Most reactions on Discord</h2><span class="muted small">still open</span><div class="spacer"></div><button class="link-btn" data-go="top">See all</button></div>
