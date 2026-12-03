@@ -15,7 +15,7 @@
   --text: #1b1916; --text-2: #4d463d; --muted: #7d7365;
   --accent: #c9631d; --accent-ink: #fff8ea; --accent-soft: #fbe8d6;
   --grid: #ece3d3;
-  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s3-soft: #8fd6b9;
   --st-new: #2a78d6; --st-reviewed: #6250d6; --st-planned: #eda100; --st-in_progress: #eb6834; --st-fixed: #1baf7a; --st-wontfix: #9a9890;
   --seq-0: #f1e9db; --seq-1: #cde2fb; --seq-2: #9ec5f4; --seq-3: #6da7ec; --seq-4: #3987e5; --seq-5: #256abf; --seq-6: #184f95;
   --shadow: 0 1px 2px rgba(20, 20, 18, .05), 0 4px 16px rgba(20, 20, 18, .04);
@@ -29,7 +29,7 @@
     --text: #fff8ea; --text-2: #cdc4b6; --muted: #9c9385;
     --accent: #ef8a3c; --accent-ink: #1b1916; --accent-soft: #35261a;
     --grid: #2c2924;
-    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s3-soft: #86cfb1;
     --st-new: #3987e5; --st-reviewed: #9085e9; --st-planned: #c98500; --st-in_progress: #d95926; --st-fixed: #199e70; --st-wontfix: #6f6e68;
     --seq-0: #2c2924; --seq-1: #0d366b; --seq-2: #104281; --seq-3: #184f95; --seq-4: #256abf; --seq-5: #3987e5; --seq-6: #6da7ec;
     --shadow: none;
@@ -41,7 +41,7 @@
   --text: #fff8ea; --text-2: #cdc4b6; --muted: #9c9385;
   --accent: #ef8a3c; --accent-ink: #1b1916; --accent-soft: #35261a;
   --grid: #2c2924;
-  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s3-soft: #86cfb1;
   --st-new: #3987e5; --st-reviewed: #9085e9; --st-planned: #c98500; --st-in_progress: #d95926; --st-fixed: #199e70; --st-wontfix: #6f6e68;
   --seq-0: #2c2924; --seq-1: #0d366b; --seq-2: #104281; --seq-3: #184f95; --seq-4: #256abf; --seq-5: #3987e5; --seq-6: #6da7ec;
   --shadow: none;
@@ -197,6 +197,11 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; }
 .uplist { margin: 6px 0 0; padding-left: 18px; color: var(--text-2); }
 .small-seg button { font-size: 13px; }
 @media (max-width: 700px) { .trow { grid-template-columns: minmax(0, 1fr) auto; } .trow .ptdots { display: none; } .upform { grid-template-columns: 1fr; } }
+.lovecard { border-color: color-mix(in srgb, var(--s3) 35%, var(--line)); }
+.lovechips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.lovechip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; border: 1px solid color-mix(in srgb, var(--s3) 40%, var(--line)); background: color-mix(in srgb, var(--s3) 10%, var(--surface)); border-radius: 999px; font-size: 14.5px; cursor: pointer; }
+.lovechip b { font-family: var(--display); font-size: 13px; background: var(--s3); color: #fff; border-radius: 999px; padding: 0 8px; }
+.lovechip:hover { border-color: var(--s3); }
 .likes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .like { margin: 0; background: var(--surface-2); border-radius: 10px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
 .like:hover { outline: 1px solid var(--line-strong); }
@@ -779,12 +784,11 @@ function renderSimple() {
   const ptPool = sel ? pool : [];
   const ptFixedN = ptPool.filter((it) => !it.duplicate_of && (itemTopicIds.get(it.id) || []).length && itemState(it) !== 'open').length;
   const ptLoved = ptPool.filter((it) => it.liked).length;
-  const ptTopicsN = sel ? liveTopics().filter((t) => tCount(t, sel) > 0).length : 0;
+  const ptTopicList = sel ? liveTopics().filter((t) => t.kind !== 'praise' && t.status !== 'wontfix' && tCount(t, sel) >= MIN_SEEN) : [];
+  const ptTopicsN = ptTopicList.length, ptTopicsFixed = ptTopicList.filter((t) => t.status === 'fixed').length;
   const prevN = prevPt ? real(items.filter((i) => ptOf(i) === prevPt.id)).length : 0;
   const backN = sel ? liveTopics().filter((t) => isBack(t, sel)).length : liveTopics().filter((t) => isBack(t)).length;
   const pendN = pendingTopics().length;
-  const fixedPool = real(items).filter((it) => !it.duplicate_of && (itemTopicIds.get(it.id) || []).length && itemState(it) !== 'open');
-  const fixedFb = fixedPool.length, fixedT = new Set(fixedPool.map((it) => fixOf(it)?.t?.id).filter(Boolean)).size;
   const canon = pool.filter((i) => !i.duplicate_of);
   const now = Date.now();
   const thisWeek = pool.filter((i) => now - new Date(i.created_at) < 7 * DAY).length;
@@ -805,11 +809,11 @@ function renderSimple() {
     const r = { k, love: 0, pain: 0, want: 0 };
     for (const i of surveys) for (const v of ['love', 'pain', 'want']) if ((i.voice[v] || []).includes(k)) r[v]++;
     r.total = r.love + r.pain + r.want; return r;
-  }).filter((r) => r.total).sort((a, b) => b.pain + b.want - (a.pain + a.want) || b.total - a.total);
+  }).filter((r) => r.total).sort((a, b) => b.total - a.total || b.love - a.love);
   const vmax = Math.max(1, ...vrows.flatMap((r) => [r.love, r.pain, r.want]));
   const vcell = (r, v) => r[v] ? `<td><button class="vcell" data-voiceq="${v}|${r.k}" data-tip="${SYS[r.k]} · ${VOICE[v]}: ${r[v]}"><span class="vbar" style="width:${Math.max(8, (r[v] / vmax) * 100)}%;background:${VOICE_COLOR[v]}"></span><b>${fmt(r[v])}</b></button></td>` : '<td><span class="vzero">·</span></td>';
   const vrow = (r) => `<tr><th scope="row"><button class="link-btn plain" data-sysq="${r.k}">${SYS[r.k]}</button></th>${['love', 'pain', 'want'].map((v) => vcell(r, v)).join('')}</tr>`;
-  const voiceCard = `<div class="card voice-card"><div class="card-h"><h2>What players say about each part of the game</h2><span class="muted small">from ${fmt(surveys.length)} in-game surveys · click a number to read them</span></div>
+  const voiceCard = `<div class="card voice-card"><div class="card-h"><h2>Each part of the game, in players’ words</h2><span class="muted small">from ${fmt(surveys.length)} in-game surveys · click a number to read them</span></div>
     ${vrows.length ? `<div class="scroll-x"><table class="vtable"><thead><tr><th></th>${['love', 'pain', 'want'].map((v) => `<th><button class="link-btn plain" data-voiceq="${v}|">${VOICE_ICON[v]} ${VOICE[v]}</button></th>`).join('')}</tr></thead>
       <tbody>${vrows.slice(0, 8).map(vrow).join('')}</tbody>${vrows.length > 8 ? `<tbody class="vmore" ${state.vMore ? '' : 'hidden'}>${vrows.slice(8).map(vrow).join('')}</tbody>` : ''}</table></div>
       ${vrows.length > 8 ? `<button class="link-btn" id="vMore">${state.vMore ? 'Show less' : `Show all ${vrows.length} parts`}</button>` : ''}`
@@ -817,7 +821,13 @@ function renderSimple() {
 
   const unreadN = canon.filter(unread).length;
   const talkN = canon.filter((i) => i.team_count).length;
-  const qrow = (it) => `<div class="li" data-open="${it.id}"><div style="min-width:0"><div class="li-t">${esc(headline(it))}</div><div class="li-s">${CAT_ONE[catOf(it)]}${it.build ? ' · v' + esc(it.build) : ''} · ${STATUS[it.status]}</div></div>${asked(it) > 1 ? `<span class="count" title="People who asked for this">×${asked(it)}</span>` : it.reactions ? `<span class="li-s">${fmt(it.reactions)} reactions</span>` : ''}</div>`;
+  const qrow = (it) => `<div class="li" data-open="${it.id}"><div style="min-width:0"><div class="li-t">${esc(headline(it))}</div><div class="li-s">${CAT_ONE[catOf(it)]}${it.build ? ' · v' + esc(it.build) : ''}</div></div>${asked(it) > 1 ? `<span class="count" title="People who asked for this">×${asked(it)}</span>` : it.reactions ? `<span class="li-s">${fmt(it.reactions)} reactions</span>` : ''}</div>`;
+
+  const lovedHere = (sel ? pool : likedAll).filter((i) => i.liked).sort((a, b) => b.created_at.localeCompare(a.created_at));
+  const praise = liveTopics().filter((t) => t.kind === 'praise' && tCount(t, sel) >= MIN_SEEN).sort((a, b) => tCount(b, sel) - tCount(a, sel)).slice(0, 6);
+  const loveCard = praise.length || lovedHere.length ? `<div class="card lovecard"><div class="card-h"><h2>What players love ❤️</h2><span class="muted small">${sel ? 'in this playtest' : 'lately'} · in their own words</span><div class="spacer"></div>${lovedHere.length > 3 ? `<button class="link-btn" data-go="liked">Read all ${fmt(lovedHere.length)}</button>` : ''}</div>
+    ${praise.length ? `<div class="lovechips">${praise.map((t) => `<button class="lovechip" data-topic="${t.id}"><span>${esc(t.name)}</span><b>${fmt(tCount(t, sel))}</b></button>`).join('')}</div>` : ''}
+    ${lovedHere.length ? `<div class="likes">${lovedHere.slice(0, 3).map((it) => `<figure class="like" data-open="${it.id}"><blockquote>“${esc(it.liked)}”</blockquote><figcaption>${it.build ? 'v' + esc(it.build) + ' · ' : ''}${ago(it.created_at)}</figcaption></figure>`).join('')}</div>` : ''}</div>` : '';
 
   $('#app').innerHTML = `<div class="page">
     <div class="topbar-row">
@@ -830,12 +840,12 @@ function renderSimple() {
     <section class="hero ptcard">
       <span class="pt-kick">${sel ? (ptById(sel)?.live ? 'Happening now' : sel === ptLatest() ? 'Latest playtest' : 'Older playtest') : 'This week'}</span>
       <h1>${sel ? esc(ptName(sel)) : 'Feedback this week'}</h1>
-      <div class="pt-big"><b>${fmt(sel ? pool.length : thisWeek)}</b><span>feedback${sel && ptById(sel)?.build ? ` · mostly v${esc(ptById(sel).build)}` : ''}</span></div>
+      <div class="pt-big"><b>${fmt(sel ? pool.length : thisWeek)}</b><span>player messages${sel && ptById(sel)?.build ? ` · mostly v${esc(ptById(sel).build)}` : ''}</span></div>
       <div class="pt-stats">
-        ${sel ? `<div><b>${fmt(ptTopicsN)}</b><span>topics</span></div><div><b>${fmt(ptLoved)}</b><span>things they loved</span></div><div><b>${fmt(ptFixedN)}</b><span>already fixed</span></div>`
+        ${sel ? `<div><b>${fmt(ptTopicsN)}</b><span>topics they brought up</span></div><div><b>${fmt(ptTopicsFixed)}</b><span>of those already fixed</span></div><div><b>${fmt(ptLoved)}</b><span>told us what they loved</span></div>`
         : `<div><b>${fmt(pool.length)}</b><span>in total</span></div>${lastWeek ? `<div><b>${delta >= 0 ? '+' : '−'}${fmt(Math.abs(delta))}</b><span>vs last week</span></div>` : ''}`}
       </div>
-      <p>${sel ? `${prevPt ? `${fmt(prevN)} in the playtest before. ` : ''}Feedback sent after the weekend counts for this playtest until the next one starts.` : ''}</p>
+      <p>${sel ? `The AI groups what players said into topics. A topic turns green when one of our updates fixes it.` : ''}</p>
       <div class="pt-actions">
         <button class="btn-go" data-go="week"><span>Read ${sel ? 'this playtest' : 'this week'}</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="btn-lg ghost" id="exportSimple" title="Download this feedback as an Excel file (also opens in Google Sheets)">${DL_ICON}<span class="dl-t">Sheet</span></button>
@@ -843,24 +853,15 @@ function renderSimple() {
     </section>
     ${donutCard()}
     </div>
-    <div class="tiles three">
-      <div class="tile" data-tab-go="updates"><span class="label">Fixed by our updates</span><span class="value">${fmt(fixedFb)}</span><span class="sub">${fixedFb ? `feedback answered across ${fmt(fixedT)} ${fixedT === 1 ? 'topic' : 'topics'} 🙌` : 'turns green as updates get matched'}</span>
-        <span class="go"><button class="link-btn" data-tab-go="updates">See what we fixed →</button></span></div>
-      <div class="tile" data-go="liked"><span class="label">Things players love</span><span class="value">${fmt(likedAll.length)}</span><span class="sub">“what did you enjoy most?” answers</span>
-        <span class="go"><button class="link-btn" data-go="liked">Read them →</button></span></div>
-      <div class="tile" data-go="topics"><span class="label">On our list</span><span class="value">${fmt(pendN)}</span><span class="sub">${backN ? `${fmt(backN)} fixed, still fine-tuning` : 'topics we are working through'}</span>
-        <span class="go"><button class="link-btn" data-go="topics">See topics →</button></span></div>
-    </div>
+    ${loveCard}
     ${PT.playtests.length ? ptTopicsCard(sel) : themesCard()}
     ${pendingCard()}
     ${voiceCard}
     <div class="cards">
-      <div class="card"><div class="card-h"><h2>Most reactions on Discord</h2><span class="muted small">still open</span><div class="spacer"></div><button class="link-btn" data-go="top">See all</button></div>
+      <div class="card"><div class="card-h"><h2>Most liked on Discord</h2><span class="muted small">posts with the most reactions</span><div class="spacer"></div><button class="link-btn" data-go="top">See all</button></div>
         <div class="list-simple">${top.slice(0, 5).map(qrow).join('') || '<div class="empty">Nothing open.</div>'}</div></div>
-      <div class="card"><div class="card-h"><h2>What players talk about</h2><span class="muted small">last 30 days</span></div>
+      <div class="card"><div class="card-h"><h2>Which parts of the game they talk about</h2><span class="muted small">last 30 days</span></div>
         ${cats.length ? hbars(cats.slice(0, 6), { attr: 'data-cat' }) : '<div class="empty">No feedback in the last 30 days.</div>'}</div>
-      <div class="card"><div class="card-h"><h2>What players like</h2><span class="muted small">keep these in mind</span><div class="spacer"></div>${likedAll.length > 3 ? `<button class="link-btn" data-go="liked">See all ${fmt(likedAll.length)}</button>` : ''}</div>
-        ${likedAll.length ? `<div class="likes one">${likedAll.slice(0, 3).map((it) => `<figure class="like" data-open="${it.id}"><blockquote>“${esc(it.liked)}”</blockquote><figcaption>${it.build ? 'v' + esc(it.build) + ' · ' : ''}${ago(it.created_at)}</figcaption></figure>`).join('')}</div>` : '<div class="empty">Nothing yet. This fills in from the “What did you enjoy most?” answer.</div>'}</div>
     </div>
     <details class="more" id="moreCharts" ${state.moreOpen ? 'open' : ''}><summary>More: team comments, feedback per day and progress</summary>
       <div class="card"><div class="card-h"><h2>Team comments</h2><span class="muted small">${talkN ? `${fmt(talkN)} feedback with comments${unreadN ? ` · ${fmt(unreadN)} new` : ''}` : 'latest comments'}</span><div class="spacer"></div><button class="link-btn" data-go="talk">See all</button></div>
@@ -977,13 +978,13 @@ function ptTopicsCard(sel) {
   const foot = `<div class="themes-foot"><span>${w ? `The AI is reading ${esc(ptName(w.playtest))}${w.of ? ` (${fmt(w.done)} of ${fmt(w.of)})` : ''}… ` : ''}Topics stay the same across playtests, so you can see what keeps coming back · click one to read it</span>
     <button class="link-btn" id="ptNow">Update now</button><button class="link-btn" data-go="topics">All topics →</button></div>`;
   const list = liveTopics().filter((t) => tCount(t, sel) >= MIN_SEEN);
-  if (!list.length) return `<div class="card themes-card"><div class="card-h"><h2>Topics ${sel ? 'in this playtest' : 'across all playtests'}</h2></div><div class="empty">Not ready yet. The AI reads one playtest at a time in the background; topics show up here within the hour.</div>${foot}</div>`;
+  if (!list.length) return `<div class="card themes-card"><div class="card-h"><h2>What came up ${sel ? 'in this playtest' : 'across all playtests'}</h2></div><div class="empty">Not ready yet. The AI reads one playtest at a time in the background; topics show up here within the hour.</div>${foot}</div>`;
   const max = Math.max(1, ...list.map((x) => tCount(x, sel)));
   const col = (k) => {
     const rows = list.filter((x) => x.kind === k).sort((a, b) => tCount(b, sel) - tCount(a, sel)).slice(0, 8);
     return `<div><h3><i style="background:${THEME_KIND[k][1]}"></i>${THEME_KIND[k][0]}</h3>${rows.map((x) => `<button class="theme pt" data-topic="${x.id}" title="${esc(x.name)}: ${tCount(x, sel)} feedback"><span class="tnw"><span class="tn">${esc(x.name)}</span>${k === 'praise' ? '' : badgeHtml(topicBadge(x, sel))}</span><span class="tb" style="width:${Math.max(4, (tCount(x, sel) / max) * 100)}%;background:${THEME_KIND[k][1]}"></span><span class="tc">${fmt(tCount(x, sel))}</span></button>`).join('') || '<div class="muted small" style="padding:7px 0;border-top:1px solid var(--line)">Nothing here.</div>'}</div>`;
   };
-  return `<div class="card themes-card"><div class="card-h"><h2>Topics ${sel ? 'in this playtest' : 'across all playtests'}</h2><span class="muted small">what players brought up the most · <span class="tbadge new">New</span> first time · <span class="tbadge rep">Repeated</span> came up before · <span class="tbadge tune">Fine-tuning after a fix</span></span></div>
+  return `<div class="card themes-card"><div class="card-h"><h2>What came up ${sel ? 'in this playtest' : 'across all playtests'}</h2><span class="muted small">grouped by topic · <span class="tbadge new">New</span> first time · <span class="tbadge rep">Repeated</span> came up before · <span class="tbadge tune">Fine-tuning after a fix</span></span></div>
     <div class="themes">${['praise', 'problem', 'request'].map(col).join('')}</div>${foot}</div>`;
 }
 // Lo que salió en playtests anteriores y sigue sin resolverse.
@@ -996,7 +997,7 @@ function pendingCard() {
   const list = pendingTopics(), last = ptLatest();
   const row = (t) => { const s = seenIn(t); const inLast = tCount(t, last) >= MIN_SEEN; return `<div class="li" data-topic="${t.id}"><div style="min-width:0"><div class="li-t">${esc(t.name)}</div>
     <div class="li-s">${isBack(t) ? `<span class="tbadge tune">Fixed${t.fixed_in ? ' in ' + esc(t.fixed_in) : ''} · fine-tuning</span> ` : ''}${s.length} ${s.length === 1 ? 'playtest' : 'playtests'} · ${inLast ? 'still coming up in the latest' : 'last seen in ' + esc(s.at(-1)?.name || '')}</div></div>${ptDots(t)}</div>`; };
-  return `<div class="card"><div class="card-h"><h2>On our list from past playtests</h2><span class="muted small">what we're still working through</span><div class="spacer"></div>${list.length > 6 ? `<button class="link-btn" data-go="topics">See all ${fmt(list.length)}</button>` : ''}</div>
+  return `<div class="card"><div class="card-h"><h2>Still on our list</h2><span class="muted small">topics from past playtests we're working through</span><div class="spacer"></div>${list.length > 6 ? `<button class="link-btn" data-go="topics">See all ${fmt(list.length)}</button>` : ''}</div>
     <div class="list-simple">${list.slice(0, 6).map(row).join('') || '<div class="empty">Nothing pending from earlier playtests.</div>'}</div></div>`;
 }
 
@@ -1032,7 +1033,7 @@ function listeningData() {
   return { total: withTopic.length, fixed, back, rows };
 }
 // Torta: todo el feedback de todos los playtests, por tema, pintado según si un update ya lo arregló.
-const DSTATE = { fixed: ['Fixed', 'var(--s3)'], back: ['Fixed, still fine-tuning', 'color-mix(in srgb, var(--s3) 50%, var(--surface))'], open: ['On our list', 'var(--line-strong)'] };
+const DSTATE = { fixed: ['Fixed', 'var(--s3)'], back: ['Fixed, still fine-tuning', 'var(--s3-soft)'], open: ['On our list', 'var(--line-strong)'] };
 const tState = (t) => (t.status === 'fixed' ? (isBack(t) ? 'back' : 'fixed') : 'open');
 const itemState = (it) => { const f = fixOf(it); return f ? (f.kind === 'back' ? 'back' : 'fixed') : 'open'; };
 function arcPath(cx, cy, r0, r1, a0, a1) {
@@ -1054,48 +1055,36 @@ function donutSvg(slices, size, { thick = 0.3, center = '', sub = '' } = {}) {
     ${sub ? `<text x="${c}" y="${c + size * 0.14}" text-anchor="middle" class="ds" style="font-size:${Math.max(10, size * 0.06)}px">${sub}</text>` : ''}</svg>`;
 }
 function donutCard() {
-  const topics = liveTopics().filter((t) => t.kind !== 'praise' && t.items.length);
+  // Cuenta TEMAS (problemas y pedidos), no feedbacks sueltos: lo que un update arregla es un tema.
+  const topics = liveTopics().filter((t) => t.kind !== 'praise' && t.status !== 'wontfix' && t.items.length >= MIN_SEEN);
   if (!topics.length) return '';
-  const pool = real(items).filter((it) => !it.duplicate_of && (itemTopicIds.get(it.id) || []).some((id) => topicById.get(id)?.kind !== 'praise'));
+  const tState = (t, pid) => (t.status === 'fixed' ? (isBack(t, pid) ? 'back' : 'fixed') : 'open');
+  const order = ['fixed', 'back', 'open'];
   const cnt = { fixed: 0, back: 0, open: 0 };
-  for (const it of pool) cnt[itemState(it)]++;
-  const pct = pool.length ? Math.round(((cnt.fixed + cnt.back) / pool.length) * 100) : 0;
-  // Mientras la IA no cruza los temas con los updates no hay nada arreglado todavía: en vez de un 0% se muestra que está trabajando.
-  if (!cnt.fixed && !cnt.back) {
-    const ring = donutSvg([{ value: 1, color: 'color-mix(in srgb, var(--s3) 35%, var(--surface))', tip: "Matching updates with feedback" }], 210, { thick: 0.34, center: '🔎', sub: 'matching updates' });
+  for (const t of topics) cnt[tState(t)]++;
+  const done = cnt.fixed + cnt.back;
+  if (!done) {
+    const ring = donutSvg([{ value: 1, color: 'color-mix(in srgb, var(--s3) 35%, var(--surface))', tip: 'Matching updates with feedback' }], 210, { thick: 0.34, center: '🔎', sub: 'matching updates' });
     return `<div class="card listen dcard"><div class="card-h"><h2>Players talk, we fix 💪</h2></div>
       <div class="dgrid"><div class="dbig">${ring}</div>
         <div class="dside"><p class="dwait"><b>Lining up our ${fmt(PT.updates.length)} updates with what players told us.</b></p>
-          <p class="muted">${fmt(topics.length)} topics found so far from ${fmt(pool.length)} feedback. As each update gets matched, the feedback it fixed turns green here.</p>
+          <p class="muted">Players have raised ${fmt(topics.length)} topics so far. As each update gets matched, the topics it fixed turn green here.</p>
           ${PT.working ? `<p class="muted small">Now reading ${esc(ptName(PT.working.playtest))}${PT.working.of ? ` (${fmt(PT.working.done)} of ${fmt(PT.working.of)})` : ''}…</p>` : ''}</div></div></div>`;
   }
-  // Tajadas: por estado del feedback y, dentro de cada estado, por tema (el primero de cada feedback). Los chicos se juntan.
-  const order = ['fixed', 'back', 'open'];
-  const groups = { fixed: new Map(), back: new Map(), open: new Map() };
-  for (const it of pool) {
-    const st = itemState(it), f = fixOf(it);
-    const tid = f ? f.t.id : (itemTopicIds.get(it.id) || []).find((id) => topicById.get(id)?.kind !== 'praise');
-    groups[st].set(tid, (groups[st].get(tid) || 0) + 1);
-  }
-  const slices = [];
-  for (const st of order) {
-    const ts = [...groups[st]].sort((x, y) => y[1] - x[1]);
-    for (const [tid, n] of ts.slice(0, 8)) { const t = topicById.get(tid); slices.push({ value: n, color: DSTATE[st][1], attr: `data-topic="${tid}"`, tip: `${esc(t?.name || '')}: ${fmt(n)} feedback · ${DSTATE[st][0]}${st !== 'open' && t?.fixed_in ? ' (' + esc(t.fixed_in) + ')' : ''}` }); }
-    const rest = ts.slice(8);
-    if (rest.length) slices.push({ value: rest.reduce((x, r) => x + r[1], 0), color: DSTATE[st][1], tip: `${rest.length} smaller topics · ${DSTATE[st][0]}` });
-  }
-  const tCount = (st) => groups[st].size;
+  // Una tajada por tema, del mismo tamaño: verdes primero.
+  const sorted = [...topics].sort((x, y) => order.indexOf(tState(x)) - order.indexOf(tState(y)) || y.items.length - x.items.length);
+  const slices = sorted.map((t) => { const st = tState(t); return { value: 1, color: DSTATE[st][1], attr: `data-topic="${t.id}"`, tip: `${esc(t.name)} · ${DSTATE[st][0]}${st !== 'open' && t.fixed_in ? ' in ' + esc(t.fixed_in) : ''} · ${fmt(t.items.length)} feedback` }; });
+  const LBL = { fixed: ['fixed', 'fixed'], back: ['fixed, still fine-tuning', 'fixed, still fine-tuning'], open: ['still on our list', 'still on our list'] };
   const minis = PT.playtests.map((p) => {
-    const its = pool.filter((it) => ptOf(it) === p.id);
-    if (!its.length) return '';
-    const c = { fixed: 0, back: 0, open: 0 }; for (const it of its) c[itemState(it)]++;
-    const pp = Math.round(((c.fixed + c.back) / its.length) * 100);
-    return `<div class="dmini">${donutSvg(order.map((st) => ({ value: c[st], color: DSTATE[st][1], tip: `${esc(p.name)} · ${DSTATE[st][0]}: ${fmt(c[st])}` })), 84, { thick: 0.32, center: pp + '%' })}<span>${esc(p.name.replace('Playtest ', ''))}</span></div>`;
+    const ts = topics.filter((t) => tCount(t, p.id) >= MIN_SEEN);
+    if (!ts.length) return '';
+    const c = { fixed: 0, back: 0, open: 0 }; for (const t of ts) c[tState(t)]++;
+    return `<div class="dmini">${donutSvg(order.map((st) => ({ value: c[st], color: DSTATE[st][1], tip: `${esc(p.name)}: ${fmt(c[st])} ${c[st] === 1 ? 'topic' : 'topics'} ${LBL[st][0]}` })), 84, { thick: 0.32, center: `${c.fixed + c.back}/${ts.length}` })}<span>${esc(p.name.replace('Playtest ', ''))}</span></div>`;
   }).join('');
-  return `<div class="card listen dcard"><div class="card-h"><h2>Players talk, we fix 💪</h2><span class="muted small">all feedback from every playtest · each slice is a topic</span></div>
-    <div class="dgrid"><div class="dbig">${donutSvg(slices, 210, { thick: 0.34, center: pct + '%', sub: 'already answered' })}</div>
-      <div class="dside">${order.map((st) => `<div class="dleg"><i style="background:${DSTATE[st][1]}"></i><div><b>${fmt(cnt[st])}</b> <span>feedback · ${DSTATE[st][0].toLowerCase()}</span><small>across ${fmt(tCount(st))} ${tCount(st) === 1 ? 'topic' : 'topics'}</small></div></div>`).join('')}
-        ${minis ? `<div class="dminis-h">Per playtest</div><div class="dminis">${minis}</div>` : ''}</div></div>
+  return `<div class="card listen dcard"><div class="card-h"><h2>Players talk, we fix 💪</h2><span class="muted small">each slice is one problem or request players raised</span></div>
+    <div class="dgrid"><div class="dbig">${donutSvg(slices, 210, { thick: 0.34, center: `${done}/${topics.length}`, sub: 'topics fixed' })}</div>
+      <div class="dside">${order.filter((st) => cnt[st]).map((st) => `<div class="dleg"><i style="background:${DSTATE[st][1]}"></i><div><b>${fmt(cnt[st])}</b> <span>${cnt[st] === 1 ? 'topic' : 'topics'} ${LBL[st][0]}</span></div></div>`).join('')}
+        ${minis ? `<div class="dminis-h">Topics fixed, per playtest</div><div class="dminis">${minis}</div>` : ''}</div></div>
     <div class="themes-foot"><button class="link-btn" data-tab-go="updates">See which update fixed what →</button></div></div>`;
 }
 
