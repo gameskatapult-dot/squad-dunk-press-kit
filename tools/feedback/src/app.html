@@ -340,6 +340,28 @@ textarea { min-height: 76px; resize: vertical; }
 /* Calmer layout: hero, welcome, collapsible sections */
 .topbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 13px; color: var(--muted); }
 .hero { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 26px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-bottom: 16px; }
+.toprow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 12px; margin-bottom: 12px; align-items: stretch; }
+.toprow > .card, .toprow > .hero { margin: 0; }
+.ptcard { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 0; padding: 22px 24px; }
+.ptcard .pt-kick { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--s3); }
+.ptcard h1 { font-size: 28px; margin-top: 4px; }
+.pt-big { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; }
+.pt-big b { font-family: var(--display); font-size: 64px; font-weight: 800; line-height: .9; font-variant-numeric: tabular-nums; }
+.pt-big span { color: var(--text-2); font-size: 15px; }
+.pt-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.pt-stats div { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; }
+.pt-stats b { font-family: var(--display); font-size: 22px; font-weight: 800; line-height: 1.1; }
+.pt-stats span { font-size: 12.5px; color: var(--text-2); line-height: 1.3; }
+.hero.ptcard p { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); }
+.pt-actions { display: flex; flex-wrap: nowrap; gap: 10px; margin-top: auto; padding-top: 18px; }
+.btn-go { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 0 18px 0 22px; background: var(--text); color: var(--bg); border: 2px solid var(--text); border-radius: 6px; font-family: var(--display); font-weight: 800; font-size: 19px; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.btn-go:hover { background: color-mix(in srgb, var(--text) 88%, var(--accent)); }
+.btn-go:hover svg { transform: translateX(3px); }
+.btn-go svg { transition: transform .15s ease; }
+.pt-actions .btn-lg.ghost { flex: none; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; padding: 0 14px; border-color: var(--line-strong); }
+.pt-actions .btn-lg.ghost svg { width: 16px; height: 16px; }
+.toprow .dgrid { grid-template-columns: 220px minmax(0, 1fr); gap: 20px; }
+@media (max-width: 980px) { .toprow { grid-template-columns: 1fr; } }
 .hero h1 { font-size: 30px; font-weight: 800; line-height: 1.1; }
 .hero p { margin: 6px 0 0; color: var(--text-2); font-size: 15px; }
 .btn-lg { background: var(--text); color: var(--bg); border: 2px solid var(--text); border-radius: 6px; padding: 11px 22px; font-family: var(--display); font-weight: 800; font-size: 17px; line-height: 1.2; white-space: nowrap; }
@@ -754,6 +776,10 @@ function renderSimple() {
   const spamN = items.filter((i) => isSpam(i) && !i.duplicate_of && inPt(i, sel)).length;
   const selIdx = PT.playtests.findIndex((p) => p.id === sel);
   const prevPt = selIdx > 0 ? PT.playtests[selIdx - 1] : null;
+  const ptPool = sel ? pool : [];
+  const ptFixedN = ptPool.filter((it) => !it.duplicate_of && (itemTopicIds.get(it.id) || []).length && itemState(it) !== 'open').length;
+  const ptLoved = ptPool.filter((it) => it.liked).length;
+  const ptTopicsN = sel ? liveTopics().filter((t) => tCount(t, sel) > 0).length : 0;
   const prevN = prevPt ? real(items.filter((i) => ptOf(i) === prevPt.id)).length : 0;
   const backN = sel ? liveTopics().filter((t) => isBack(t, sel)).length : liveTopics().filter((t) => isBack(t)).length;
   const pendN = pendingTopics().length;
@@ -799,17 +825,24 @@ function renderSimple() {
       ${openBugs ? `<button class="link-btn muted-link" data-go="bugs">${fmt(openBugs)} open bugs</button>` : ''}
       <div class="spacer"></div>
       ${spamN ? `<button class="link-btn muted-link" data-go="spam" title="Nonsense answers are hidden from the inbox and charts">${fmt(spamN)} hidden as spam</button>` : ''}
-      <button class="icon-btn dl" id="exportSimple" title="Download every feedback as an Excel file (also opens in Google Sheets)">${DL_ICON}<span>Download sheet</span></button></div>
-    ${donutCard()}
-    <section class="hero">
-      <div style="flex:1;min-width:220px">
-        ${sel ? `<h1>${fmt(pool.length)} feedback from ${esc(ptName(sel))}</h1>
-        <p>${ptById(sel)?.build ? `Mostly v${esc(ptById(sel).build)}. ` : ''}${ptById(sel)?.live ? 'Happening now. ' : ''}${prevPt ? `${fmt(prevN)} in the playtest before. ` : ''}Feedback sent after the weekend counts for this playtest until the next one starts.</p>`
-        : `<h1>${fmt(thisWeek)} feedback this week</h1>
-        <p>${lastWeek ? `${deltaTxt}. ` : ''}${fmt(pool.length)} in total${openBugs ? ` · ${fmt(openBugs)} ${openBugs === 1 ? 'bug' : 'bugs'} still open` : ''}.</p>`}
+</div>
+    <div class="toprow">
+    <section class="hero ptcard">
+      <span class="pt-kick">${sel ? (ptById(sel)?.live ? 'Happening now' : sel === ptLatest() ? 'Latest playtest' : 'Older playtest') : 'This week'}</span>
+      <h1>${sel ? esc(ptName(sel)) : 'Feedback this week'}</h1>
+      <div class="pt-big"><b>${fmt(sel ? pool.length : thisWeek)}</b><span>feedback${sel && ptById(sel)?.build ? ` · mostly v${esc(ptById(sel).build)}` : ''}</span></div>
+      <div class="pt-stats">
+        ${sel ? `<div><b>${fmt(ptTopicsN)}</b><span>topics</span></div><div><b>${fmt(ptLoved)}</b><span>things they loved</span></div><div><b>${fmt(ptFixedN)}</b><span>already fixed</span></div>`
+        : `<div><b>${fmt(pool.length)}</b><span>in total</span></div>${lastWeek ? `<div><b>${delta >= 0 ? '+' : '−'}${fmt(Math.abs(delta))}</b><span>vs last week</span></div>` : ''}`}
       </div>
-      <button class="btn-lg" data-go="week">${sel ? 'Read this playtest’s feedback →' : 'Read this week’s feedback →'}</button>
+      <p>${sel ? `${prevPt ? `${fmt(prevN)} in the playtest before. ` : ''}Feedback sent after the weekend counts for this playtest until the next one starts.` : ''}</p>
+      <div class="pt-actions">
+        <button class="btn-go" data-go="week"><span>Read ${sel ? 'this playtest' : 'this week'}</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn-lg ghost" id="exportSimple" title="Download this feedback as an Excel file (also opens in Google Sheets)">${DL_ICON}<span class="dl-t">Sheet</span></button>
+      </div>
     </section>
+    ${donutCard()}
+    </div>
     <div class="tiles three">
       <div class="tile" data-tab-go="updates"><span class="label">Fixed by our updates</span><span class="value">${fmt(fixedFb)}</span><span class="sub">${fixedFb ? `feedback answered across ${fmt(fixedT)} ${fixedT === 1 ? 'topic' : 'topics'} 🙌` : 'turns green as updates get matched'}</span>
         <span class="go"><button class="link-btn" data-tab-go="updates">See what we fixed →</button></span></div>
@@ -1029,7 +1062,7 @@ function donutCard() {
   const pct = pool.length ? Math.round(((cnt.fixed + cnt.back) / pool.length) * 100) : 0;
   // Mientras la IA no cruza los temas con los updates no hay nada arreglado todavía: en vez de un 0% se muestra que está trabajando.
   if (!cnt.fixed && !cnt.back) {
-    const ring = donutSvg([{ value: 1, color: 'color-mix(in srgb, var(--s3) 35%, var(--surface))', tip: 'Matching updates with feedback' }], 230, { thick: 0.34, center: '🔎', sub: 'matching updates' });
+    const ring = donutSvg([{ value: 1, color: 'color-mix(in srgb, var(--s3) 35%, var(--surface))', tip: "Matching updates with feedback" }], 210, { thick: 0.34, center: '🔎', sub: 'matching updates' });
     return `<div class="card listen dcard"><div class="card-h"><h2>Players talk, we fix 💪</h2></div>
       <div class="dgrid"><div class="dbig">${ring}</div>
         <div class="dside"><p class="dwait"><b>Lining up our ${fmt(PT.updates.length)} updates with what players told us.</b></p>
@@ -1060,7 +1093,7 @@ function donutCard() {
     return `<div class="dmini">${donutSvg(order.map((st) => ({ value: c[st], color: DSTATE[st][1], tip: `${esc(p.name)} · ${DSTATE[st][0]}: ${fmt(c[st])}` })), 84, { thick: 0.32, center: pp + '%' })}<span>${esc(p.name.replace('Playtest ', ''))}</span></div>`;
   }).join('');
   return `<div class="card listen dcard"><div class="card-h"><h2>Players talk, we fix 💪</h2><span class="muted small">all feedback from every playtest · each slice is a topic</span></div>
-    <div class="dgrid"><div class="dbig">${donutSvg(slices, 230, { thick: 0.34, center: pct + '%', sub: 'already answered' })}</div>
+    <div class="dgrid"><div class="dbig">${donutSvg(slices, 210, { thick: 0.34, center: pct + '%', sub: 'already answered' })}</div>
       <div class="dside">${order.map((st) => `<div class="dleg"><i style="background:${DSTATE[st][1]}"></i><div><b>${fmt(cnt[st])}</b> <span>feedback · ${DSTATE[st][0].toLowerCase()}</span><small>across ${fmt(tCount(st))} ${tCount(st) === 1 ? 'topic' : 'topics'}</small></div></div>`).join('')}
         ${minis ? `<div class="dminis-h">Per playtest</div><div class="dminis">${minis}</div>` : ''}</div></div>
     <div class="themes-foot"><button class="link-btn" data-tab-go="updates">See which update fixed what →</button></div></div>`;
