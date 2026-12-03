@@ -981,8 +981,9 @@ function fixOf(it) {
   else if (before.length) r = { kind: before.length === ts.length ? 'fixed' : 'part', t: before[0] };
   return (it._fix = r);
 }
-const fixLabel = (f) => f.kind === 'back' ? `Sent after the fix in ${f.t.fixed_in || 'an update'}` : `${f.kind === 'part' ? 'Partly fixed' : 'Fixed'} in ${f.t.fixed_in || 'an update'}`;
-const fixBadge = (it) => { const f = fixOf(it); return f ? `<span class="tbadge ${f.kind === 'back' ? 'tune' : 'good'}" title="${esc(f.t.name)}${f.t.fix_note ? ': ' + esc(f.t.fix_note) : ''}">${f.kind === 'back' ? '' : '✓ '}${esc(fixLabel(f))}</span>` : ''; };
+const fixLabel = (f) => f.kind === 'back' ? `Sent after the fix${f.t.fixed_in ? ' in ' + f.t.fixed_in : ''}` : f.t.fixed_in ? `${f.kind === 'part' ? 'Partly fixed' : 'Fixed'} in ${f.t.fixed_in}` : `${f.kind === 'part' ? 'Partly' : 'Already'} in the game`;
+const workOf = (it) => (itemTopicIds.get(it.id) || []).map((id) => topicById.get(id)).find((t) => t && t.status === 'progress');
+const fixBadge = (it) => { const f = fixOf(it); if (!f) { const w = workOf(it); if (w) return `<span class="tbadge work" title="${esc(w.name)}">🔧 We’re working on it</span>`; } return f ? `<span class="tbadge ${f.kind === 'back' ? 'tune' : 'good'}" title="${esc(f.t.name)}${f.t.fix_note ? ': ' + esc(f.t.fix_note) : ''}">${f.kind === 'back' ? '' : '✓ '}${esc(fixLabel(f))}</span>` : ''; };
 const FIXF = { fixed: 'Fixed by an update', back: 'Still happening after a fix', open: 'Not fixed yet' };
 const liveTopics = () => [...topicById.values()].filter((t) => !t.merged_into);
 

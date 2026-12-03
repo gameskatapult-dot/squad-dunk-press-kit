@@ -375,8 +375,6 @@ export async function applyTeamVerdicts(env) {
 }
 
 export async function applyFixes(env) {
-  const fixed = (await env.DB.prepare("SELECT id, fixed_in, fixed_at FROM topics WHERE status = 'fixed' AND fixed_at IS NOT NULL AND merged_into IS NULL AND kind != 'praise'").all()).results;
-  if (!fixed.length) return 0;
   const rows = (await env.DB.prepare(`SELECT x.item_id, x.topic_id, t.status AS tstatus, t.kind, t.fixed_at, t.fixed_in, i.created_at, i.status
     FROM item_topics x JOIN topics t ON t.id = x.topic_id JOIN items i ON i.id = x.item_id
     WHERE i.status IN ('new', 'reviewed', 'planned', 'in_progress') AND t.kind != 'praise' AND t.merged_into IS NULL
@@ -386,9 +384,20 @@ export async function applyFixes(env) {
   const at = now(), stmts = [];
   for (const [id, ts] of byItem) {
     if (!ts.every((t) => t.tstatus === 'fixed' && t.fixed_at && ts[0].created_at < t.fixed_at)) continue;
-    const v = ts.map((t) => t.fixed_in).filter(Boolean).sort().at(-1) || 'an update';
-    stmts.push(env.DB.prepare("UPDATE items SET status = 'fixed', updated_at = ?, updated_by = ? WHERE id = ?").bind(at, `Update ${v}`, id));
-    stmts.push(env.DB.prepare('INSERT INTO activity (item_id, user_name, action, at) VALUES (?, ?, ?, ?)').bind(id, 'Game updates', `set status to Fixed (fixed in ${v})`, at));
+    const v = ts.map((t) => t.fixed_in).filter(Boolean).sort().at(-1);
+    stmts.push(env.DB.prepare("UPDATE items SET status = 'fixed', updated_at = ?, updated_by = ? WHERE id = ?").bind(at, v ? `Update ${v}` : 'Team', id));
+    stmts.push(env.DB.prepare('INSERT INTO activity (item_id, user_name, action, at) VALUES (?, ?, ?, ?)').bind(id, 'Game updates', `set status to Fixed (${v ? 'fixed in ' + v : 'already in the game'})`, at));
+  }
+  // Lo que el equipo marcó "Working on it": sus feedbacks nuevos pasan a In progress (salen de To review).
+  const prog = (await env.DB.prepare(`SELECT x.item_id, t.status AS tstatus, t.fixed_at, i.created_at FROM item_topics x JOIN topics t ON t.id = x.topic_id JOIN items i ON i.id = x.item_id
+    WHERE i.status IN ('new', 'reviewed') AND t.kind != 'praise' AND t.merged_into IS NULL
+      AND x.item_id IN (SELECT y.item_id FROM item_topics y JOIN topics u ON u.id = y.topic_id WHERE u.status = 'progress' AND u.merged_into IS NULL)`).all()).results;
+  const pBy = new Map();
+  for (const r of prog) { if (!pBy.has(r.item_id)) pBy.set(r.item_id, []); pBy.get(r.item_id).push(r); }
+  for (const [id, ts] of pBy) {
+    if (!ts.every((t) => t.tstatus === 'progress' || (t.tstatus === 'fixed' && t.fixed_at && t.created_at < t.fixed_at))) continue;
+    stmts.push(env.DB.prepare("UPDATE items SET status = 'in_progress', updated_at = ?, updated_by = 'Team' WHERE id = ?").bind(at, id));
+    stmts.push(env.DB.prepare('INSERT INTO activity (item_id, user_name, action, at) VALUES (?, ?, ?, ?)').bind(id, 'Topics', 'set status to In progress (we are working on this topic)', at));
   }
   for (let i = 0; i < stmts.length; i += 50) await env.DB.batch(stmts.slice(i, i + 50));
   return stmts.length / 2;
@@ -452,7 +461,7 @@ export async function editTopic(env, id, body, user) {
   if (!sets.length) return { ok: true };
   sets.push('updated_at = ?', 'updated_by = ?'); vals.push(at, user.name);
   await env.DB.prepare(`UPDATE topics SET ${sets.join(', ')} WHERE id = ?`).bind(...vals, t.id).run();
-  const applied = body.status === 'fixed' ? await applyFixes(env) : 0;
+  const applied = body.status === 'fixed' || body.status === 'progress' ? await applyFixes(env) : 0;
   return { ok: true, applied };
 }
 
