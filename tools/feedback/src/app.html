@@ -125,6 +125,21 @@ h1, h2, h3 { margin: 0; }
 .tbadge.rep { background: color-mix(in srgb, var(--s4) 20%, transparent); color: var(--text); }
 .tbadge.bad { background: color-mix(in srgb, var(--s2) 18%, transparent); color: var(--s2); }
 .tbadge.good { background: color-mix(in srgb, var(--s3) 18%, transparent); color: var(--s3); }
+.lstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.lstats div { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.lstats b { font-size: 24px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.lstats span { font-size: 12.5px; color: var(--text-2); }
+.lrows { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.lrow { display: grid; grid-template-columns: 92px minmax(0, 1fr) 70px; gap: 10px; align-items: center; cursor: pointer; padding: 3px 0; }
+.lrow:hover .lname { color: var(--accent); }
+.lname { font-weight: 600; font-size: 13px; display: flex; flex-direction: column; line-height: 1.2; }
+.lname small { font-weight: 400; color: var(--muted); font-size: 11.5px; }
+.ltrack { display: flex; gap: 2px; height: 14px; }
+.lseg { display: block; height: 100%; min-width: 3px; }
+.lseg:first-child { border-radius: 0; }
+.lseg:last-child { border-radius: 0 4px 4px 0; }
+.lnum { text-align: right; font-weight: 650; font-size: 13px; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .lstats { grid-template-columns: 1fr; } .lrow { grid-template-columns: 70px minmax(0, 1fr) 56px; } }
 .ptdots { display: inline-flex; gap: 3px; align-items: center; }
 .ptdots i { width: 10px; height: 10px; border-radius: 2px; background: var(--s2); display: inline-block; }
 .tlist { display: flex; flex-direction: column; }
@@ -764,6 +779,7 @@ function renderSimple() {
     </div>
     ${PT.playtests.length ? ptTopicsCard(sel) : themesCard()}
     ${pendingCard()}
+    ${listeningCard()}
     ${voiceCard}
     <div class="cards">
       <div class="card"><div class="card-h"><h2>Most reactions on Discord</h2><span class="muted small">still open</span><div class="spacer"></div><button class="link-btn" data-go="top">See all</button></div>
@@ -929,6 +945,39 @@ function renderPtBar() {
   </div></div>`;
 }
 
+// Cómo los updates se hicieron cargo del feedback (para mostrar que el equipo escucha).
+function listeningData() {
+  const withTopic = real(items).filter((it) => !it.duplicate_of && (itemTopicIds.get(it.id) || []).some((id) => topicById.get(id)?.kind !== 'praise'));
+  const per = new Map(PT.updates.map((u) => [u.id, { u, fixed: 0, after: 0, topics: liveTopics().filter((t) => t.update_id === u.id) }]));
+  let fixed = 0, back = 0;
+  for (const it of withTopic) {
+    const f = fixOf(it); if (!f) continue;
+    const row = per.get(f.t.update_id);
+    if (f.kind === 'back') { back++; if (row) row.after++; } else { fixed++; if (row) row.fixed++; }
+  }
+  const rows = [...per.values()].filter((r) => r.fixed || r.after).sort((a, b) => a.u.released_at.localeCompare(b.u.released_at));
+  return { total: withTopic.length, fixed, back, rows };
+}
+function listeningCard({ full = false } = {}) {
+  const d = listeningData();
+  if (!d.rows.length) return full ? '<div class="card"><div class="card-h"><h2>How our updates answered player feedback</h2></div><div class="empty">This fills in once the AI has grouped the feedback into topics and matched them with the updates.</div></div>' : '';
+  const pct = d.total ? Math.round((d.fixed / d.total) * 100) : 0;
+  const max = Math.max(1, ...d.rows.map((r) => r.fixed + r.after));
+  const rows = (full ? d.rows : d.rows.slice(-6)).map((r) => {
+    const label = r.u.version || shortDate(r.u.released_at.slice(0, 10));
+    const tip = `${esc(label)}: ${fmt(r.fixed)} feedback addressed${r.after ? `, ${fmt(r.after)} still reported after` : ''}<br>${r.topics.map((t) => '· ' + esc(t.name)).join('<br>')}`;
+    return `<div class="lrow" data-upd="${r.u.id}" data-tip="${tip}"><span class="lname">${esc(label)}<small>${new Date(r.u.released_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</small></span>
+      <span class="ltrack"><span class="lseg" style="width:${(r.fixed / max) * 100}%;background:var(--s3)"></span>${r.after ? `<span class="lseg" style="width:${(r.after / max) * 100}%;background:var(--s2)"></span>` : ''}</span>
+      <span class="lnum">${fmt(r.fixed)}${r.after ? ` <span class="muted">· ${fmt(r.after)}</span>` : ''}</span></div>`;
+  }).join('');
+  return `<div class="card listen"><div class="card-h"><h2>How our updates answered player feedback</h2><span class="muted small">each bar is a game update · click one to read that feedback</span>${!full && d.rows.length > 6 ? '<div class="spacer"></div><button class="link-btn" data-tab-go="updates">See all updates</button>' : ''}</div>
+    <div class="lstats"><div><b>${fmt(d.fixed)}</b><span>feedback addressed by an update (${pct}% of the problems and requests players sent)</span></div>
+      <div><b>${fmt(liveTopics().filter((t) => t.status === 'fixed').length)}</b><span>topics fixed</span></div>
+      <div><b>${fmt(d.back)}</b><span>still reported after a fix</span></div></div>
+    <div class="legend"><span><i style="background:var(--s3)"></i>Addressed (sent before the update)</span><span><i style="background:var(--s2)"></i>Still reported after it</span></div>
+    <div class="lrows">${rows}</div></div>`;
+}
+
 // Pestaña "Topics & fixes".
 const TVIEW = { pending: 'Still open', back: 'Back after a fix', fixed: 'Fixed', all: 'All topics' };
 function renderTopicsTab() {
@@ -969,6 +1018,7 @@ function renderTopicsTab() {
 function renderUpdatesTab() {
   const fixedBy = (u) => liveTopics().filter((t) => t.update_id === u.id);
   $('#advBody').innerHTML = `<div class="wide">
+    ${listeningCard({ full: true })}
     <div class="card"><div class="card-h"><h2>Add a game update</h2><span class="muted small">paste the patch notes from #beta-updates; the AI marks the topics it fixes</span></div>
       <div class="upform"><input class="input" id="upVer" placeholder="Version, like v0.6.25"><input class="input" id="upDate" type="datetime-local" aria-label="Released">
       <textarea class="input" id="upBody" rows="6" placeholder="Paste the update text here"></textarea>
@@ -1493,6 +1543,10 @@ document.addEventListener('click', async (e) => {
     return;
   }
   const th = t.closest('[data-theme]'); if (th && themes) { const x = themes.themes[+th.dataset.theme]; if (x) goAdvanced('all', { ids: new Set(x.items), idsLabel: x.name }); return; }
+  const tg = t.closest('[data-tab-go]'); if (tg) { goAdvanced(tg.dataset.tabGo); return; }
+  const ud2 = t.closest('[data-upd]');
+  if (ud2) { const uid = +ud2.dataset.upd, u = PT.updates.find((x) => x.id === uid); state.pt = 'all';
+    goAdvanced('all', { ids: new Set(items.filter((it) => fixOf(it)?.t.update_id === uid).map((it) => it.id)), idsLabel: `Fixed in ${u?.version || 'update'}`, sort: 'new' }); return; }
   const tv = t.closest('[data-tview]'); if (tv) { state.tView = tv.dataset.tview; render(); return; }
   const tp = t.closest('[data-topic]');
   if (tp && !t.closest('select,input,summary')) {
