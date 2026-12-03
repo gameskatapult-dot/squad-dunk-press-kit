@@ -961,30 +961,10 @@
   "gn:CBMiWkFVX3lxTE9hZ2lJQUZXbm9hYWpkT0k3ZDQtV0xrcmd4WjBaYmZpbmcycUpiRkkyUG9MRUhjR3BuaF9MX2J3VGNYMGRsaVJvMXo3bVY5X1pxNjgtR3pWN1o4QQ": "2026-11-30",
   "gn:CBMie0FVX3lxTE50czN6d01hYW5YaTFYV2JNbFpycDF1bS1ucW14eE5FVERGTXV0ZmJyXzZfajJSbWhrNlVKTldNUk1FeHpTVWZxODVoeG9uMUowUGlhNEwtT19BQ2RDNmtrWm00LWVZR3JvR2dfQnJUckQtekg2MjN4emJ2SQ": "2026-12-01",
   "gn:CBMivwFBVV95cUxOclNseDFOMnB2U2lScHpIVzlXRGsyV3hkcW5HcWtHRGp2QVBVYzZkS0dka3B6b29iUWwtUDNwVnpsMU9UMm9sbzNEM0FEOUh0NzFPaVkyZjhQU1FCM2F1VE5FM3dTZzdQX1hzTVJlNl82R2RYVEFTckIzSTRwSDRxSGJtb3VYYXEyWXg2VU1XWk15ZXZGMFIxMXJ2cDhPWS1BSTQ5Z3hjbHoyQkV5ZHBYMXhmNS1mSUMydkpDTTdQaw": "2026-12-02",
-  "gn:CBMidkFVX3lxTFA5b0Z5aDgxcDFCdWl2OE9HS1NUajJ1dUJxdFRjUjNWRjZVcEZXdUxHQUsyQ1F0MGptYm4yYWEwZ2NWRnVQM1F0aXl1QTZ1T1hqWDQ2RjNHVllvUUs3LUx5S1U4Ukc2emZmbGhHWEtCYm9uYVlTTVE": "2026-12-02"
+  "gn:CBMidkFVX3lxTFA5b0Z5aDgxcDFCdWl2OE9HS1NUajJ1dUJxdFRjUjNWRjZVcEZXdUxHQUsyQ1F0MGptYm4yYWEwZ2NWRnVQM1F0aXl1QTZ1T1hqWDQ2RjNHVllvUUs3LUx5S1U4Ukc2emZmbGhHWEtCYm9uYVlTTVE": "2026-12-02",
+  "sport1.de/news/us-sport/nba/2026/11/bringt-mich-um-wembanyama-verzichtet-aufs-dunken-und-siegt": "2026-12-03"
  },
  "runs": [
-  {
-   "date": "2026-11-16T17:48:34.285Z",
-   "command": "scan",
-   "found": 1,
-   "requests": 28,
-   "kb": 1075
-  },
-  {
-   "date": "2026-11-16T17:48:34.511Z",
-   "command": "approve",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-11-16T17:48:34.730Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
   {
    "date": "2026-11-17T11:07:07.844Z",
    "command": "scan",
@@ -1309,6 +1289,27 @@
   },
   {
    "date": "2026-12-02T11:12:28.712Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-03T11:54:37.722Z",
+   "command": "scan",
+   "found": 0,
+   "requests": 28,
+   "kb": 1211
+  },
+  {
+   "date": "2026-12-03T11:54:40.497Z",
+   "command": "approve",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-03T11:54:40.729Z",
    "command": "site",
    "found": 0,
    "requests": 0,
