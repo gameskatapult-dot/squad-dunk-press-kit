@@ -350,6 +350,8 @@ const TEAM_VERDICTS = [
   { re: /trajector/i, status: 'open' },
 ];
 export async function applyTeamVerdicts(env) {
+  // Una vez: volver a repartir estados con las reglas nuevas (Reviewed para temas ya resueltos).
+  if ((await getKey(env, 'apply_v')) !== 2) { await applyFixes(env); await putKey(env, 'apply_v', 2); }
   const last = Number((await getKey(env, 'team_verdicts_v1')) || 0);
   const max = (await env.DB.prepare('SELECT MAX(id) AS m FROM topics').first())?.m || 0;
   if (max <= last) return 0;
@@ -381,9 +383,10 @@ export async function applyFixes(env) {
       AND x.item_id IN (SELECT y.item_id FROM item_topics y JOIN topics u ON u.id = y.topic_id WHERE u.status = 'fixed')`).all()).results;
   const byItem = new Map();
   for (const r of rows) { if (!byItem.has(r.item_id)) byItem.set(r.item_id, []); byItem.get(r.item_id).push(r); }
-  const at = now(), stmts = [];
+  const at = now(), stmts = [], done = new Set();
   for (const [id, ts] of byItem) {
     if (!ts.every((t) => t.tstatus === 'fixed' && t.fixed_at && ts[0].created_at < t.fixed_at)) continue;
+    done.add(id);
     const v = ts.map((t) => t.fixed_in).filter(Boolean).sort().at(-1);
     stmts.push(env.DB.prepare("UPDATE items SET status = 'fixed', updated_at = ?, updated_by = ? WHERE id = ?").bind(at, v ? `Update ${v}` : 'Team', id));
     stmts.push(env.DB.prepare('INSERT INTO activity (item_id, user_name, action, at) VALUES (?, ?, ?, ?)').bind(id, 'Game updates', `set status to Fixed (${v ? 'fixed in ' + v : 'already in the game'})`, at));
@@ -396,8 +399,18 @@ export async function applyFixes(env) {
   for (const r of prog) { if (!pBy.has(r.item_id)) pBy.set(r.item_id, []); pBy.get(r.item_id).push(r); }
   for (const [id, ts] of pBy) {
     if (!ts.every((t) => t.tstatus === 'progress' || (t.tstatus === 'fixed' && t.fixed_at && t.created_at < t.fixed_at))) continue;
+    done.add(id);
     stmts.push(env.DB.prepare("UPDATE items SET status = 'in_progress', updated_at = ?, updated_by = 'Team' WHERE id = ?").bind(at, id));
     stmts.push(env.DB.prepare('INSERT INTO activity (item_id, user_name, action, at) VALUES (?, ?, ?, ?)').bind(id, 'Topics', 'set status to In progress (we are working on this topic)', at));
+  }
+  // El resto de lo nuevo que cae en un tema que el equipo (o un update) ya resolvió: Reviewed, para que no siga en To review.
+  const seen = (await env.DB.prepare(`SELECT x.item_id, MIN(t.name) AS name FROM item_topics x JOIN topics t ON t.id = x.topic_id JOIN items i ON i.id = x.item_id
+    WHERE i.status = 'new' AND t.kind != 'praise' AND t.merged_into IS NULL AND (t.status IN ('fixed', 'progress', 'wontfix') OR COALESCE(t.locked, 0) = 1)
+    GROUP BY x.item_id`).all()).results;
+  for (const r of seen) {
+    if (done.has(r.item_id)) continue;
+    stmts.push(env.DB.prepare("UPDATE items SET status = 'reviewed', updated_at = ?, updated_by = 'Topics' WHERE id = ? AND status = 'new'").bind(at, r.item_id));
+    stmts.push(env.DB.prepare('INSERT INTO activity (item_id, user_name, action, at) VALUES (?, ?, ?, ?)').bind(r.item_id, 'Topics', `set status to Reviewed (topic "${String(r.name).slice(0, 80)}" is already handled)`, at));
   }
   for (let i = 0; i < stmts.length; i += 50) await env.DB.batch(stmts.slice(i, i + 50));
   return stmts.length / 2;
