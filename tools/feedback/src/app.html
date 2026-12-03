@@ -101,7 +101,7 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); min-width: 0; margin-bottom: 12px; }
 .cards .card { margin-bottom: 0; }
 .card.full { grid-column: 1 / -1; }
-.card-h { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.card-h { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
 .card-h h2 { font-size: 18px; font-weight: 700; }
 .card-h .spacer { flex: 1; }
 .list-simple { display: flex; flex-direction: column; }
@@ -197,6 +197,7 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; }
 .uplist { margin: 6px 0 0; padding-left: 18px; color: var(--text-2); }
 .small-seg button { font-size: 13px; }
 @media (max-width: 700px) { .trow { grid-template-columns: minmax(0, 1fr) auto; } .trow .ptdots { display: none; } .upform { grid-template-columns: 1fr; } }
+.hico { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: var(--ic); background: color-mix(in srgb, var(--ic) 16%, transparent); margin-right: 2px; }
 .lovecard { border-color: color-mix(in srgb, var(--s3) 35%, var(--line)); }
 .lovechips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .lovechip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; border: 1px solid color-mix(in srgb, var(--s3) 40%, var(--line)); background: color-mix(in srgb, var(--s3) 10%, var(--surface)); border-radius: 999px; font-size: 14.5px; cursor: pointer; }
@@ -813,7 +814,7 @@ function renderSimple() {
   const vmax = Math.max(1, ...vrows.flatMap((r) => [r.love, r.pain, r.want]));
   const vcell = (r, v) => r[v] ? `<td><button class="vcell" data-voiceq="${v}|${r.k}" data-tip="${SYS[r.k]} · ${VOICE[v]}: ${r[v]}"><span class="vbar" style="width:${Math.max(8, (r[v] / vmax) * 100)}%;background:${VOICE_COLOR[v]}"></span><b>${fmt(r[v])}</b></button></td>` : '<td><span class="vzero">·</span></td>';
   const vrow = (r) => `<tr><th scope="row"><button class="link-btn plain" data-sysq="${r.k}">${SYS[r.k]}</button></th>${['love', 'pain', 'want'].map((v) => vcell(r, v)).join('')}</tr>`;
-  const voiceCard = `<div class="card voice-card"><div class="card-h"><h2>Each part of the game, in players’ words</h2><span class="muted small">from ${fmt(surveys.length)} in-game surveys · click a number to read them</span></div>
+  const voiceCard = `<div class="card voice-card"><div class="card-h">${ico('pad', 'var(--st-reviewed)')}<h2>Each part of the game, in players’ words</h2><span class="muted small">from ${fmt(surveys.length)} in-game surveys · click a number to read them</span></div>
     ${vrows.length ? `<div class="scroll-x"><table class="vtable"><thead><tr><th></th>${['love', 'pain', 'want'].map((v) => `<th><button class="link-btn plain" data-voiceq="${v}|">${VOICE_ICON[v]} ${VOICE[v]}</button></th>`).join('')}</tr></thead>
       <tbody>${vrows.slice(0, 8).map(vrow).join('')}</tbody>${vrows.length > 8 ? `<tbody class="vmore" ${state.vMore ? '' : 'hidden'}>${vrows.slice(8).map(vrow).join('')}</tbody>` : ''}</table></div>
       ${vrows.length > 8 ? `<button class="link-btn" id="vMore">${state.vMore ? 'Show less' : `Show all ${vrows.length} parts`}</button>` : ''}`
@@ -825,7 +826,7 @@ function renderSimple() {
 
   const lovedHere = (sel ? pool : likedAll).filter((i) => i.liked).sort((a, b) => b.created_at.localeCompare(a.created_at));
   const praise = liveTopics().filter((t) => t.kind === 'praise' && tCount(t, sel) >= MIN_SEEN).sort((a, b) => tCount(b, sel) - tCount(a, sel)).slice(0, 6);
-  const loveCard = praise.length || lovedHere.length ? `<div class="card lovecard"><div class="card-h"><h2>What players love ❤️</h2><span class="muted small">${sel ? 'in this playtest' : 'lately'} · in their own words</span><div class="spacer"></div>${lovedHere.length > 3 ? `<button class="link-btn" data-go="liked">Read all ${fmt(lovedHere.length)}</button>` : ''}</div>
+  const loveCard = praise.length || lovedHere.length ? `<div class="card lovecard"><div class="card-h">${ico('heart', 'var(--s2)')}<h2>What players love</h2><span class="muted small">${sel ? 'in this playtest' : 'lately'} · in their own words</span><div class="spacer"></div>${lovedHere.length > 3 ? `<button class="link-btn" data-go="liked">Read all ${fmt(lovedHere.length)}</button>` : ''}</div>
     ${praise.length ? `<div class="lovechips">${praise.map((t) => `<button class="lovechip" data-topic="${t.id}"><span>${esc(t.name)}</span><b>${fmt(tCount(t, sel))}</b></button>`).join('')}</div>` : ''}
     ${lovedHere.length ? `<div class="likes">${lovedHere.slice(0, 3).map((it) => `<figure class="like" data-open="${it.id}"><blockquote>“${esc(it.liked)}”</blockquote><figcaption>${it.build ? 'v' + esc(it.build) + ' · ' : ''}${ago(it.created_at)}</figcaption></figure>`).join('')}</div>` : ''}</div>` : '';
 
@@ -858,9 +859,9 @@ function renderSimple() {
     ${pendingCard()}
     ${voiceCard}
     <div class="cards">
-      <div class="card"><div class="card-h"><h2>Most liked on Discord</h2><span class="muted small">posts with the most reactions</span><div class="spacer"></div><button class="link-btn" data-go="top">See all</button></div>
+      <div class="card"><div class="card-h">${ico('thumb', '#7983f5')}<h2>Most liked on Discord</h2><span class="muted small">posts with the most reactions</span><div class="spacer"></div><button class="link-btn" data-go="top">See all</button></div>
         <div class="list-simple">${top.slice(0, 5).map(qrow).join('') || '<div class="empty">Nothing open.</div>'}</div></div>
-      <div class="card"><div class="card-h"><h2>Which parts of the game they talk about</h2><span class="muted small">last 30 days</span></div>
+      <div class="card"><div class="card-h">${ico('bars', 'var(--s1)')}<h2>Which parts of the game they talk about</h2><span class="muted small">last 30 days</span></div>
         ${cats.length ? hbars(cats.slice(0, 6), { attr: 'data-cat' }) : '<div class="empty">No feedback in the last 30 days.</div>'}</div>
     </div>
     <details class="more" id="moreCharts" ${state.moreOpen ? 'open' : ''}><summary>More: team comments, feedback per day and progress</summary>
@@ -877,6 +878,16 @@ function renderSimple() {
 let drawDays = () => {};
 
 // ---------- This week's topics (la IA agrupa los últimos 7 días) ----------
+const ICO = {
+  fix: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z',
+  heart: 'M12 20.5C5.5 16 3 12.6 3 9.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 9 2.4c0 3.2-2.5 6.6-9 11.1z',
+  chat: 'M4 5h16v11H9l-5 4z',
+  list: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  pad: 'M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.2 2L15 14H9l-1.8 2A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 10v4M5 12h4M16 11h.01M18 13h.01',
+  thumb: 'M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7',
+  bars: 'M5 20V11M12 20V5M19 20v-6',
+};
+const ico = (k, c) => `<span class="hico" style="--ic:${c}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="${ICO[k]}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
 const THEME_KIND = { problem: ['To improve', 'var(--muted)'], request: ['Requests', 'var(--s1)'], praise: ['What they love', 'var(--s3)'] };
 function themesCard() {
   const t = themes && Array.isArray(themes.themes) ? themes : null;
@@ -978,13 +989,13 @@ function ptTopicsCard(sel) {
   const foot = `<div class="themes-foot"><span>${w ? `The AI is reading ${esc(ptName(w.playtest))}${w.of ? ` (${fmt(w.done)} of ${fmt(w.of)})` : ''}… ` : ''}Topics stay the same across playtests, so you can see what keeps coming back · click one to read it</span>
     <button class="link-btn" id="ptNow">Update now</button><button class="link-btn" data-go="topics">All topics →</button></div>`;
   const list = liveTopics().filter((t) => tCount(t, sel) >= MIN_SEEN);
-  if (!list.length) return `<div class="card themes-card"><div class="card-h"><h2>What came up ${sel ? 'in this playtest' : 'across all playtests'}</h2></div><div class="empty">Not ready yet. The AI reads one playtest at a time in the background; topics show up here within the hour.</div>${foot}</div>`;
+  if (!list.length) return `<div class="card themes-card"><div class="card-h">${ico('chat', 'var(--s1)')}<h2>What came up ${sel ? 'in this playtest' : 'across all playtests'}</h2></div><div class="empty">Not ready yet. The AI reads one playtest at a time in the background; topics show up here within the hour.</div>${foot}</div>`;
   const max = Math.max(1, ...list.map((x) => tCount(x, sel)));
   const col = (k) => {
     const rows = list.filter((x) => x.kind === k).sort((a, b) => tCount(b, sel) - tCount(a, sel)).slice(0, 8);
     return `<div><h3><i style="background:${THEME_KIND[k][1]}"></i>${THEME_KIND[k][0]}</h3>${rows.map((x) => `<button class="theme pt" data-topic="${x.id}" title="${esc(x.name)}: ${tCount(x, sel)} feedback"><span class="tnw"><span class="tn">${esc(x.name)}</span>${k === 'praise' ? '' : badgeHtml(topicBadge(x, sel))}</span><span class="tb" style="width:${Math.max(4, (tCount(x, sel) / max) * 100)}%;background:${THEME_KIND[k][1]}"></span><span class="tc">${fmt(tCount(x, sel))}</span></button>`).join('') || '<div class="muted small" style="padding:7px 0;border-top:1px solid var(--line)">Nothing here.</div>'}</div>`;
   };
-  return `<div class="card themes-card"><div class="card-h"><h2>What came up ${sel ? 'in this playtest' : 'across all playtests'}</h2><span class="muted small">grouped by topic · <span class="tbadge new">New</span> first time · <span class="tbadge rep">Repeated</span> came up before · <span class="tbadge tune">Fine-tuning after a fix</span></span></div>
+  return `<div class="card themes-card"><div class="card-h">${ico('chat', 'var(--s1)')}<h2>What came up ${sel ? 'in this playtest' : 'across all playtests'}</h2><span class="muted small">grouped by topic · <span class="tbadge new">New</span> first time · <span class="tbadge rep">Repeated</span> came up before · <span class="tbadge tune">Fine-tuning after a fix</span></span></div>
     <div class="themes">${['praise', 'problem', 'request'].map(col).join('')}</div>${foot}</div>`;
 }
 // Lo que salió en playtests anteriores y sigue sin resolverse.
@@ -997,7 +1008,7 @@ function pendingCard() {
   const list = pendingTopics(), last = ptLatest();
   const row = (t) => { const s = seenIn(t); const inLast = tCount(t, last) >= MIN_SEEN; return `<div class="li" data-topic="${t.id}"><div style="min-width:0"><div class="li-t">${esc(t.name)}</div>
     <div class="li-s">${isBack(t) ? `<span class="tbadge tune">Fixed${t.fixed_in ? ' in ' + esc(t.fixed_in) : ''} · fine-tuning</span> ` : ''}${s.length} ${s.length === 1 ? 'playtest' : 'playtests'} · ${inLast ? 'still coming up in the latest' : 'last seen in ' + esc(s.at(-1)?.name || '')}</div></div>${ptDots(t)}</div>`; };
-  return `<div class="card"><div class="card-h"><h2>Still on our list</h2><span class="muted small">topics from past playtests we're working through</span><div class="spacer"></div>${list.length > 6 ? `<button class="link-btn" data-go="topics">See all ${fmt(list.length)}</button>` : ''}</div>
+  return `<div class="card"><div class="card-h">${ico('list', 'var(--s4)')}<h2>Still on our list</h2><span class="muted small">topics from past playtests we're working through</span><div class="spacer"></div>${list.length > 6 ? `<button class="link-btn" data-go="topics">See all ${fmt(list.length)}</button>` : ''}</div>
     <div class="list-simple">${list.slice(0, 6).map(row).join('') || '<div class="empty">Nothing pending from earlier playtests.</div>'}</div></div>`;
 }
 
@@ -1065,7 +1076,7 @@ function donutCard() {
   const done = cnt.fixed + cnt.back;
   if (!done) {
     const ring = donutSvg([{ value: 1, color: 'color-mix(in srgb, var(--s3) 35%, var(--surface))', tip: 'Matching updates with feedback' }], 210, { thick: 0.34, center: '🔎', sub: 'matching updates' });
-    return `<div class="card listen dcard"><div class="card-h"><h2>Players talk, we fix 💪</h2></div>
+    return `<div class="card listen dcard"><div class="card-h">${ico('fix', 'var(--s3)')}<h2>Players talk, we fix</h2></div>
       <div class="dgrid"><div class="dbig">${ring}</div>
         <div class="dside"><p class="dwait"><b>Lining up our ${fmt(PT.updates.length)} updates with what players told us.</b></p>
           <p class="muted">Players have raised ${fmt(topics.length)} topics so far. As each update gets matched, the topics it fixed turn green here.</p>
@@ -1081,7 +1092,7 @@ function donutCard() {
     const c = { fixed: 0, back: 0, open: 0 }; for (const t of ts) c[tState(t)]++;
     return `<div class="dmini">${donutSvg(order.map((st) => ({ value: c[st], color: DSTATE[st][1], tip: `${esc(p.name)}: ${fmt(c[st])} ${c[st] === 1 ? 'topic' : 'topics'} ${LBL[st][0]}` })), 84, { thick: 0.32, center: `${c.fixed + c.back}/${ts.length}` })}<span>${esc(p.name.replace('Playtest ', ''))}</span></div>`;
   }).join('');
-  return `<div class="card listen dcard"><div class="card-h"><h2>Players talk, we fix 💪</h2><span class="muted small">each slice is one problem or request players raised</span></div>
+  return `<div class="card listen dcard"><div class="card-h">${ico('fix', 'var(--s3)')}<h2>Players talk, we fix</h2><span class="muted small">each slice is one problem or request players raised</span></div>
     <div class="dgrid"><div class="dbig">${donutSvg(slices, 210, { thick: 0.34, center: `${done}/${topics.length}`, sub: 'topics fixed' })}</div>
       <div class="dside">${order.filter((st) => cnt[st]).map((st) => `<div class="dleg"><i style="background:${DSTATE[st][1]}"></i><div><b>${fmt(cnt[st])}</b> <span>${cnt[st] === 1 ? 'topic' : 'topics'} ${LBL[st][0]}</span></div></div>`).join('')}
         ${minis ? `<div class="dminis-h">Topics fixed, per playtest</div><div class="dminis">${minis}</div>` : ''}</div></div>
