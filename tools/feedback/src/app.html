@@ -470,7 +470,7 @@ const unread = (it) => it.team_count > 0 && (!seen[it.id] || seen[it.id] < it.te
 const TALK_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>';
 const DL_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
 const state = {
-  mode: 'simple', tab: 'all', q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', sort: 'new', dups: false,
+  mode: 'simple', tab: 'all', q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', fix: '', sort: 'new', dups: false,
   sel: null, checked: new Set(), sBuild: '', iBuild: '', iSrc: '', pt: 'latest', tView: 'pending',
   welcomed: false, fOpen: false, moreOpen: false, open: {},
 };
@@ -479,8 +479,8 @@ state.checked = new Set(); state.sel = null; state.sBuild = '';
 if (state.tab === 'top') { state.tab = 'all'; state.sort = 'asked'; }
 function persist() {
   try {
-    const { mode, tab, src, status, cat, build, sys, played, sort, dups, iBuild, iSrc, welcomed, fOpen, moreOpen, open, pt, tView } = state;
-    localStorage.setItem('fb_state', JSON.stringify({ mode, tab, src, status, cat, build, sys, played, sort, dups, iBuild, iSrc, welcomed, fOpen, moreOpen, open, pt, tView }));
+    const { mode, tab, src, status, cat, build, sys, played, fix, sort, dups, iBuild, iSrc, welcomed, fOpen, moreOpen, open, pt, tView } = state;
+    localStorage.setItem('fb_state', JSON.stringify({ mode, tab, src, status, cat, build, sys, played, fix, sort, dups, iBuild, iSrc, welcomed, fOpen, moreOpen, open, pt, tView }));
   } catch {}
 }
 
@@ -653,6 +653,7 @@ function filtered({ tab = state.tab } = {}) {
     if (state.cat !== 'spam' && isSpam(it)) return false;
     if (state.build && buildOf(it) !== state.build) return false;
     if (state.played && playedGroup(it) !== state.played) return false;
+    if (state.fix) { const f = fixOf(it); if (state.fix === 'open' ? f && f.kind !== 'back' : state.fix === 'fixed' ? !f || f.kind === 'back' : f?.kind !== 'back') return false; }
     if (state.ids && !state.ids.has(it.id)) return false;
     if (state.voice) {
       const v = (it.voice || {})[state.voice] || [];
@@ -677,7 +678,7 @@ function filtered({ tab = state.tab } = {}) {
   return list.sort(sorts[state.sort] || sorts.new);
 }
 function goAdvanced(tab, filters = {}) {
-  Object.assign(state, { mode: 'advanced', tab, q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', ids: null, idsLabel: '' }, filters);
+  Object.assign(state, { mode: 'advanced', tab, q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', fix: '', ids: null, idsLabel: '' }, filters);
   render();
 }
 
@@ -803,7 +804,7 @@ function themesCard() {
 
 // ---------- Playtests (temas fijos por playtest, qué se repite y qué arreglaron los updates) ----------
 let PT = { playtests: [], topics: [], links: [], updates: [], working: null };
-let topicById = new Map();
+let topicById = new Map(), itemTopicIds = new Map();
 const ptOf = (it) => {
   if (it._pt !== undefined) return it._pt;
   let id = 'before';
@@ -811,13 +812,18 @@ const ptOf = (it) => {
   return (it._pt = id);
 };
 function rebuildPT() {
-  for (const it of items) delete it._pt;
+  for (const it of items) { delete it._pt; delete it._fix; }
+  itemTopicIds = new Map();
   topicById = new Map(PT.topics.map((t) => [t.id, { ...t, items: [], byPt: new Map() }]));
   for (const [iid, tid] of PT.links) {
     const t = topicById.get(tid), it = byId.get(iid);
     if (!t || !it || t.merged_into) continue;
     t.items.push(iid); const p = ptOf(it); t.byPt.set(p, (t.byPt.get(p) || 0) + 1);
+    if (!itemTopicIds.has(iid)) itemTopicIds.set(iid, []);
+    itemTopicIds.get(iid).push(tid);
   }
+  // Los duplicados heredan los temas del principal.
+  for (const it of items) if (it.duplicate_of && !itemTopicIds.has(it.id) && itemTopicIds.has(it.duplicate_of)) itemTopicIds.set(it.id, itemTopicIds.get(it.duplicate_of));
   // Nombre con la versión principal del juego en ese playtest.
   for (const p of PT.playtests) {
     const cnt = {};
@@ -860,6 +866,21 @@ function ptDots(t) {
   return `<span class="ptdots">${PT.playtests.map((p) => { const n = tCount(t, p.id); return `<i style="opacity:${n ? 0.25 + 0.75 * (n / max) : 0.08}" data-tip="${esc(p.name)}: ${n}"></i>`; }).join('')}</span>`;
 }
 const topicItemsIn = (t, pid) => t.items.filter((i) => { const it = byId.get(i); return it && (!pid || ptOf(it) === pid); });
+// Si un update ya arregló lo que dice este feedback: 'fixed' (lo mandaron antes del arreglo) o 'back' (lo mandaron después).
+function fixOf(it) {
+  if (it._fix !== undefined) return it._fix;
+  const ts = (itemTopicIds.get(it.id) || []).map((id) => topicById.get(id)).filter((t) => t && t.kind !== 'praise');
+  const fixed = ts.filter((t) => t.status === 'fixed' && t.fixed_at);
+  let r = null;
+  const before = fixed.filter((t) => it.created_at < t.fixed_at);
+  const after = fixed.filter((t) => it.created_at >= t.fixed_at);
+  if (after.length) r = { kind: 'back', t: after[0] };
+  else if (before.length) r = { kind: before.length === ts.length ? 'fixed' : 'part', t: before[0] };
+  return (it._fix = r);
+}
+const fixLabel = (f) => f.kind === 'back' ? `Still happening after ${f.t.fixed_in || 'the fix'}` : `${f.kind === 'part' ? 'Partly fixed' : 'Fixed'} in ${f.t.fixed_in || 'an update'}`;
+const fixBadge = (it) => { const f = fixOf(it); return f ? `<span class="tbadge ${f.kind === 'back' ? 'bad' : 'good'}" title="${esc(f.t.name)}${f.t.fix_note ? ': ' + esc(f.t.fix_note) : ''}">${f.kind === 'back' ? '⚠ ' : '✓ '}${esc(fixLabel(f))}</span>` : ''; };
+const FIXF = { fixed: 'Fixed by an update', back: 'Still happening after a fix', open: 'Not fixed yet' };
 const liveTopics = () => [...topicById.values()].filter((t) => !t.merged_into);
 
 function ptTopicsCard(sel) {
@@ -983,14 +1004,14 @@ function renderAdvanced() {
   if (state.tab === 'updates') return renderUpdatesTab();
   renderToolbarAndList();
 }
-const FILTER_LABEL = { ids: 'Topic', src: 'Source', status: 'Status', sys: 'Game system', build: 'Version', voice: 'Answer', played: 'Played' };
+const FILTER_LABEL = { fix: 'Fix', ids: 'Topic', src: 'Source', status: 'Status', sys: 'Game system', build: 'Version', voice: 'Answer', played: 'Played' };
 function filterValue(k) {
   const v = state[k];
-  if (k === 'voice') return VOICE[v]; if (k === 'src') return SRC[v]; if (k === 'status') return STATUS[v]; if (k === 'sys') return SYS[v]; if (k === 'played') return PLAYED[v]; if (k === 'ids') return state.idsLabel;
+  if (k === 'voice') return VOICE[v]; if (k === 'src') return SRC[v]; if (k === 'status') return STATUS[v]; if (k === 'sys') return SYS[v]; if (k === 'played') return PLAYED[v]; if (k === 'ids') return state.idsLabel; if (k === 'fix') return FIXF[v];
   if (k === 'build') return v === NO_VERSION ? v : 'v' + v; return v;
 }
 function toolbar() {
-  const hidden = ['ids', 'voice', 'src', 'status', 'sys', 'build', 'played'].filter((k) => state[k] && !(k === 'status' && state.tab === 'inbox'));
+  const hidden = ['fix', 'ids', 'voice', 'src', 'status', 'sys', 'build', 'played'].filter((k) => state[k] && !(k === 'status' && state.tab === 'inbox'));
   const nHidden = hidden.length + (state.dups && state.tab === 'all' ? 1 : 0);
   const anyFilter = state.q || state.cat || nHidden;
   return `<div class="toolbar">
@@ -1009,6 +1030,7 @@ function toolbar() {
     <select class="select" id="fSys" aria-label="Game system"><option value="">All game systems</option>${Object.entries(SYS).map(([k, v]) => `<option value="${k}" ${state.sys === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     <select class="select" id="fVoice" aria-label="Answer"><option value="">Any answer</option>${Object.entries(VOICE).map(([k, v]) => `<option value="${k}" ${state.voice === k ? 'selected' : ''}>${VOICE_ICON[k]} ${v}</option>`).join('')}</select>
     <select class="select" id="fBuild" aria-label="Version"><option value="">All versions</option>${builds().map((x) => `<option value="${esc(x)}" ${state.build === x ? 'selected' : ''}>${esc(x === NO_VERSION ? x : 'Version ' + x)}</option>`).join('')}</select>
+    <select class="select" id="fFix" aria-label="Fixed by an update"><option value="">Fixed or not</option>${Object.entries(FIXF).map(([k, v]) => `<option value="${k}" ${state.fix === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     <select class="select" id="fPlayed" aria-label="Played"><option value="">Any time played</option>${Object.entries(PLAYED).map(([k, v]) => `<option value="${k}" ${state.played === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     ${state.tab === 'all' ? `<label class="toggle"><input type="checkbox" id="fDups" ${state.dups ? 'checked' : ''}> Show duplicates</label>` : ''}
   </div>` : ''}
@@ -1068,7 +1090,7 @@ function rowHtml(it) {
       ${preview(it) ? `<div class="p">${esc(preview(it))}</div>` : ''}
       <div class="m">${srcDot(it.source)}<span class="${it.category ? '' : 'suggested'}" title="${it.category ? '' : 'Suggested topic, not confirmed'}">${CAT_ONE[catOf(it)]}</span>${it.build ? `<span>v${esc(it.build)}</span>` : ''}${playSpan(it)}<span>${ago(it.created_at)}</span></div>
     </div>
-    <div class="r">${statusPill(it.status)}${it.team_count ? `<span class="talk ${unread(it) ? 'unread' : ''}" title="${unread(it) ? 'New team comments' : 'Team comments'}">${TALK_ICON}${it.team_count}</span>` : ''}${n > 1 ? `<span class="count" title="People who asked for the same thing">×${n}</span>` : ''}${it.priority === 1 ? '<span class="small" style="color:var(--accent);font-weight:600">High priority</span>' : ''}</div>
+    <div class="r">${fixBadge(it)}${statusPill(it.status)}${it.team_count ? `<span class="talk ${unread(it) ? 'unread' : ''}" title="${unread(it) ? 'New team comments' : 'Team comments'}">${TALK_ICON}${it.team_count}</span>` : ''}${n > 1 ? `<span class="count" title="People who asked for the same thing">×${n}</span>` : ''}${it.priority === 1 ? '<span class="small" style="color:var(--accent);font-weight:600">High priority</span>' : ''}</div>
   </div>`;
 }
 function renderBulk() {
@@ -1215,6 +1237,7 @@ function renderDetail(it, full) {
       ${it.reactions || it.replies ? `<div class="small muted" style="margin-top:10px">${it.reactions ? `${fmt(it.reactions)} reactions` : ''}${it.reactions && it.replies ? ' · ' : ''}${it.replies ? `${fmt(it.replies)} replies` : ''}</div>` : ''}
     </div>
 
+    ${(itemTopicIds.get(it.id) || []).length ? `<div class="mentions">Topics ${(itemTopicIds.get(it.id) || []).map((id) => topicById.get(id)).filter(Boolean).map((t) => `<button class="chip" data-topic="${t.id}" title="See every feedback on this topic">${esc(t.name)}${t.status === 'fixed' ? ` · ${it.created_at < (t.fixed_at || '') ? '✓ fixed in ' : '⚠ after '}${esc(t.fixed_in || 'update')}` : ''}</button>`).join(' ')}</div>` : ''}
     <div class="mentions">Mentions ${(it.systems || []).map((x) => `<span class="mchip"><button class="chip" data-sysq="${x}" title="See all feedback about this">${SYS[x] || esc(x)}</button><button class="mx" data-sysdel="${x}" title="Remove this tag" aria-label="Remove ${SYS[x] || esc(x)}">×</button></span>`).join('')}
       <select id="dSysAdd" class="madd" title="Add a part of the game this feedback talks about"><option value="">+ Add</option>${Object.entries(SYS).filter(([k]) => !(it.systems || []).includes(k)).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
       ${it.systems_by_team ? '<span class="small muted">· set by the team</span>' : ''}</div>
@@ -1531,7 +1554,7 @@ document.addEventListener('click', async (e) => {
   if (t.closest('#fToggle')) { state.fOpen = !state.fOpen; render(); return; }
   const unf = t.closest('[data-unf]'); if (unf) { const k = unf.dataset.unf; state[k] = k === 'dups' ? false : k === 'ids' ? null : ''; render(); return; }
   if (t.closest('[data-showdups]')) { state.dups = true; render(); return; }
-  if (t.id === 'clearF') { Object.assign(state, { q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', ids: null, idsLabel: '', dups: false }); render(); return; }
+  if (t.id === 'clearF') { Object.assign(state, { q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', fix: '', ids: null, idsLabel: '', dups: false }); render(); return; }
   const id = state.sel;
   const sb = t.closest('[data-status]');
   if (sb && id) { await patch(id, { status: sb.dataset.status }, `Marked as ${STATUS[sb.dataset.status]}`); refresh(id); return; }
@@ -1588,6 +1611,7 @@ document.addEventListener('change', async (e) => {
   if (t.id === 'fSys') return set('sys', t.value);
   if (t.id === 'fVoice') return set('voice', t.value);
   if (t.id === 'fPlayed') return set('played', t.value);
+  if (t.id === 'fFix') return set('fix', t.value);
   if (t.id === 'fSort') return set('sort', t.value);
   if (t.id === 'fDups') return set('dups', t.checked);
   if (t.id === 'dSysAdd' && id && t.value) { const it = byId.get(id); await patch(id, { systems: [...(it.systems || []), t.value], systems_by_team: 1 }, 'Tag added'); refresh(id); return; }
