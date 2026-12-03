@@ -131,7 +131,7 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; }
 .tbadge.rep { background: color-mix(in srgb, var(--s4) 20%, transparent); color: var(--text); }
 .tbadge.tune { background: color-mix(in srgb, var(--s3) 14%, transparent); color: var(--text-2); }
 .tbadge.bad { background: color-mix(in srgb, var(--s2) 18%, transparent); color: var(--s2); }
-.tbadge.work { background: color-mix(in srgb, var(--s1) 18%, transparent); color: var(--s1); }
+.tbadge.wip { background: color-mix(in srgb, var(--s1) 18%, transparent); color: var(--s1); }
 .tbadge.good { background: color-mix(in srgb, var(--s3) 18%, transparent); color: var(--s3); }
 .card.listen { border: 2px solid color-mix(in srgb, var(--s3) 45%, var(--line)); }
 .dgrid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; align-items: center; }
@@ -951,9 +951,9 @@ const fixedAfter = (t, pid) => t.status === 'fixed' && t.fixed_at ? t.items.filt
 const isBack = (t, pid) => fixedAfter(t, pid) >= MIN_SEEN;
 const seenIn = (t) => PT.playtests.filter((p) => tCount(t, p.id) >= MIN_SEEN);
 function topicBadge(t, pid) {
-  if (t.status === 'fixed') return isBack(t, pid) ? ['tune', `Fixed${t.fixed_in ? ' in ' + t.fixed_in : ''} · fine-tuning`] : ['good', `Fixed${t.fixed_in ? ' in ' + t.fixed_in : ''}`];
+  if (t.status === 'fixed') return isBack(t, pid) ? ['tune', `Fixed${t.fixed_in ? ' in ' + t.fixed_in : ''} · fine-tuning`] : ['good', t.fixed_in ? `Fixed in ${t.fixed_in}` : 'Already in the game'];
   if (t.status === 'wontfix') return ['muted', 'Not planned'];
-  if (t.status === 'progress') return ['work', 'Working on it'];
+  if (t.status === 'progress') return ['wip', 'Working on it'];
   const idx = pid ? PT.playtests.findIndex((p) => p.id === pid) : PT.playtests.length;
   const before = PT.playtests.slice(0, Math.max(0, idx));
   const earlier = before.filter((p) => tCount(t, p.id) >= MIN_SEEN);
@@ -983,7 +983,7 @@ function fixOf(it) {
 }
 const fixLabel = (f) => f.kind === 'back' ? `Sent after the fix${f.t.fixed_in ? ' in ' + f.t.fixed_in : ''}` : f.t.fixed_in ? `${f.kind === 'part' ? 'Partly fixed' : 'Fixed'} in ${f.t.fixed_in}` : `${f.kind === 'part' ? 'Partly' : 'Already'} in the game`;
 const workOf = (it) => (itemTopicIds.get(it.id) || []).map((id) => topicById.get(id)).find((t) => t && t.status === 'progress');
-const fixBadge = (it) => { const f = fixOf(it); if (!f) { const w = workOf(it); if (w) return `<span class="tbadge work" title="${esc(w.name)}">🔧 We’re working on it</span>`; } return f ? `<span class="tbadge ${f.kind === 'back' ? 'tune' : 'good'}" title="${esc(f.t.name)}${f.t.fix_note ? ': ' + esc(f.t.fix_note) : ''}">${f.kind === 'back' ? '' : '✓ '}${esc(fixLabel(f))}</span>` : ''; };
+const fixBadge = (it) => { const f = fixOf(it); if (!f) { const w = workOf(it); if (w) return `<span class="tbadge wip" title="${esc(w.name)}">🔧 We’re working on it</span>`; } return f ? `<span class="tbadge ${f.kind === 'back' ? 'tune' : 'good'}" title="${esc(f.t.name)}${f.t.fix_note ? ': ' + esc(f.t.fix_note) : ''}">${f.kind === 'back' ? '' : '✓ '}${esc(fixLabel(f))}</span>` : ''; };
 const FIXF = { fixed: 'Fixed by an update', back: 'Still happening after a fix', open: 'Not fixed yet' };
 const liveTopics = () => [...topicById.values()].filter((t) => !t.merged_into);
 
@@ -1130,7 +1130,7 @@ function listeningCard({ full = false } = {}) {
     const back = isBack(t);
     const mark = t.status === 'fixed' && t.fixed_at && new Date(t.fixed_at) >= start ? `<span class="smark ${back ? 'sback' : ''}" style="left:${pos(t.fixed_at)}%" title="${esc(t.fixed_in || 'Fixed')}${t.fix_note ? ': ' + esc(t.fix_note) : ''}">✓</span>` : '';
     const fade = t.status === 'fixed' && t.fixed_at ? `<span class="sfade" style="left:${pos(t.fixed_at)}%"></span>` : '';
-    const state = t.status === 'fixed' ? (back ? `<span class="tbadge bad">⚠ Fixed in ${esc(t.fixed_in || '?')}, still reported</span>` : `<span class="tbadge good">✓ Fixed in ${esc(t.fixed_in || 'an update')}</span>`) : t.status === 'wontfix' ? '<span class="tbadge">Not planned</span>' : t.status === 'progress' ? '<span class="tbadge work">Working on it</span>' : '<span class="tbadge">On our list</span>';
+    const state = t.status === 'fixed' ? (back ? `<span class="tbadge bad">⚠ Fixed in ${esc(t.fixed_in || '?')}, still reported</span>` : `<span class="tbadge good">✓ Fixed in ${esc(t.fixed_in || 'an update')}</span>`) : t.status === 'wontfix' ? '<span class="tbadge">Not planned</span>' : t.status === 'progress' ? '<span class="tbadge wip">Working on it</span>' : '<span class="tbadge">On our list</span>';
     return `<div class="srow" data-topic="${t.id}" data-tip="${esc(t.name)}: ${fmt(t.items.length)} feedback since ${esc(new Date(t._first).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))}${t.fix_note ? '<br>Fix: ' + esc(t.fix_note) : ''}">
       <span class="sname">${esc(t.name)}</span><span class="strack">${cells}${fade}${mark}</span><span class="sstate">${state}</span></div>`;
   };
