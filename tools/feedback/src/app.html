@@ -126,7 +126,24 @@ h1, h2, h3 { margin: 0; }
 .tbadge.bad { background: color-mix(in srgb, var(--s2) 18%, transparent); color: var(--s2); }
 .tbadge.good { background: color-mix(in srgb, var(--s3) 18%, transparent); color: var(--s3); }
 .card.listen { border: 2px solid color-mix(in srgb, var(--s3) 45%, var(--line)); }
-.card.listen h2 { font-size: 18px; }
+.shead h2 { font-size: 20px; font-weight: 750; line-height: 1.25; margin: 0 0 6px; }
+.shead p { margin: 0 0 16px; color: var(--text-2); font-size: 14px; max-width: 900px; }
+.story { display: flex; flex-direction: column; }
+.srow { display: grid; grid-template-columns: minmax(120px, 230px) minmax(0, 1fr) 230px; gap: 12px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.srow:hover .sname { color: var(--accent); }
+.saxis, .smonths { border-top: 0; cursor: default; padding: 0; }
+.saxis .strack { height: 18px; } .smonths .strack { height: 16px; }
+.sname { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.strack { position: relative; display: flex; gap: 2px; height: 16px; align-items: center; }
+.strack i { flex: 1; height: 12px; border-radius: 2px; display: block; }
+.strack i.z { background: var(--surface-2); opacity: 1; }
+.sfade { position: absolute; top: -6px; bottom: -6px; right: 0; background: color-mix(in srgb, var(--s3) 10%, transparent); border-left: 2px solid var(--s3); pointer-events: none; }
+.smark { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; border-radius: 50%; background: var(--s3); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--surface); }
+.smark.sback { background: var(--s2); }
+.sup { position: absolute; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: var(--s3); white-space: nowrap; bottom: 0; }
+.smonths span span, .smonths .strack span { position: absolute; font-size: 11px; color: var(--muted); }
+.sstate { text-align: right; }
+@media (max-width: 800px) { .srow { grid-template-columns: 110px minmax(0, 1fr); } .sstate { display: none; } }
 .lstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
 .lstats div { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
 .lstats b { font-size: 24px; font-weight: 750; font-variant-numeric: tabular-nums; }
@@ -962,22 +979,44 @@ function listeningData() {
 }
 function listeningCard({ full = false } = {}) {
   const d = listeningData();
-  if (!d.rows.length) return full ? '<div class="card"><div class="card-h"><h2>How our updates answered player feedback</h2></div><div class="empty">This fills in once the AI has grouped the feedback into topics and matched them with the updates.</div></div>' : '';
-  const pct = d.total ? Math.round((d.fixed / d.total) * 100) : 0;
-  const max = Math.max(1, ...d.rows.map((r) => r.fixed + r.after));
-  const rows = (full ? d.rows : d.rows.slice(-6)).map((r) => {
-    const label = r.u.version || shortDate(r.u.released_at.slice(0, 10));
-    const tip = `${esc(label)}: ${fmt(r.fixed)} feedback addressed${r.after ? `, ${fmt(r.after)} still reported after` : ''}<br>${r.topics.map((t) => '· ' + esc(t.name)).join('<br>')}`;
-    return `<div class="lrow" data-upd="${r.u.id}" data-tip="${tip}"><span class="lname">${esc(label)}<small>${new Date(r.u.released_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</small></span>
-      <span class="ltrack"><span class="lseg" style="width:${(r.fixed / max) * 100}%;background:var(--s3)"></span>${r.after ? `<span class="lseg" style="width:${(r.after / max) * 100}%;background:var(--s2)"></span>` : ''}</span>
-      <span class="lnum">${fmt(r.fixed)}${r.after ? ` <span class="muted">· ${fmt(r.after)}</span>` : ''}</span></div>`;
-  }).join('');
-  return `<div class="card listen"><div class="card-h"><h2>How our updates answered player feedback</h2><span class="muted small">each bar is a game update · click one to read that feedback</span>${!full && d.rows.length > 6 ? '<div class="spacer"></div><button class="link-btn" data-tab-go="updates">See all updates</button>' : ''}</div>
-    <div class="lstats"><div><b>${fmt(d.fixed)}</b><span>feedback addressed by an update (${pct}% of the problems and requests players sent)</span></div>
-      <div><b>${fmt(liveTopics().filter((t) => t.status === 'fixed').length)}</b><span>topics fixed</span></div>
-      <div><b>${fmt(d.back)}</b><span>still reported after a fix</span></div></div>
-    <div class="legend"><span><i style="background:var(--s3)"></i>Addressed (sent before the update)</span><span><i style="background:var(--s2)"></i>Still reported after it</span></div>
-    <div class="lrows">${rows}</div></div>`;
+  // Temas de problemas y pedidos con al menos 3 feedbacks, en el orden en que aparecieron.
+  const topics = liveTopics().filter((t) => t.kind !== 'praise' && t.items.length >= 3);
+  if (!topics.length) return full ? '<div class="card listen"><div class="card-h"><h2>How our updates answered player feedback</h2></div><div class="empty">This fills in once the AI has grouped the feedback into topics and matched them with the updates.</div></div>' : '';
+  const dates = (t) => t.items.map((i) => byId.get(i)?.created_at).filter(Boolean).sort();
+  for (const t of topics) { t._d = dates(t); t._first = t._d[0]; }
+  const fixedN = topics.filter((t) => t.status === 'fixed').length;
+  const backN = topics.filter((t) => isBack(t)).length;
+  // Eje de tiempo por semanas (lunes), desde el primer feedback con tema hasta hoy.
+  const WEEK = 7 * DAY;
+  const monday = (iso) => { const x = new Date(iso); x.setUTCHours(0, 0, 0, 0); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.getTime(); };
+  let start = Math.min(...topics.map((t) => monday(t._first)));
+  const end = monday(new Date().toISOString()) + WEEK;
+  if ((end - start) / WEEK > 26) start = end - 26 * WEEK;
+  const W = Math.max(1, Math.round((end - start) / WEEK));
+  const pos = (iso) => Math.min(100, Math.max(0, ((new Date(iso) - start) / (end - start)) * 100));
+  const fixing = PT.updates.filter((u) => topics.some((t) => t.update_id === u.id) && new Date(u.released_at) >= start);
+  const ordered = topics.sort((a, b) => (b.status === 'fixed') - (a.status === 'fixed') || a._first.localeCompare(b._first));
+  const shown = full ? ordered : ordered.slice(0, 10);
+  const row = (t) => {
+    const cnt = Array(W).fill(0), late = Array(W).fill(0);
+    for (const iso of t._d) { const w = Math.floor((new Date(iso) - start) / WEEK); if (w < 0 || w >= W) continue; cnt[w]++; if (t.status === 'fixed' && t.fixed_at && iso >= t.fixed_at) late[w]++; }
+    const max = Math.max(1, ...cnt);
+    const cells = cnt.map((n, w) => n ? `<i style="opacity:${(0.3 + 0.7 * n / max).toFixed(2)};background:var(--s2)"></i>` : '<i class="z"></i>').join('');
+    const back = isBack(t);
+    const mark = t.status === 'fixed' && t.fixed_at && new Date(t.fixed_at) >= start ? `<span class="smark ${back ? 'sback' : ''}" style="left:${pos(t.fixed_at)}%" title="${esc(t.fixed_in || 'Fixed')}${t.fix_note ? ': ' + esc(t.fix_note) : ''}">✓</span>` : '';
+    const fade = t.status === 'fixed' && t.fixed_at ? `<span class="sfade" style="left:${pos(t.fixed_at)}%"></span>` : '';
+    const state = t.status === 'fixed' ? (back ? `<span class="tbadge bad">⚠ Fixed in ${esc(t.fixed_in || '?')}, still reported</span>` : `<span class="tbadge good">✓ Fixed in ${esc(t.fixed_in || 'an update')}</span>`) : t.status === 'wontfix' ? '<span class="tbadge">Won’t fix</span>' : '<span class="tbadge">Still open</span>';
+    return `<div class="srow" data-topic="${t.id}" data-tip="${esc(t.name)}: ${fmt(t.items.length)} feedback since ${esc(new Date(t._first).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))}${t.fix_note ? '<br>Fix: ' + esc(t.fix_note) : ''}">
+      <span class="sname">${esc(t.name)}</span><span class="strack">${cells}${fade}${mark}</span><span class="sstate">${state}</span></div>`;
+  };
+  const axis = `<div class="srow saxis"><span></span><span class="strack">${fixing.map((u) => `<span class="sup" style="left:${pos(u.released_at)}%">${esc(u.version || '')}</span>`).join('')}</span><span></span></div>`;
+  const months = [];
+  for (let w = 0; w < W; w++) { const dt = new Date(start + w * WEEK); if (w === 0 || dt.getUTCDate() <= 7) months.push(`<span style="left:${(w / W) * 100}%">${dt.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })}</span>`); }
+  return `<div class="card listen">
+    <div class="shead"><h2>Players raised ${fmt(topics.length)} recurring topics. Our updates have tackled ${fmt(fixedN)} of them.</h2>
+      <p>${fmt(d.fixed)} feedback is now answered by an update${backN ? `, and ${fmt(backN)} ${backN === 1 ? 'topic still gets' : 'topics still get'} reports after the fix, so we keep an eye on ${backN === 1 ? 'it' : 'them'}` : ''}. Each row is something players complained about or asked for: the squares show when they talked about it (darker = more feedback), and ✓ is the update that answered it.</p></div>
+    <div class="story">${axis}${shown.map(row).join('')}<div class="srow smonths"><span></span><span class="strack">${months.join('')}</span><span></span></div></div>
+    <div class="themes-foot">${!full && ordered.length > shown.length ? `<button class="link-btn" data-tab-go="updates">See all ${fmt(ordered.length)} topics →</button>` : ''}<span>Click a row to read that feedback.</span></div></div>`;
 }
 
 // Pestaña "Topics & fixes".
