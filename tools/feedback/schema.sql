@@ -81,3 +81,14 @@ CREATE INDEX IF NOT EXISTS idx_team_created ON team_messages(created_at);
 CREATE INDEX IF NOT EXISTS idx_items_ai ON items(ai_at);
 CREATE INDEX IF NOT EXISTS idx_items_submission ON items(submission_id);
 CREATE INDEX IF NOT EXISTS idx_items_ai_created ON items(ai_at, created_at);
+
+-- Playtests, temas fijos y updates del juego (también se crean solos desde src/playtests.js).
+CREATE TABLE IF NOT EXISTS playtests (id TEXT PRIMARY KEY, name TEXT, start_at TEXT NOT NULL, end_at TEXT NOT NULL,
+  hidden INTEGER NOT NULL DEFAULT 0, by_team INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS topics (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, kind TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'open', fixed_in TEXT, fixed_at TEXT, fix_note TEXT, fix_auto INTEGER NOT NULL DEFAULT 0, update_id INTEGER,
+  merged_into INTEGER, created_at TEXT NOT NULL, updated_at TEXT, updated_by TEXT);
+CREATE TABLE IF NOT EXISTS item_topics (item_id TEXT NOT NULL, topic_id INTEGER NOT NULL, PRIMARY KEY (item_id, topic_id));
+CREATE INDEX IF NOT EXISTS idx_item_topics_topic ON item_topics(topic_id);
+CREATE TABLE IF NOT EXISTS updates (id INTEGER PRIMARY KEY AUTOINCREMENT, version TEXT, released_at TEXT NOT NULL, body TEXT NOT NULL,
+  changes TEXT NOT NULL DEFAULT '[]', matched_at TEXT, created_at TEXT NOT NULL, created_by TEXT);

@@ -107,6 +107,31 @@ h1, h2, h3 { margin: 0; }
 .themes-foot { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
 .catchup { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 20px; background: var(--accent-soft); border-bottom: 1px solid var(--line); font-size: 13.5px; }
 @media (max-width: 900px) { .themes { grid-template-columns: 1fr; } }
+.theme.pt { grid-template-columns: minmax(0, 1fr) 56px 30px; }
+.theme.pt .tnw { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.theme.pt .tbadge { align-self: flex-start; }
+.tbadge { display: inline-block; font-size: 11px; font-weight: 600; line-height: 1.5; padding: 0 7px; border-radius: 999px; white-space: nowrap; background: var(--surface-2); color: var(--text-2); }
+.tbadge.new { background: color-mix(in srgb, var(--s1) 16%, transparent); color: var(--s1); }
+.tbadge.rep { background: color-mix(in srgb, var(--s4) 20%, transparent); color: var(--text); }
+.tbadge.bad { background: color-mix(in srgb, var(--s2) 18%, transparent); color: var(--s2); }
+.tbadge.good { background: color-mix(in srgb, var(--s3) 18%, transparent); color: var(--s3); }
+.ptdots { display: inline-flex; gap: 3px; align-items: center; }
+.ptdots i { width: 10px; height: 10px; border-radius: 2px; background: var(--s2); display: inline-block; }
+.tlist { display: flex; flex-direction: column; }
+.trow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 8px 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.trow .link-btn.plain.tname { font-weight: 600; text-align: left; }
+.trow .tstat { max-width: 170px; }
+.tedit summary { cursor: pointer; font-size: 13px; color: var(--muted); list-style: none; }
+.tedit summary::-webkit-details-marker { display: none; }
+.tedit[open] { grid-column: 1 / -1; }
+.tedit-in { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.tedit-in label { display: flex; flex-direction: column; gap: 4px; }
+.input { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; color: inherit; font: inherit; }
+.upform { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.upform textarea, .upform > div { grid-column: 1 / -1; }
+.uplist { margin: 6px 0 0; padding-left: 18px; color: var(--text-2); }
+.small-seg button { font-size: 13px; }
+@media (max-width: 700px) { .trow { grid-template-columns: minmax(0, 1fr) auto; } .trow .ptdots { display: none; } .upform { grid-template-columns: 1fr; } }
 .likes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .like { margin: 0; background: var(--surface-2); border-radius: 10px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
 .like:hover { outline: 1px solid var(--line-strong); }
@@ -434,17 +459,17 @@ const unread = (it) => it.team_count > 0 && (!seen[it.id] || seen[it.id] < it.te
 const TALK_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>';
 const DL_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
 const state = {
-  mode: 'simple', tab: 'inbox', q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', sort: 'new', dups: false,
-  sel: null, checked: new Set(), sBuild: '', iBuild: '', iSrc: '',
+  mode: 'simple', tab: 'all', q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', sort: 'new', dups: false,
+  sel: null, checked: new Set(), sBuild: '', iBuild: '', iSrc: '', pt: 'latest', tView: 'pending',
   welcomed: false, fOpen: false, moreOpen: false, open: {},
 };
 try { Object.assign(state, JSON.parse(localStorage.getItem('fb_state') || '{}')); } catch {}
-state.checked = new Set(); state.sel = null;
+state.checked = new Set(); state.sel = null; state.sBuild = '';
 if (state.tab === 'top') { state.tab = 'all'; state.sort = 'asked'; }
 function persist() {
   try {
-    const { mode, tab, src, status, cat, build, sys, played, sort, dups, sBuild, iBuild, iSrc, welcomed, fOpen, moreOpen, open } = state;
-    localStorage.setItem('fb_state', JSON.stringify({ mode, tab, src, status, cat, build, sys, played, sort, dups, sBuild, iBuild, iSrc, welcomed, fOpen, moreOpen, open }));
+    const { mode, tab, src, status, cat, build, sys, played, sort, dups, iBuild, iSrc, welcomed, fOpen, moreOpen, open, pt, tView } = state;
+    localStorage.setItem('fb_state', JSON.stringify({ mode, tab, src, status, cat, build, sys, played, sort, dups, iBuild, iSrc, welcomed, fOpen, moreOpen, open, pt, tView }));
   } catch {}
 }
 
@@ -606,9 +631,11 @@ function stackBar(parts, attr) {
 // ---------- Filtering ----------
 function filtered({ tab = state.tab } = {}) {
   const q = state.q.trim().toLowerCase();
+  const sel = ptSel();
   const list = items.filter((it) => {
     if (tab === 'inbox') { if (it.status !== 'new' || it.duplicate_of) return false; }
     else if (!state.dups && it.duplicate_of) return false;
+    if (!inPt(it, sel)) return false;
     if (state.src && it.source !== state.src) return false;
     if (state.status && tab !== 'inbox' && it.status !== state.status) return false;
     if (state.cat && catOf(it) !== state.cat) return false;
@@ -653,9 +680,14 @@ function render() {
 
 // ---------- Simple mode ----------
 function renderSimple() {
-  const vb = state.sBuild;
-  const pool = real(items.filter((i) => !vb || buildOf(i) === vb));
-  const spamN = items.filter((i) => isSpam(i) && !i.duplicate_of && (!vb || buildOf(i) === vb)).length;
+  const sel = ptSel();
+  const pool = real(items.filter((i) => inPt(i, sel)));
+  const spamN = items.filter((i) => isSpam(i) && !i.duplicate_of && inPt(i, sel)).length;
+  const selIdx = PT.playtests.findIndex((p) => p.id === sel);
+  const prevPt = selIdx > 0 ? PT.playtests[selIdx - 1] : null;
+  const prevN = prevPt ? real(items.filter((i) => ptOf(i) === prevPt.id)).length : 0;
+  const backN = sel ? liveTopics().filter((t) => isBack(t, sel)).length : liveTopics().filter((t) => isBack(t)).length;
+  const pendN = pendingTopics().length;
   const canon = pool.filter((i) => !i.duplicate_of);
   const now = Date.now();
   const thisWeek = pool.filter((i) => now - new Date(i.created_at) < 7 * DAY).length;
@@ -697,38 +729,41 @@ function renderSimple() {
       <li><b>Advanced</b> (top left) has every feedback with filters, the weekly review and more charts.</li></ol></div>
       <button class="btn" id="dismissWelcome">Got it</button></div>`}
     <div class="topbar-row"><span>Showing</span>
-      <select class="select" id="sBuild" aria-label="Game version"><option value="">All versions</option>${builds().map((b) => `<option value="${esc(b)}" ${vb === b ? 'selected' : ''}>${esc(b === NO_VERSION ? b : 'Version ' + b)}</option>`).join('')}</select>
+      <select class="select" id="sPt" aria-label="Playtest">${ptOptions()}</select>
       <div class="spacer"></div>
       ${spamN ? `<button class="link-btn muted-link" data-go="spam" title="Nonsense answers are hidden from the inbox and charts">${fmt(spamN)} hidden as spam</button>` : ''}
       <button class="icon-btn dl" id="exportSimple" title="Download every feedback as an Excel file (also opens in Google Sheets)">${DL_ICON}<span>Download sheet</span></button></div>
     <section class="hero">
       <div style="flex:1;min-width:220px">
-        <h1>${fmt(thisWeek)} feedback this week</h1>
-        <p>${lastWeek ? `${deltaTxt}. ` : ''}${fmt(pool.length)} in total${openBugs ? ` · ${fmt(openBugs)} ${openBugs === 1 ? 'bug' : 'bugs'} still open` : ''}.</p>
+        ${sel ? `<h1>${fmt(pool.length)} feedback from ${esc(ptName(sel))}</h1>
+        <p>${ptById(sel)?.build ? `Mostly v${esc(ptById(sel).build)}. ` : ''}${ptById(sel)?.live ? 'Happening now. ' : ''}${prevPt ? `${fmt(prevN)} in the playtest before. ` : ''}Feedback sent after the weekend counts for this playtest until the next one starts.</p>`
+        : `<h1>${fmt(thisWeek)} feedback this week</h1>
+        <p>${lastWeek ? `${deltaTxt}. ` : ''}${fmt(pool.length)} in total${openBugs ? ` · ${fmt(openBugs)} ${openBugs === 1 ? 'bug' : 'bugs'} still open` : ''}.</p>`}
       </div>
-      <button class="btn-lg" data-go="week">Read this week’s feedback →</button>
+      <button class="btn-lg" data-go="week">${sel ? 'Read this playtest’s feedback →' : 'Read this week’s feedback →'}</button>
     </section>
     <div class="tiles three">
       <div class="tile" data-go="inbox"><span class="label">Not reviewed yet</span><span class="value">${fmt(inbox)}</span><span class="sub">${inbox ? 'new feedback nobody marked' : 'all caught up 🙌'}</span>
         <span class="go"><button class="link-btn" data-go="inbox">Start reviewing →</button></span></div>
       <div class="tile" data-go="bugs"><span class="label">Open bugs</span><span class="value">${fmt(openBugs)}</span><span class="sub">not fixed yet</span>
         <span class="go"><button class="link-btn" data-go="bugs">See bugs →</button></span></div>
-      <div class="tile" data-go="talk"><span class="label">Team chats</span><span class="value">${fmt(talkN)}</span><span class="sub">${unreadN ? `<span class="trend-up">${fmt(unreadN)} with new comments</span>` : 'nothing new'}</span>
-        <span class="go"><button class="link-btn" data-go="talk">See conversations →</button></span></div>
+      <div class="tile" data-go="topics"><span class="label">Still open from past playtests</span><span class="value">${fmt(pendN)}</span><span class="sub">${backN ? `<span class="trend-up">${fmt(backN)} came back after a fix</span>` : 'topics nobody marked as fixed'}</span>
+        <span class="go"><button class="link-btn" data-go="topics">See topics →</button></span></div>
     </div>
-    ${themesCard()}
+    ${PT.playtests.length ? ptTopicsCard(sel) : themesCard()}
+    ${pendingCard()}
     ${voiceCard}
     <div class="cards">
       <div class="card"><div class="card-h"><h2>Most reactions on Discord</h2><span class="muted small">still open</span><div class="spacer"></div><button class="link-btn" data-go="top">See all</button></div>
         <div class="list-simple">${top.slice(0, 5).map(qrow).join('') || '<div class="empty">Nothing open.</div>'}</div></div>
       <div class="card"><div class="card-h"><h2>What players talk about</h2><span class="muted small">last 30 days</span></div>
         ${cats.length ? hbars(cats.slice(0, 6), { attr: 'data-cat' }) : '<div class="empty">No feedback in the last 30 days.</div>'}</div>
-      <div class="card"><div class="card-h"><h2>Team discussions</h2><span class="muted small">latest comments</span><div class="spacer"></div><button class="link-btn" data-go="talk">See all</button></div>
-        <div class="list-simple" id="discussions"><div class="chat-empty">Loading…</div></div></div>
       <div class="card"><div class="card-h"><h2>What players like</h2><span class="muted small">keep these in mind</span><div class="spacer"></div>${likedAll.length > 3 ? `<button class="link-btn" data-go="liked">See all ${fmt(likedAll.length)}</button>` : ''}</div>
         ${likedAll.length ? `<div class="likes one">${likedAll.slice(0, 3).map((it) => `<figure class="like" data-open="${it.id}"><blockquote>“${esc(it.liked)}”</blockquote><figcaption>${it.build ? 'v' + esc(it.build) + ' · ' : ''}${ago(it.created_at)}</figcaption></figure>`).join('')}</div>` : '<div class="empty">Nothing yet. This fills in from the “What did you enjoy most?” answer.</div>'}</div>
     </div>
-    <details class="more" id="moreCharts" ${state.moreOpen ? 'open' : ''}><summary>More charts: feedback per day and progress</summary>
+    <details class="more" id="moreCharts" ${state.moreOpen ? 'open' : ''}><summary>More: team comments, feedback per day and progress</summary>
+      <div class="card"><div class="card-h"><h2>Team comments</h2><span class="muted small">${talkN ? `${fmt(talkN)} feedback with comments${unreadN ? ` · ${fmt(unreadN)} new` : ''}` : 'latest comments'}</span><div class="spacer"></div><button class="link-btn" data-go="talk">See all</button></div>
+        <div class="list-simple" id="discussions"><div class="chat-empty">Loading…</div></div></div>
       <div class="card"><div class="card-h"><h2>Feedback per day</h2><span class="muted small">last 30 days</span></div><div id="cDays"></div></div>
       <div class="card"><div class="card-h"><h2>Where we are</h2><span class="muted small">all feedback by status</span></div>${stackBar(statusParts, 'data-st')}</div>
     </details>
@@ -754,11 +789,153 @@ function themesCard() {
     <div class="themes">${['problem', 'request', 'praise'].map(col).join('')}</div>${foot}</div>`;
 }
 
+
+// ---------- Playtests (temas fijos por playtest, qué se repite y qué arreglaron los updates) ----------
+let PT = { playtests: [], topics: [], links: [], updates: [], working: null };
+let topicById = new Map();
+const ptOf = (it) => {
+  if (it._pt !== undefined) return it._pt;
+  let id = 'before';
+  for (const p of PT.playtests) { if (it.created_at >= p.start_at) id = p.id; else break; }
+  return (it._pt = id);
+};
+function rebuildPT() {
+  for (const it of items) delete it._pt;
+  topicById = new Map(PT.topics.map((t) => [t.id, { ...t, items: [], byPt: new Map() }]));
+  for (const [iid, tid] of PT.links) {
+    const t = topicById.get(tid), it = byId.get(iid);
+    if (!t || !it || t.merged_into) continue;
+    t.items.push(iid); const p = ptOf(it); t.byPt.set(p, (t.byPt.get(p) || 0) + 1);
+  }
+  // Nombre con la versión principal del juego en ese playtest.
+  for (const p of PT.playtests) {
+    const cnt = {};
+    for (const it of items) if (it.source === 'game' && it.build && ptOf(it) === p.id) cnt[it.build] = (cnt[it.build] || 0) + 1;
+    p.build = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+    p.live = Date.now() < new Date(p.end_at);
+  }
+}
+const ptLatest = () => PT.playtests.at(-1)?.id || null;
+function ptSel() {
+  if (state.pt === 'all' || !PT.playtests.length) return null;
+  return PT.playtests.some((p) => p.id === state.pt) ? state.pt : ptLatest();
+}
+const ptById = (id) => PT.playtests.find((p) => p.id === id);
+const ptName = (id) => { const p = ptById(id); return p ? p.name : id === 'before' ? 'Before the playtests' : 'All playtests'; };
+const ptOptions = (sel) => `<option value="latest" ${state.pt === 'latest' || !state.pt ? 'selected' : ''}>Latest playtest${PT.playtests.length ? ' (' + esc(ptName(ptLatest())) + ')' : ''}</option>
+  ${[...PT.playtests].reverse().map((p) => `<option value="${p.id}" ${state.pt === p.id ? 'selected' : ''}>${esc(p.name)}${p.build ? ' · v' + esc(p.build) : ''}${p.live ? ' · now' : ''}</option>`).join('')}
+  <option value="all" ${state.pt === 'all' ? 'selected' : ''}>All playtests</option>`;
+const inPt = (it, sel) => sel == null || ptOf(it) === sel;
+const MIN_SEEN = 2; // un tema "salió" en un playtest si lo mencionan al menos 2 feedbacks
+const tCount = (t, pid) => (pid ? t.byPt.get(pid) || 0 : t.items.length);
+const fixedAfter = (t, pid) => t.status === 'fixed' && t.fixed_at ? t.items.filter((i) => { const it = byId.get(i); return it && it.created_at > t.fixed_at && (!pid || ptOf(it) === pid); }).length : 0;
+const isBack = (t, pid) => fixedAfter(t, pid) >= MIN_SEEN;
+const seenIn = (t) => PT.playtests.filter((p) => tCount(t, p.id) >= MIN_SEEN);
+function topicBadge(t, pid) {
+  if (t.status === 'fixed') return isBack(t, pid) ? ['bad', `Back after fix${t.fixed_in ? ' (' + t.fixed_in + ')' : ''}`] : ['good', `Fixed${t.fixed_in ? ' in ' + t.fixed_in : ''}`];
+  if (t.status === 'wontfix') return ['muted', "Won't fix"];
+  const idx = pid ? PT.playtests.findIndex((p) => p.id === pid) : PT.playtests.length;
+  const before = PT.playtests.slice(0, Math.max(0, idx));
+  const earlier = before.filter((p) => tCount(t, p.id) >= MIN_SEEN);
+  if (!earlier.length) return pid ? ['new', 'New'] : ['muted', ''];
+  let streak = 0; for (let i = before.length - 1; i >= 0 && tCount(t, before[i].id) >= MIN_SEEN; i--) streak++;
+  if (!pid) return ['rep', `In ${earlier.length} playtests`];
+  return ['rep', streak === earlier.length ? `${streak + 1} playtests in a row` : `Also in ${earlier.length} earlier`];
+}
+const badgeHtml = (b) => (b[1] ? `<span class="tbadge ${b[0]}">${esc(b[1])}</span>` : '');
+// Cuadritos: uno por playtest, más oscuro cuanto más se mencionó.
+function ptDots(t) {
+  const max = Math.max(1, ...PT.playtests.map((p) => tCount(t, p.id)));
+  return `<span class="ptdots">${PT.playtests.map((p) => { const n = tCount(t, p.id); return `<i style="opacity:${n ? 0.25 + 0.75 * (n / max) : 0.08}" data-tip="${esc(p.name)}: ${n}"></i>`; }).join('')}</span>`;
+}
+const topicItemsIn = (t, pid) => t.items.filter((i) => { const it = byId.get(i); return it && (!pid || ptOf(it) === pid); });
+const liveTopics = () => [...topicById.values()].filter((t) => !t.merged_into);
+
+function ptTopicsCard(sel) {
+  const w = PT.working;
+  const foot = `<div class="themes-foot"><span>${w ? `The AI is reading ${esc(ptName(w.playtest))}${w.of ? ` (${fmt(w.done)} of ${fmt(w.of)})` : ''}… ` : ''}Topics stay the same across playtests, so you can see what keeps coming back · click one to read it</span>
+    <button class="link-btn" id="ptNow">Update now</button><button class="link-btn" data-go="topics">All topics →</button></div>`;
+  const list = liveTopics().filter((t) => tCount(t, sel) >= MIN_SEEN);
+  if (!list.length) return `<div class="card themes-card"><div class="card-h"><h2>Topics ${sel ? 'in this playtest' : 'across all playtests'}</h2></div><div class="empty">Not ready yet. The AI reads one playtest at a time in the background; topics show up here within the hour.</div>${foot}</div>`;
+  const max = Math.max(1, ...list.map((x) => tCount(x, sel)));
+  const col = (k) => {
+    const rows = list.filter((x) => x.kind === k).sort((a, b) => tCount(b, sel) - tCount(a, sel)).slice(0, 8);
+    return `<div><h3><i style="background:${THEME_KIND[k][1]}"></i>${THEME_KIND[k][0]}</h3>${rows.map((x) => `<button class="theme pt" data-topic="${x.id}" title="${esc(x.name)}: ${tCount(x, sel)} feedback"><span class="tnw"><span class="tn">${esc(x.name)}</span>${k === 'praise' ? '' : badgeHtml(topicBadge(x, sel))}</span><span class="tb" style="width:${Math.max(4, (tCount(x, sel) / max) * 100)}%;background:${THEME_KIND[k][1]}"></span><span class="tc">${fmt(tCount(x, sel))}</span></button>`).join('') || '<div class="muted small" style="padding:7px 0;border-top:1px solid var(--line)">Nothing here.</div>'}</div>`;
+  };
+  return `<div class="card themes-card"><div class="card-h"><h2>Topics ${sel ? 'in this playtest' : 'across all playtests'}</h2><span class="muted small">what players brought up the most · <span class="tbadge new">New</span> first time · <span class="tbadge rep">Repeated</span> came up before · <span class="tbadge bad">Back after fix</span></span></div>
+    <div class="themes">${['problem', 'request', 'praise'].map(col).join('')}</div>${foot}</div>`;
+}
+// Lo que salió en playtests anteriores y sigue sin resolverse.
+function pendingTopics() {
+  const last = ptLatest();
+  return liveTopics().filter((t) => t.kind !== 'praise' && (t.status === 'open' || isBack(t)) && seenIn(t).some((p) => p.id !== last))
+    .sort((a, b) => isBack(b) - isBack(a) || seenIn(b).length - seenIn(a).length || b.items.length - a.items.length);
+}
+function pendingCard() {
+  const list = pendingTopics(), last = ptLatest();
+  const row = (t) => { const s = seenIn(t); const inLast = tCount(t, last) >= MIN_SEEN; return `<div class="li" data-topic="${t.id}"><div style="min-width:0"><div class="li-t">${esc(t.name)}</div>
+    <div class="li-s">${isBack(t) ? `<span class="tbadge bad">Back after fix${t.fixed_in ? ' (' + esc(t.fixed_in) + ')' : ''}</span> ` : ''}${s.length} ${s.length === 1 ? 'playtest' : 'playtests'} · ${inLast ? 'still coming up in the latest' : 'last seen in ' + esc(s.at(-1)?.name || '')}</div></div>${ptDots(t)}</div>`; };
+  return `<div class="card"><div class="card-h"><h2>Still open from past playtests</h2><span class="muted small">not marked as fixed yet</span><div class="spacer"></div>${list.length > 6 ? `<button class="link-btn" data-go="topics">See all ${fmt(list.length)}</button>` : ''}</div>
+    <div class="list-simple">${list.slice(0, 6).map(row).join('') || '<div class="empty">Nothing pending from earlier playtests.</div>'}</div></div>`;
+}
+
+// Pestaña "Topics & fixes".
+const TVIEW = { pending: 'Still open', back: 'Back after a fix', fixed: 'Fixed', all: 'All topics' };
+function renderTopicsTab() {
+  const v = state.tView || 'pending';
+  const all = liveTopics();
+  const lists = {
+    pending: pendingTopics(),
+    back: all.filter((t) => isBack(t)),
+    fixed: all.filter((t) => t.status === 'fixed' && !isBack(t)),
+    all: all.filter((t) => t.items.length).sort((a, b) => b.items.length - a.items.length),
+  };
+  const list = lists[v];
+  const ups = PT.updates;
+  const others = all.filter((t) => t.items.length).sort((a, b) => a.name.localeCompare(b.name));
+  const row = (t) => `<div class="trow">
+    <div class="tmain"><button class="link-btn plain tname" data-topic="${t.id}">${esc(t.name)}</button>
+      <div class="li-s">${THEME_KIND[t.kind]?.[0] || ''} · ${fmt(t.items.length)} feedback · ${badgeHtml(topicBadge(t, null)) || 'once'}${t.status === 'fixed' && t.fix_note ? ` · <span title="${esc(t.fix_note)}">“${esc(t.fix_note.slice(0, 90))}${t.fix_note.length > 90 ? '…' : ''}”</span>` : ''}${t.fix_auto ? ' <span class="muted">(matched by the AI)</span>' : ''}</div></div>
+    ${ptDots(t)}
+    <select class="select tstat" data-tstat="${t.id}" aria-label="Status">
+      <option value="open" ${t.status === 'open' ? 'selected' : ''}>Open</option>
+      ${ups.map((u) => `<option value="fix:${u.id}" ${t.status === 'fixed' && t.update_id === u.id ? 'selected' : ''}>Fixed in ${esc(u.version || shortDate(u.released_at.slice(0, 10)))}</option>`).join('')}
+      ${t.status === 'fixed' && !t.update_id ? `<option value="keep" selected>Fixed${t.fixed_in ? ' in ' + esc(t.fixed_in) : ''}</option>` : ''}
+      <option value="fix:" >Fixed (no update)</option>
+      <option value="wontfix" ${t.status === 'wontfix' ? 'selected' : ''}>Won't fix</option>
+    </select>
+    <details class="tedit"><summary>Edit</summary><div class="tedit-in">
+      <label class="small">Name <input class="input" data-tname="${t.id}" value="${esc(t.name)}"></label>
+      <label class="small">Same as… <select class="select" data-tmerge="${t.id}"><option value="">Merge into another topic</option>${others.filter((o) => o.id !== t.id).map((o) => `<option value="${o.id}">${esc(o.name)}</option>`).join('')}</select></label>
+    </div></details>
+  </div>`;
+  $('#advBody').innerHTML = `<div class="wide">
+    <div class="seg small-seg">${Object.entries(TVIEW).map(([k, l]) => `<button class="${v === k ? 'on' : ''}" data-tview="${k}">${l} <span class="n">${fmt(lists[k].length)}</span></button>`).join('')}</div>
+    <p class="muted small" style="margin:10px 0 12px">${v === 'pending' ? 'Problems and requests from earlier playtests that nobody marked as fixed, most repeated first. Each square is a playtest.' : v === 'back' ? 'Marked as fixed, but players kept bringing it up after the update.' : v === 'fixed' ? 'Fixed by an update and not back since.' : 'Every topic the AI found. Rename or merge if two mean the same thing.'} Updates are matched to topics by the AI; change the status by hand if it got it wrong.</p>
+    <div class="tlist">${list.map(row).join('') || '<div class="empty"><b>Nothing here</b></div>'}</div></div>`;
+}
+
+// Pestaña "Game updates".
+function renderUpdatesTab() {
+  const fixedBy = (u) => liveTopics().filter((t) => t.update_id === u.id);
+  $('#advBody').innerHTML = `<div class="wide">
+    <div class="card"><div class="card-h"><h2>Add a game update</h2><span class="muted small">paste the patch notes from #beta-updates; the AI marks the topics it fixes</span></div>
+      <div class="upform"><input class="input" id="upVer" placeholder="Version, like v0.6.25"><input class="input" id="upDate" type="datetime-local" aria-label="Released">
+      <textarea class="input" id="upBody" rows="6" placeholder="Paste the update text here"></textarea>
+      <div><button class="btn" id="upAdd">Add update</button></div></div></div>
+    ${PT.updates.map((u) => { const f = fixedBy(u); return `<div class="card"><div class="card-h"><h2>${esc(u.version || 'Update')}</h2><span class="muted small">${new Date(u.released_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} · ${fmt(u.changes.length)} changes</span><div class="spacer"></div><button class="link-btn muted-link" data-updel="${u.id}">Delete</button></div>
+      <div class="small">${f.length ? `<b>Fixes ${f.length} ${f.length === 1 ? 'topic' : 'topics'}:</b> ${f.map((t) => `<button class="chip" data-topic="${t.id}">${esc(t.name)}${isBack(t) ? ' ⚠ back' : ''}</button>`).join(' ')}` : '<span class="muted">No topics matched yet.</span>'}</div>
+      <details class="more" style="margin-top:8px"><summary>Changes</summary><ul class="small uplist">${u.changes.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></details></div>`; }).join('')}
+  </div>`;
+}
+
 // ---------- Advanced mode ----------
-const TABS = [['inbox', 'To review'], ['all', 'All feedback'], ['weekly', 'Weekly review'], ['insights', 'Charts']];
+const TABS = [['all', 'Feedback'], ['topics', 'Topics & fixes'], ['updates', 'Game updates'], ['inbox', 'To review'], ['weekly', 'Weekly review'], ['insights', 'Charts']];
 const TAB_HELP = {
   inbox: 'New feedback nobody has looked at yet. Pick a status and the next one opens.',
-  all: 'Every feedback. Search, or use Filters to narrow it down.',
+  all: 'Feedback from the playtest you pick. Search, or use Filters to narrow it down.',
+  topics: 'What players keep bringing up across playtests, and what the updates already fixed.',
+  updates: 'Patch notes from #beta-updates. Each one marks the topics it fixes, so you can see if they come back.',
   weekly: 'A short list for the weekly meeting.',
   insights: 'Feedback by day, topic, version and game system. Click a bar or cell to see the feedback.',
   liked: 'Everything players said they enjoyed. Useful so changes don’t break what works.',
@@ -773,6 +950,8 @@ function renderAdvanced() {
   if (state.tab === 'insights') return renderInsights();
   if (state.tab === 'weekly') return renderWeekly();
   if (state.tab === 'liked') return renderLiked();
+  if (state.tab === 'topics') return renderTopicsTab();
+  if (state.tab === 'updates') return renderUpdatesTab();
   renderToolbarAndList();
 }
 const FILTER_LABEL = { ids: 'Topic', src: 'Source', status: 'Status', sys: 'Game system', build: 'Version', voice: 'Answer', played: 'Played' };
@@ -788,6 +967,7 @@ function toolbar() {
   return `<div class="toolbar">
     <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input type="search" id="q" placeholder="Search feedback…" value="${esc(state.q)}"></div>
+    ${PT.playtests.length ? `<select class="select" id="fPt" aria-label="Playtest">${ptOptions()}</select>` : ''}
     <select class="select" id="fCat" aria-label="Topic"><option value="">All topics</option>${Object.entries(CAT).map(([k, v]) => `<option value="${k}" ${state.cat === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     <button class="icon-btn fbtn ${state.fOpen ? 'on' : ''}" id="fToggle" aria-expanded="${state.fOpen}">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters${nHidden ? ` · ${nHidden}` : ''}</button>
@@ -1257,10 +1437,38 @@ document.addEventListener('click', async (e) => {
     if (k === 'weekly') goAdvanced('weekly');
     if (k === 'talk') goAdvanced('all', { sort: 'talk' });
     if (k === 'spam') goAdvanced('all', { cat: 'spam', build: state.sBuild });
-    if (k === 'week') goAdvanced('all', { sort: 'new', q: '', ids: new Set(items.filter((i) => Date.now() - new Date(i.created_at) < 7 * DAY).map((i) => i.id)), idsLabel: 'last 7 days' });
+    if (k === 'week') { if (ptSel()) goAdvanced('all', { sort: 'new' }); else goAdvanced('all', { sort: 'new', q: '', ids: new Set(items.filter((i) => Date.now() - new Date(i.created_at) < 7 * DAY).map((i) => i.id)), idsLabel: 'last 7 days' }); }
+    if (k === 'topics') { state.tView = 'pending'; goAdvanced('topics'); }
     return;
   }
   const th = t.closest('[data-theme]'); if (th && themes) { const x = themes.themes[+th.dataset.theme]; if (x) goAdvanced('all', { ids: new Set(x.items), idsLabel: x.name }); return; }
+  const tv = t.closest('[data-tview]'); if (tv) { state.tView = tv.dataset.tview; render(); return; }
+  const tp = t.closest('[data-topic]');
+  if (tp && !t.closest('select,input,summary')) {
+    const x = topicById.get(+tp.dataset.topic); if (!x) return;
+    // Desde el inicio: solo lo de ese playtest. Desde la lista de temas: todos los playtests.
+    const fromHome = state.mode === 'simple' && tp.classList.contains('pt');
+    if (!fromHome) state.pt = 'all';
+    goAdvanced('all', { ids: new Set(topicItemsIn(x, fromHome ? ptSel() : null)), idsLabel: x.name, sort: 'new' }); return;
+  }
+  if (t.id === 'ptNow') {
+    t.disabled = true; t.textContent = 'The AI is reading… (up to a minute)';
+    try { PT = await call('/api/playtests/refresh', { method: 'POST', body: '{}' }); rebuildPT(); toast('Topics updated'); } catch (err) { toast("Couldn't update: " + err.message); }
+    render(); return;
+  }
+  if (t.id === 'upAdd') {
+    const body = $('#upBody').value.trim(); if (!body) return toast('Paste the update text first');
+    t.disabled = true; t.textContent = 'Adding… the AI is matching topics';
+    try { const r = await call('/api/updates', { method: 'POST', body: JSON.stringify({ version: $('#upVer').value, released_at: $('#upDate').value ? new Date($('#upDate').value).toISOString() : null, body }) }); toast(`Added · ${r.match?.fixed ?? 0} topics marked fixed`); await loadPT(); }
+    catch (err) { toast('Error: ' + err.message); t.disabled = false; t.textContent = 'Add update'; }
+    render(); return;
+  }
+  const ud = t.closest('[data-updel]');
+  if (ud) {
+    if (!ud.dataset.sure) { ud.dataset.sure = '1'; ud.textContent = 'Sure? Topics it fixed reopen'; return; }
+    try { await call(`/api/updates/${ud.dataset.updel}`, { method: 'DELETE', body: '{}' }); await loadPT(); toast('Update deleted'); } catch (err) { toast('Error: ' + err.message); }
+    render(); return;
+  }
   if (t.id === 'themesNow') {
     t.disabled = true; t.textContent = 'The AI is reading… (up to a minute)';
     try { themes = await call('/api/themes', { method: 'POST', body: '{}' }); toast('Topics updated'); } catch (err) { toast("Couldn't update: " + err.message); }
@@ -1283,7 +1491,7 @@ document.addEventListener('click', async (e) => {
   const row = t.closest('.row'); if (row) { openItem(row.dataset.id); return; }
   if (t.id === 'back') { $('#detail').classList.remove('open'); return; }
   if (t.closest('#exportBtn')) { const list = (state.tab === 'top' ? filtered({ tab: 'all' }).filter((i) => !i.duplicate_of && isOpen(i)) : current.length ? current : filtered()); exportSheet(list, state.tab); return; }
-  if (t.closest('#exportSimple')) { const list = items.filter((i) => !state.sBuild || buildOf(i) === state.sBuild).sort((a, b) => b.created_at.localeCompare(a.created_at)); exportSheet(list, state.sBuild ? 'v' + state.sBuild : 'all'); return; }
+  if (t.closest('#exportSimple')) { const sel = ptSel(); const list = items.filter((i) => inPt(i, sel)).sort((a, b) => b.created_at.localeCompare(a.created_at)); exportSheet(list, sel ? ptName(sel) : 'all'); return; }
   const dm = t.closest('[data-delmsg]');
   if (dm) {
     try { await call(`/api/chat/${dm.dataset.delmsg}`, { method: 'DELETE', body: '{}' }); const el = document.querySelector(`[data-msg="${dm.dataset.delmsg}"]`); el?.remove(); const it = byId.get(chatFor); if (it) { it.team_count = Math.max(0, (it.team_count || 1) - 1); updateRowTalk(it); } toast('Comment deleted'); }
@@ -1327,7 +1535,21 @@ document.addEventListener('click', async (e) => {
 document.addEventListener('change', async (e) => {
   const t = e.target, id = state.sel;
   const set = (k, v) => { state[k] = v; render(); };
-  if (t.id === 'sBuild') return set('sBuild', t.value);
+  if (t.id === 'sPt' || t.id === 'fPt') { state.ids = null; state.idsLabel = ''; return set('pt', t.value); }
+  if (t.dataset.tstat) {
+    const v = t.value, body = v === 'open' || v === 'wontfix' ? { status: v } : v.startsWith('fix:') ? { status: 'fixed', update_id: v.slice(4) ? Number(v.slice(4)) : null } : null;
+    if (!body) return;
+    try { await call(`/api/topics/${t.dataset.tstat}`, { method: 'PATCH', body: JSON.stringify(body) }); await loadPT(); toast('Saved'); } catch (err) { toast('Error: ' + err.message); }
+    return render();
+  }
+  if (t.dataset.tname) {
+    try { await call(`/api/topics/${t.dataset.tname}`, { method: 'PATCH', body: JSON.stringify({ name: t.value }) }); await loadPT(); toast('Renamed'); } catch (err) { toast('Error: ' + err.message); }
+    return render();
+  }
+  if (t.dataset.tmerge && t.value) {
+    try { await call(`/api/topics/${t.dataset.tmerge}`, { method: 'PATCH', body: JSON.stringify({ merge_into: Number(t.value) }) }); await loadPT(); toast('Merged'); } catch (err) { toast('Error: ' + err.message); }
+    return render();
+  }
   if (t.id === 'iBuild') return set('iBuild', t.value);
   if (t.id === 'iSrc') return set('iSrc', t.value);
   if (t.id === 'fSrc') return set('src', t.value);
@@ -1411,9 +1633,11 @@ addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout((
 
 // ---------- Load ----------
 async function load() {
-  const [info, list, th] = await Promise.all([call('/api/me'), call('/api/items'), call('/api/themes').catch(() => null)]);
+  const [info, list, th, pt] = await Promise.all([call('/api/me'), call('/api/items'), call('/api/themes').catch(() => null), call('/api/playtests').catch(() => null)]);
   themes = th;
   items = list; tokCache.clear(); rebuild();
+  if (pt) PT = pt;
+  rebuildPT();
   me = info.user;
   const av = $('#avatar');
   if (me?.avatar) av.src = me.avatar; else av.style.display = 'none';
@@ -1430,6 +1654,7 @@ async function load() {
   render();
   if (sel && byId.has(sel) && state.mode === 'advanced') openItem(sel, { keep: true });
 }
+async function loadPT() { PT = await call('/api/playtests'); rebuildPT(); }
 load().catch((e) => { $('#app').innerHTML = `<div class="empty"><b>Couldn't load feedback</b>${esc(e.message)}</div>`; });
 setInterval(() => { if (!document.hidden && !document.activeElement?.matches('input,textarea,select')) load().catch(() => {}); }, 600000); // cada 10 min: cada recarga lee toda la tabla
 </script>
