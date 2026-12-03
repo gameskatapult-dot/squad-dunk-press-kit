@@ -37,6 +37,8 @@ export async function ensureTables(env) {
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS updates (id INTEGER PRIMARY KEY AUTOINCREMENT, version TEXT, released_at TEXT NOT NULL, body TEXT NOT NULL,
       changes TEXT NOT NULL DEFAULT '[]', matched_at TEXT, created_at TEXT NOT NULL, created_by TEXT)`),
   ]);
+  // locked = el equipo eligió el estado a mano; la IA ya no lo cambia.
+  try { await env.DB.prepare('ALTER TABLE topics ADD COLUMN locked INTEGER NOT NULL DEFAULT 0').run(); } catch { /* ya existe */ }
   // Los updates que Trapo pegó en el hilo se cargan una sola vez.
   // Si la lista cambió (se sumaron versiones), se agregan las que falten, sin duplicar.
   const seeded = await env.DB.prepare("SELECT value FROM cursors WHERE key = 'updates_seed'").first();
@@ -278,7 +280,7 @@ ${changes.map((c, i) => `C${i + 1}. ${c}`).join('\n')}
 These are problems and requests players reported before the update:
 ${topics.map((t, i) => `T${i + 1}. ${t.name} (${t.kind})`).join('\n')}
 
-Which of those themes does this update clearly fix, address or deliver? Only count a theme when a change is plainly about that same thing (a change that "adjusts steals" addresses "Steals feel random"; a new mode delivers "Wants a new mode"). When unsure, leave it out.
+Which of those themes does this update fix, improve, rebalance or deliver? Count a theme when a change works on that same part of the game, even partly: a change that "adjusts steals" or adds a steal cooldown addresses "Steals feel random"; new dribble moves deliver "Wants more dribble moves"; a shot clock or timer option addresses complaints about the shot timer; a new option or slider delivers a request for that option. Leave a theme out only when no change touches that part of the game.
 Reply with ONLY a JSON object mapping theme numbers to the change number that addresses it, like {"T3":"C1","T7":"C4"}. Reply {} if none.`;
 
 export function parseMatch(raw, nTopics, nChanges) {
@@ -298,14 +300,20 @@ export async function matchStep(env) {
   // Si no hay temas ni updates nuevos desde la última pasada, no se lee nada (esto corre cada 5 min).
   const sigRow = await env.DB.prepare("SELECT (SELECT MAX(id) FROM topics) AS t, (SELECT COUNT(*) || '-' || MAX(id) FROM updates) AS u").first();
   const sig = `${sigRow?.t}:${sigRow?.u}`;
+  // v2: reglas más amplias para reconocer arreglos; se vuelve a revisar cada update una vez.
+  if ((await getKey(env, 'match_v')) !== 2) {
+    await env.DB.prepare('UPDATE updates SET matched_at = NULL').run();
+    await putKey(env, 'match_v', 2);
+    await delKey(env, 'match_sig');
+  }
   if ((await getKey(env, 'match_sig')) === sig) return null;
   const ups = await env.DB.prepare('SELECT * FROM updates ORDER BY released_at').all();
   for (const u of ups.results) {
     const since = u.matched_at || '';
     // Temas abiertos con feedback de antes del update, creados después de la última revisión.
     const topics = (await env.DB.prepare(`SELECT DISTINCT t.id, t.name, t.kind FROM topics t JOIN item_topics x ON x.topic_id = t.id JOIN items i ON i.id = x.item_id
-      WHERE t.merged_into IS NULL AND t.kind != 'praise' AND t.created_at > ? AND i.created_at < ?
-        AND (t.status = 'open' OR (t.status = 'fixed' AND t.fix_auto = 1 AND t.fixed_at < ?
+      WHERE t.merged_into IS NULL AND t.kind != 'praise' AND COALESCE(t.locked, 0) = 0 AND t.created_at > ? AND i.created_at < ?
+        AND (t.status IN ('open', 'progress') OR (t.status = 'fixed' AND t.fix_auto = 1 AND t.fixed_at < ?
           AND EXISTS (SELECT 1 FROM item_topics y JOIN items j ON j.id = y.item_id WHERE y.topic_id = t.id AND j.created_at > t.fixed_at AND j.created_at < ?)))
       LIMIT 80`).bind(since, u.released_at, u.released_at, u.released_at).all()).results;
     if (!topics.length) continue;
@@ -313,7 +321,7 @@ export async function matchStep(env) {
     if (!changes.length) { await env.DB.prepare('UPDATE updates SET matched_at = ? WHERE id = ?').bind(now(), u.id).run(); continue; }
     const pairs = parseMatch(await run(env, 'Reply with JSON only.', MATCH_PROMPT(topics, changes, u.version), 400), topics.length, changes.length);
     const stmts = pairs.map(([t, c]) => env.DB.prepare(`UPDATE topics SET status = 'fixed', fixed_in = ?, fixed_at = ?, fix_note = ?, fix_auto = 1, update_id = ?, updated_at = ?, updated_by = 'AI'
-      WHERE id = ? AND (status = 'open' OR fix_auto = 1)`).bind(u.version || null, u.released_at, changes[c].slice(0, 300), u.id, now(), topics[t].id));
+      WHERE id = ? AND COALESCE(locked, 0) = 0 AND (status IN ('open', 'progress') OR fix_auto = 1)`).bind(u.version || null, u.released_at, changes[c].slice(0, 300), u.id, now(), topics[t].id));
     stmts.push(env.DB.prepare('UPDATE updates SET matched_at = ? WHERE id = ?').bind(now(), u.id));
     await env.DB.batch(stmts);
     return { step: 'match', update: u.version || u.id, fixed: pairs.length };
@@ -325,6 +333,47 @@ export async function matchStep(env) {
 
 // Los feedbacks cuyo tema (todos sus temas de problema/pedido) ya arregló un update, y que se mandaron antes de ese update,
 // pasan a estado "Fixed". Solo toca los que siguen abiertos; queda anotado en el historial de cada uno.
+// Correcciones del equipo (Trapo, 2026-12-03) para temas que la IA no cruzó bien con los updates.
+// Se aplican a los temas que todavía no tienen estado elegido a mano, también a los que aparezcan después con nombres parecidos.
+const TEAM_VERDICTS = [
+  { re: /practice/i, status: 'open' },
+  { re: /\bfov\b|field of view/i, status: 'fixed', note: 'There is an FOV slider in the settings' },
+  { re: /alley/i, status: 'fixed', note: 'Self alley-oops are already in the game' },
+  { re: /\bsteal/i, status: 'fixed', version: 'v0.6.25', note: 'Ball protected for 0.8 s after getting it, plus a steal cooldown' },
+  { re: /dribble moves|more dribbl|new dribbl/i, status: 'fixed', version: 'v0.6.19', note: 'More dribble moves with Dribble Energy' },
+  { re: /shot clock|shoot\w* timer|shot timer/i, status: 'fixed', version: 'v0.6.14', note: 'Shot clock length can be chosen in the lobby menu' },
+  { re: /\bdunk/i, kind: 'request', status: 'fixed', note: 'Solo dunks are in the game' },
+  { re: /custom/i, status: 'progress' },
+  { re: /stamina/i, status: 'progress' },
+  { re: /layup/i, status: 'progress', note: 'Working on it in the tutorials, with videos' },
+  { re: /ping|lag|latency|server/i, status: 'open' },
+  { re: /trajector/i, status: 'open' },
+];
+export async function applyTeamVerdicts(env) {
+  const last = Number((await getKey(env, 'team_verdicts_v1')) || 0);
+  const max = (await env.DB.prepare('SELECT MAX(id) AS m FROM topics').first())?.m || 0;
+  if (max <= last) return 0;
+  const ts = (await env.DB.prepare("SELECT id, name, kind FROM topics WHERE id > ? AND merged_into IS NULL AND kind != 'praise' AND COALESCE(locked, 0) = 0").bind(last).all()).results;
+  const ups = (await env.DB.prepare('SELECT id, version, released_at FROM updates').all()).results;
+  const at = now(), stmts = [];
+  for (const t of ts) {
+    const v = TEAM_VERDICTS.find((r) => r.re.test(t.name) && (!r.kind || r.kind === t.kind));
+    if (!v) continue;
+    const up = v.version ? ups.find((u) => u.version === v.version) : null;
+    if (v.status === 'fixed') {
+      stmts.push(env.DB.prepare(`UPDATE topics SET status = 'fixed', fix_auto = 0, locked = 1, fixed_in = ?, fixed_at = ?, fix_note = ?, update_id = ?, updated_at = ?, updated_by = 'Team' WHERE id = ?`)
+        .bind(up?.version || null, up?.released_at || at, v.note || null, up?.id || null, at, t.id));
+    } else {
+      stmts.push(env.DB.prepare(`UPDATE topics SET status = ?, fix_auto = 0, locked = 1, fixed_in = NULL, fixed_at = NULL, fix_note = ?, update_id = NULL, updated_at = ?, updated_by = 'Team' WHERE id = ?`)
+        .bind(v.status, v.note || null, at, t.id));
+    }
+  }
+  for (let i = 0; i < stmts.length; i += 50) await env.DB.batch(stmts.slice(i, i + 50));
+  await putKey(env, 'team_verdicts_v1', max);
+  if (stmts.length) await applyFixes(env);
+  return stmts.length;
+}
+
 export async function applyFixes(env) {
   const fixed = (await env.DB.prepare("SELECT id, fixed_in, fixed_at FROM topics WHERE status = 'fixed' AND fixed_at IS NOT NULL AND merged_into IS NULL AND kind != 'praise'").all()).results;
   if (!fixed.length) return 0;
@@ -391,8 +440,8 @@ export async function editTopic(env, id, body, user) {
   const sets = [], vals = [];
   if (typeof body.name === 'string' && cleanName(body.name)) { sets.push('name = ?'); vals.push(cleanName(body.name)); }
   if (KINDS.includes(body.kind)) { sets.push('kind = ?'); vals.push(body.kind); }
-  if (['open', 'fixed', 'wontfix'].includes(body.status)) {
-    sets.push('status = ?', 'fix_auto = 0'); vals.push(body.status);
+  if (['open', 'progress', 'fixed', 'wontfix'].includes(body.status)) {
+    sets.push('status = ?', 'fix_auto = 0', 'locked = 1'); vals.push(body.status);
     if (body.status === 'fixed') {
       let up = null;
       if (body.update_id) up = await env.DB.prepare('SELECT * FROM updates WHERE id = ?').bind(Number(body.update_id)).first();

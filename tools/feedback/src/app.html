@@ -131,6 +131,7 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; }
 .tbadge.rep { background: color-mix(in srgb, var(--s4) 20%, transparent); color: var(--text); }
 .tbadge.tune { background: color-mix(in srgb, var(--s3) 14%, transparent); color: var(--text-2); }
 .tbadge.bad { background: color-mix(in srgb, var(--s2) 18%, transparent); color: var(--s2); }
+.tbadge.work { background: color-mix(in srgb, var(--s1) 18%, transparent); color: var(--s1); }
 .tbadge.good { background: color-mix(in srgb, var(--s3) 18%, transparent); color: var(--s3); }
 .card.listen { border: 2px solid color-mix(in srgb, var(--s3) 45%, var(--line)); }
 .dgrid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; align-items: center; }
@@ -951,7 +952,8 @@ const isBack = (t, pid) => fixedAfter(t, pid) >= MIN_SEEN;
 const seenIn = (t) => PT.playtests.filter((p) => tCount(t, p.id) >= MIN_SEEN);
 function topicBadge(t, pid) {
   if (t.status === 'fixed') return isBack(t, pid) ? ['tune', `Fixed${t.fixed_in ? ' in ' + t.fixed_in : ''} · fine-tuning`] : ['good', `Fixed${t.fixed_in ? ' in ' + t.fixed_in : ''}`];
-  if (t.status === 'wontfix') return ['muted', "Won't fix"];
+  if (t.status === 'wontfix') return ['muted', 'Not planned'];
+  if (t.status === 'progress') return ['work', 'Working on it'];
   const idx = pid ? PT.playtests.findIndex((p) => p.id === pid) : PT.playtests.length;
   const before = PT.playtests.slice(0, Math.max(0, idx));
   const earlier = before.filter((p) => tCount(t, p.id) >= MIN_SEEN);
@@ -1001,7 +1003,7 @@ function ptTopicsCard(sel) {
 // Lo que salió en playtests anteriores y sigue sin resolverse.
 function pendingTopics() {
   const last = ptLatest();
-  return liveTopics().filter((t) => t.kind !== 'praise' && (t.status === 'open' || isBack(t)) && seenIn(t).some((p) => p.id !== last))
+  return liveTopics().filter((t) => t.kind !== 'praise' && (t.status === 'open' || t.status === 'progress' || isBack(t)) && seenIn(t).some((p) => p.id !== last))
     .sort((a, b) => isBack(b) - isBack(a) || seenIn(b).length - seenIn(a).length || b.items.length - a.items.length);
 }
 function pendingCard() {
@@ -1044,7 +1046,7 @@ function listeningData() {
   return { total: withTopic.length, fixed, back, rows };
 }
 // Torta: todo el feedback de todos los playtests, por tema, pintado según si un update ya lo arregló.
-const DSTATE = { fixed: ['Fixed', 'var(--s3)'], back: ['Fixed, still fine-tuning', 'var(--s3-soft)'], open: ['On our list', 'var(--line-strong)'] };
+const DSTATE = { fixed: ['Fixed', 'var(--s3)'], back: ['Fixed, still fine-tuning', 'var(--s3-soft)'], progress: ['Working on it', 'var(--s1)'], open: ['On our list', 'var(--line-strong)'] };
 const tState = (t) => (t.status === 'fixed' ? (isBack(t) ? 'back' : 'fixed') : 'open');
 const itemState = (it) => { const f = fixOf(it); return f ? (f.kind === 'back' ? 'back' : 'fixed') : 'open'; };
 function arcPath(cx, cy, r0, r1, a0, a1) {
@@ -1069,9 +1071,9 @@ function donutCard() {
   // Cuenta TEMAS (problemas y pedidos), no feedbacks sueltos: lo que un update arregla es un tema.
   const topics = liveTopics().filter((t) => t.kind !== 'praise' && t.status !== 'wontfix' && t.items.length >= MIN_SEEN);
   if (!topics.length) return '';
-  const tState = (t, pid) => (t.status === 'fixed' ? (isBack(t, pid) ? 'back' : 'fixed') : 'open');
-  const order = ['fixed', 'back', 'open'];
-  const cnt = { fixed: 0, back: 0, open: 0 };
+  const tState = (t, pid) => (t.status === 'fixed' ? (isBack(t, pid) ? 'back' : 'fixed') : t.status === 'progress' ? 'progress' : 'open');
+  const order = ['fixed', 'back', 'progress', 'open'];
+  const cnt = { fixed: 0, back: 0, progress: 0, open: 0 };
   for (const t of topics) cnt[tState(t)]++;
   const done = cnt.fixed + cnt.back;
   if (!done) {
@@ -1085,18 +1087,18 @@ function donutCard() {
   // Una tajada por tema, del mismo tamaño: verdes primero.
   const sorted = [...topics].sort((x, y) => order.indexOf(tState(x)) - order.indexOf(tState(y)) || y.items.length - x.items.length);
   const slices = sorted.map((t) => { const st = tState(t); return { value: 1, color: DSTATE[st][1], attr: `data-topic="${t.id}"`, tip: `${esc(t.name)} · ${DSTATE[st][0]}${st !== 'open' && t.fixed_in ? ' in ' + esc(t.fixed_in) : ''} · ${fmt(t.items.length)} feedback` }; });
-  const LBL = { fixed: ['fixed', 'fixed'], back: ['fixed, still fine-tuning', 'fixed, still fine-tuning'], open: ['still on our list', 'still on our list'] };
+  const LBL = { fixed: ['fixed'], back: ['fixed, still fine-tuning'], progress: ['we’re working on'], open: ['still on our list'] };
   const minis = PT.playtests.map((p) => {
     const ts = topics.filter((t) => tCount(t, p.id) >= MIN_SEEN);
     if (!ts.length) return '';
-    const c = { fixed: 0, back: 0, open: 0 }; for (const t of ts) c[tState(t)]++;
+    const c = { fixed: 0, back: 0, progress: 0, open: 0 }; for (const t of ts) c[tState(t)]++;
     return `<div class="dmini">${donutSvg(order.map((st) => ({ value: c[st], color: DSTATE[st][1], tip: `${esc(p.name)}: ${fmt(c[st])} ${c[st] === 1 ? 'topic' : 'topics'} ${LBL[st][0]}` })), 84, { thick: 0.32, center: `${c.fixed + c.back}/${ts.length}` })}<span>${esc(p.name.replace('Playtest ', ''))}</span></div>`;
   }).join('');
   return `<div class="card listen dcard"><div class="card-h">${ico('fix', 'var(--s3)')}<h2>Players talk, we fix</h2><span class="muted small">each slice is one problem or request players raised</span></div>
     <div class="dgrid"><div class="dbig">${donutSvg(slices, 210, { thick: 0.34, center: `${done}/${topics.length}`, sub: 'topics fixed' })}</div>
       <div class="dside">${order.filter((st) => cnt[st]).map((st) => `<div class="dleg"><i style="background:${DSTATE[st][1]}"></i><div><b>${fmt(cnt[st])}</b> <span>${cnt[st] === 1 ? 'topic' : 'topics'} ${LBL[st][0]}</span></div></div>`).join('')}
         ${minis ? `<div class="dminis-h">Topics fixed, per playtest</div><div class="dminis">${minis}</div>` : ''}</div></div>
-    <div class="themes-foot"><button class="link-btn" data-tab-go="updates">See which update fixed what →</button></div></div>`;
+    <div class="themes-foot"><button class="link-btn" data-tab-go="updates">See which update fixed what →</button><button class="link-btn muted-link" data-tab-go="topics" data-tview-go="all">Something off? Correct a topic</button></div></div>`;
 }
 
 function listeningCard({ full = false } = {}) {
@@ -1127,7 +1129,7 @@ function listeningCard({ full = false } = {}) {
     const back = isBack(t);
     const mark = t.status === 'fixed' && t.fixed_at && new Date(t.fixed_at) >= start ? `<span class="smark ${back ? 'sback' : ''}" style="left:${pos(t.fixed_at)}%" title="${esc(t.fixed_in || 'Fixed')}${t.fix_note ? ': ' + esc(t.fix_note) : ''}">✓</span>` : '';
     const fade = t.status === 'fixed' && t.fixed_at ? `<span class="sfade" style="left:${pos(t.fixed_at)}%"></span>` : '';
-    const state = t.status === 'fixed' ? (back ? `<span class="tbadge bad">⚠ Fixed in ${esc(t.fixed_in || '?')}, still reported</span>` : `<span class="tbadge good">✓ Fixed in ${esc(t.fixed_in || 'an update')}</span>`) : t.status === 'wontfix' ? '<span class="tbadge">Won’t fix</span>' : '<span class="tbadge">Still open</span>';
+    const state = t.status === 'fixed' ? (back ? `<span class="tbadge bad">⚠ Fixed in ${esc(t.fixed_in || '?')}, still reported</span>` : `<span class="tbadge good">✓ Fixed in ${esc(t.fixed_in || 'an update')}</span>`) : t.status === 'wontfix' ? '<span class="tbadge">Not planned</span>' : t.status === 'progress' ? '<span class="tbadge work">Working on it</span>' : '<span class="tbadge">On our list</span>';
     return `<div class="srow" data-topic="${t.id}" data-tip="${esc(t.name)}: ${fmt(t.items.length)} feedback since ${esc(new Date(t._first).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))}${t.fix_note ? '<br>Fix: ' + esc(t.fix_note) : ''}">
       <span class="sname">${esc(t.name)}</span><span class="strack">${cells}${fade}${mark}</span><span class="sstate">${state}</span></div>`;
   };
@@ -1160,11 +1162,12 @@ function renderTopicsTab() {
       <div class="li-s">${THEME_KIND[t.kind]?.[0] || ''} · ${fmt(t.items.length)} feedback · ${badgeHtml(topicBadge(t, null)) || 'once'}${t.status === 'fixed' && t.fix_note ? ` · <span title="${esc(t.fix_note)}">“${esc(t.fix_note.slice(0, 90))}${t.fix_note.length > 90 ? '…' : ''}”</span>` : ''}${t.fix_auto ? ' <span class="muted">(matched by the AI)</span>' : ''}</div></div>
     ${ptDots(t)}
     <select class="select tstat" data-tstat="${t.id}" aria-label="Status">
-      <option value="open" ${t.status === 'open' ? 'selected' : ''}>Open</option>
+      <option value="open" ${t.status === 'open' ? 'selected' : ''}>On our list</option>
+      <option value="progress" ${t.status === 'progress' ? 'selected' : ''}>Working on it</option>
       ${ups.map((u) => `<option value="fix:${u.id}" ${t.status === 'fixed' && t.update_id === u.id ? 'selected' : ''}>Fixed in ${esc(u.version || shortDate(u.released_at.slice(0, 10)))}</option>`).join('')}
       ${t.status === 'fixed' && !t.update_id ? `<option value="keep" selected>Fixed${t.fixed_in ? ' in ' + esc(t.fixed_in) : ''}</option>` : ''}
-      <option value="fix:" >Fixed (no update)</option>
-      <option value="wontfix" ${t.status === 'wontfix' ? 'selected' : ''}>Won't fix</option>
+      <option value="fix:" >Already in the game</option>
+      <option value="wontfix" ${t.status === 'wontfix' ? 'selected' : ''}>Not planned</option>
     </select>
     <details class="tedit"><summary>Edit</summary><div class="tedit-in">
       <label class="small">Name <input class="input" data-tname="${t.id}" value="${esc(t.name)}"></label>
@@ -1806,7 +1809,7 @@ document.addEventListener('change', async (e) => {
   const set = (k, v) => { state[k] = v; render(); };
   if (t.id === 'sPt' || t.id === 'fPt') { state.ids = null; state.idsLabel = ''; return set('pt', t.value); }
   if (t.dataset.tstat) {
-    const v = t.value, body = v === 'open' || v === 'wontfix' ? { status: v } : v.startsWith('fix:') ? { status: 'fixed', update_id: v.slice(4) ? Number(v.slice(4)) : null } : null;
+    const v = t.value, body = v === 'open' || v === 'wontfix' || v === 'progress' ? { status: v } : v.startsWith('fix:') ? { status: 'fixed', update_id: v.slice(4) ? Number(v.slice(4)) : null } : null;
     if (!body) return;
     try { await call(`/api/topics/${t.dataset.tstat}`, { method: 'PATCH', body: JSON.stringify(body) }); await loadPT(); toast('Saved'); } catch (err) { toast('Error: ' + err.message); }
     return render();

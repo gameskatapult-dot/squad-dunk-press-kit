@@ -2,7 +2,7 @@ import APP_HTML from './app.html';
 import { currentUser, login, callback, logout, page, passwordLogin, hasTeamLogins } from './auth.js';
 import { syncAll, fetchThreadMessages, BUDGET } from './sync.js';
 import { classifyPending, relabelOnce, buildThemesNow, getThemes } from './ai.js';
-import { refreshPlaytests, topicsStep, topicsNow, playtestData, editTopic, addUpdate, deleteUpdate, editPlaytest, ensureTables } from './playtests.js';
+import { refreshPlaytests, topicsStep, topicsNow, playtestData, editTopic, addUpdate, deleteUpdate, editPlaytest, ensureTables, applyTeamVerdicts } from './playtests.js';
 import { guessCategory, SYSTEMS } from './parse.js';
 
 const STATUSES = ['new', 'reviewed', 'planned', 'in_progress', 'fixed', 'wontfix'];
@@ -220,6 +220,7 @@ async function runSync(env) {
   try { report.ai = await classifyPending(env, Math.min(15, 46 - (report.calls || BUDGET))); } catch (e) { report.ai = { error: String(e.message || e) }; }
   // Playtests nuevos (una vez por hora) y, con todo lo nuevo ya leído por la IA, un paso de los temas por playtest.
   try { await ensureTables(env); const r = await refreshPlaytests(env); if (r) report.playtests = r; } catch (e) { report.playtests = { error: String(e.message || e) }; }
+  try { const n = await applyTeamVerdicts(env); if (n) report.team_verdicts = n; } catch (e) { report.team_verdicts = { error: String(e.message || e) }; }
   if (report.ai && !report.ai.error && report.ai.left === 0) {
     try { const r = await topicsStep(env); if (r) report.topics = r; } catch (e) { report.topics = { error: String(e.message || e) }; }
   }
