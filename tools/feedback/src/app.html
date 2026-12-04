@@ -715,8 +715,8 @@ function columnChart(el, days, series, { height = 200, onPick } = {}) {
   svg.addEventListener('mouseleave', () => { hideTip(); xh.style.display = 'none'; });
   if (onPick) svg.addEventListener('click', (e) => { const r = e.target.closest('[data-i]'); if (r) onPick(days[+r.dataset.i]); });
 }
-function lastDays(list, n) {
-  const out = []; const today = new Date(); today.setHours(12, 0, 0, 0);
+function lastDays(list, n, end) {
+  const out = []; const today = end ? new Date(end) : new Date(); today.setHours(12, 0, 0, 0);
   for (let i = n - 1; i >= 0; i--) out.push({ key: dayKey(today - i * DAY), values: {} });
   const idx = new Map(out.map((d, i) => [d.key, i]));
   return { days: out, add(it, k) { const i = idx.get(dayKey(it.created_at)); if (i !== undefined) out[i].values[k] = (out[i].values[k] || 0) + 1; } };
@@ -1028,7 +1028,7 @@ function pendingCard(sel) {
 // Franja de arriba: qué playtest se está mirando, bien visible.
 function renderPtBar() {
   const el = $('#ptbar');
-  const show = PT.playtests.length && (state.mode === 'simple' || ['all', 'inbox', 'topics'].includes(state.tab));
+  const show = PT.playtests.length && (state.mode === 'simple' || ['all', 'inbox', 'topics', 'insights'].includes(state.tab));
   if (!show) { el.innerHTML = ''; return; }
   const sel = ptSel(), p = ptById(sel), latest = sel && sel === ptLatest();
   const n = real(items.filter((i) => inPt(i, sel) && !i.duplicate_of)).length;
@@ -1382,11 +1382,11 @@ function renderLiked() {
 
 // ---------- Insights (advanced charts) ----------
 function renderInsights() {
-  const b = state.iBuild, s = state.iSrc;
-  const pool = real(items).filter((i) => (!b || buildOf(i) === b) && (!s || i.source === s));
+  const b = state.iBuild, s = state.iSrc, sel = ptSel();
+  const pool = real(items).filter((i) => inPt(i, sel) && (!b || buildOf(i) === b) && (!s || i.source === s));
   const canon = pool.filter((i) => !i.duplicate_of);
   const srcSeries = Object.keys(SRC).filter((k) => !s || k === s).map((k) => ({ key: k, label: SRC[k], color: SRC_COLOR[k] }));
-  const blist = builds().filter((x) => !b || x === b);
+  const blist = builds().filter((x) => (!b || x === b) && (!sel || canon.some((i) => buildOf(i) === x)));
   const cats = Object.keys(CAT).filter((c) => c !== 'spam');
   const cell = (bb, c) => canon.filter((i) => buildOf(i) === bb && catOf(i) === c).length;
   const maxCell = Math.max(1, ...blist.flatMap((bb) => cats.map((c) => cell(bb, c))));
@@ -1398,7 +1398,9 @@ function renderInsights() {
     const list = canon.filter((i) => buildOf(i) === bb);
     return { bb, parts: STATUSES.map((st) => ({ key: st, label: STATUS[st], value: list.filter((i) => i.status === st).length, color: `var(--st-${st})` })), total: list.length };
   });
-  const ld = lastDays(pool, 60); pool.forEach((it) => ld.add(it, it.source));
+  // Con un playtest elegido, el gráfico por día cubre solo sus días (hasta el último feedback que cuenta para él).
+  const ts = sel && pool.length ? pool.map((i) => +new Date(i.created_at)) : null;
+  const ld = ts ? lastDays(pool, Math.min(60, Math.max(5, Math.round((Math.max(...ts) - Math.min(...ts)) / DAY) + 2)), Math.max(...ts)) : lastDays(pool, 60); pool.forEach((it) => ld.add(it, it.source));
 
   $('#advBody').innerHTML = `<div class="toolbar">
       <select class="select" id="iBuild" aria-label="Version"><option value="">All versions</option>${builds().map((x) => `<option ${b === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
@@ -1406,7 +1408,7 @@ function renderInsights() {
       <span class="muted small">${fmt(pool.length)} feedback · ${fmt(canon.length)} unique</span>
     </div>
     <div class="wide">
-      <div class="card"><div class="card-h"><h2>Feedback per day, by source</h2><span class="muted small">last 60 days</span></div>
+      <div class="card"><div class="card-h"><h2>Feedback per day, by source</h2><span class="muted small">${sel ? 'this playtest' : 'last 60 days'}</span></div>
         <div class="legend" style="margin-bottom:8px">${srcSeries.map((x) => `<span><i style="background:${x.color}"></i>${x.label}</span>`).join('')}</div>
         <div id="cSrc"></div>
         <details class="view-table"><summary>View as table</summary><div class="scroll-x"><table><tr><th>Day</th>${srcSeries.map((x) => `<th>${x.label}</th>`).join('')}</tr>${ld.days.filter((d) => Object.keys(d.values).length).reverse().map((d) => `<tr><td>${shortDate(d.key)}</td>${srcSeries.map((x) => `<td>${d.values[x.key] || 0}</td>`).join('')}</tr>`).join('')}</table></div></details>

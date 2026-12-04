@@ -171,6 +171,25 @@ export function quoteFits(quote, text) {
   return words.filter((w) => t.includes(` ${w} `)).length / words.length >= 0.75;
 }
 
+// Palabras que importan de un nombre de tema, cortadas a 5 letras ("Stealing" y "Steals" quedan iguales).
+const STOP = new Set('wants want more too feels feel feeling issues issue problems problem mechanics mechanic system better easier easy the a an of in on with and to is are for feature option options unclear inconsistent difficulties difficulty hard confusing bad poor lack needs need add new'.split(' '));
+export const stems = (name) => [...new Set(norm(name).trim().split(' ').filter((w) => w.length > 2 && !STOP.has(w)).map((w) => w.slice(0, 5)))];
+// Un tema nuevo que es casi igual a uno que ya existe (mismo tipo, comparten la palabra clave y son nombres cortos) se junta con ese.
+export function similarTopic(name, kind, known) {
+  const a = stems(name);
+  if (!a.length) return null;
+  let best = null, bestScore = 0;
+  for (const t of known) {
+    if ((t.kind === 'praise') !== (kind === 'praise')) continue;
+    if (kind !== 'praise' && t.kind !== kind) continue;
+    const b = stems(t.name);
+    const shared = a.filter((x) => b.includes(x)).length;
+    if (!shared) continue;
+    const score = shared / new Set([...a, ...b]).size;
+    if ((score >= 0.5 || (a.length <= 2 && b.length <= 2)) && score > bestScore) { best = t; bestScore = score; }
+  }
+  return best;
+}
 export function parsePicks(raw, known, kindDefault) {
   const o = readJson(raw);
   const arr = Array.isArray(o?.themes) ? o.themes : [];
@@ -187,11 +206,14 @@ export function parsePicks(raw, known, kindDefault) {
     if (same) { ids.add(same.id); continue; }
     if (fresh.some((f) => f.name.toLowerCase() === name.toLowerCase())) continue;
     const kind = kindDefault === 'praise' ? 'praise' : KINDS.includes(t?.kind) && t.kind !== 'praise' ? t.kind : /^wants?\b/i.test(name) ? 'request' : 'problem';
+    const near = similarTopic(name, kind, known);
+    if (near) { ids.add(near.id); continue; }
+    if (fresh.some((f) => similarTopic(name, kind, [{ ...f, id: 0 }]))) continue;
     fresh.push({ name, kind });
   }
   return { ids: [...ids], fresh: fresh.slice(0, 12) };
 }
-export function parseAssign(raw, n, nThemes, texts = null) {
+export function parseAssign(raw, n, nThemes, texts = null, themes = null) {
   const o = readJson(raw) || {};
   const out = [];
   for (let i = 1; i <= n; i++) {
@@ -203,6 +225,8 @@ export function parseAssign(raw, n, nThemes, texts = null) {
       if (!(k >= 1 && k <= nThemes) || picks.has(k - 1)) continue;
       // Sin cita que se encuentre en el feedback, no se asigna (así la IA no inventa).
       if (texts && !quoteFits(q, texts[i - 1])) continue;
+      // Una sola palabra suelta ("dribble") no alcanza, salvo que sea la palabra clave del tema.
+      if (texts && themes && norm(q).trim().split(' ').length < 2 && !stems(themes[k - 1]?.name || '').some((x) => norm(q).includes(' ' + x))) continue;
       picks.set(k - 1, q);
     }
     out.push([...picks].slice(0, 3).map(([t, q]) => ({ t, q })));
@@ -289,7 +313,7 @@ export async function topicsStep(env) {
   const themes = job.topics.map((id) => all.find((t) => t.id === id)).filter(Boolean);
   const part = job.list.slice(job.next, job.next + BATCH);
   if (themes.length && part.length) {
-    const res = parseAssign(await run(env, ASSIGN_PROMPT(themes), part.map((x, i) => `F${i + 1}. ${x.text}`).join('\n'), 60 + part.length * 40), part.length, themes.length, part.map((x) => x.text));
+    const res = parseAssign(await run(env, ASSIGN_PROMPT(themes), part.map((x, i) => `F${i + 1}. ${x.text}`).join('\n'), 60 + part.length * 40), part.length, themes.length, part.map((x) => x.text), themes);
     // Lo que la IA había puesto antes en estos feedbacks se reemplaza; lo que puso o sacó el equipo se respeta.
     const stmts = part.map((x) => env.DB.prepare("DELETE FROM item_topics WHERE item_id = ? AND COALESCE(src, 'ai') = 'ai'").bind(x.id));
     res.forEach((ts, i) => ts.forEach(({ t, q }) => stmts.push(env.DB.prepare(`INSERT OR IGNORE INTO item_topics (item_id, topic_id, why, src) SELECT ?, ?, ?, 'ai'
@@ -385,10 +409,45 @@ const TEAM_VERDICTS = [
   { re: /ping|lag|latency|server/i, status: 'open' },
   { re: /trajector/i, status: 'open' },
 ];
+// Temas repetidos que salieron al volver a repartir (2026-12-04). Se juntan una vez, solo si el nombre calza (para no tocar otra base).
+const MERGES_V1 = [
+  [23, 'Wants more dribble moves', [[1, 'Wants more dribbling moves']]],
+  [4, 'Stamina too short', [[24, 'Stamina too low'], [33, 'Stamina depletion issues'], [67, 'Stamina issues']]],
+  [20, 'Steals too easy', [[64, 'Stealing feels too easy']]],
+  [31, 'Steal mechanics issues', [[5, 'Unclear steal mechanics'], [45, 'Stealing feels inconsistent']]],
+  [30, 'Layup difficulties', [[57, 'Unresponsive Layups'], [44, 'Wants easier layup mechanics']]],
+  [25, 'Wants more player customization', [[43, 'Wants more customization options'], [58, 'Wants Better Character Customization'], [68, 'Wants more character customization']]],
+  [21, 'Wants solo dunks', [[66, 'Wants solo dunking']]],
+  [22, 'Shooting mechanics confusing', [[46, 'Shooting feels off'], [59, 'Shooting Mechanics Problems']]],
+  [2, 'Inconsistent shot power', [[65, 'Shooting gauge inconsistency']]],
+  [38, 'Wants voice chat in lobby', [[62, 'Wants voice chat in game']]],
+  [36, 'Wants sound effects', [[51, 'Wants More Sound Effects']]],
+  [16, 'Crossover move', [[63, 'Crossover juking']]],
+];
+async function mergeOnce(env) {
+  if ((await getKey(env, 'merges_v1')) === 1) return 0;
+  await putKey(env, 'merges_v1', 1);
+  const all = new Map((await env.DB.prepare('SELECT id, name, merged_into FROM topics').all()).results.map((t) => [t.id, t]));
+  const same = (id, name) => all.get(id)?.name === name && !all.get(id)?.merged_into;
+  let n = 0;
+  for (const [into, intoName, list] of MERGES_V1) {
+    if (!same(into, intoName)) continue;
+    for (const [id, name] of list) {
+      if (!same(id, name)) continue;
+      await editTopic(env, id, { merge_into: into }, { name: 'Cleanup' });
+      n++;
+    }
+  }
+  // "Wants Easier Dunking" quedó marcado como arreglado por error (la regla de "solo dunks").
+  await env.DB.prepare("UPDATE topics SET status = 'open', fixed_in = NULL, fixed_at = NULL, fix_note = NULL, update_id = NULL, locked = 0, updated_by = 'Cleanup' WHERE name = 'Wants Easier Dunking' AND updated_by = 'Team'").run();
+  return n;
+}
 export async function applyTeamVerdicts(env) {
   // Una vez: volver a repartir estados con las reglas nuevas (Reviewed para temas ya resueltos).
   if ((await getKey(env, 'apply_v')) !== 2) { await applyFixes(env); await putKey(env, 'apply_v', 2); }
   const last = Number((await getKey(env, 'team_verdicts_v1')) || 0);
+  // Los veredictos eran para los temas que Trapo revisó; los temas nuevos no se marcan solos por el nombre.
+  if (last > 0) return mergeOnce(env);
   const max = (await env.DB.prepare('SELECT MAX(id) AS m FROM topics').first())?.m || 0;
   if (max <= last) return 0;
   const ts = (await env.DB.prepare("SELECT id, name, kind FROM topics WHERE id > ? AND merged_into IS NULL AND kind != 'praise' AND COALESCE(locked, 0) = 0").bind(last).all()).results;
