@@ -23646,7 +23646,7 @@
    "views": 139703,
    "likes": 1822,
    "manual": true,
-   "status": "aprobado",
+   "status": "en-sitio",
    "reason": "agregado a mano",
    "source": "manual",
    "firstSeen": "2026-12-04",
@@ -23669,7 +23669,7 @@
    "views": 193550,
    "likes": 2539,
    "manual": true,
-   "status": "aprobado",
+   "status": "en-sitio",
    "reason": "agregado a mano",
    "source": "manual",
    "firstSeen": "2026-12-04",
@@ -23692,7 +23692,7 @@
    "views": 57262,
    "likes": 1798,
    "manual": true,
-   "status": "aprobado",
+   "status": "en-sitio",
    "reason": "agregado a mano",
    "source": "manual",
    "firstSeen": "2026-12-04",
@@ -23715,7 +23715,7 @@
    "views": 11533,
    "likes": 358,
    "manual": true,
-   "status": "aprobado",
+   "status": "en-sitio",
    "reason": "agregado a mano",
    "source": "manual",
    "firstSeen": "2026-12-04",
@@ -23738,7 +23738,7 @@
    "views": 270867,
    "likes": 13358,
    "manual": true,
-   "status": "aprobado",
+   "status": "en-sitio",
    "reason": "agregado a mano",
    "source": "manual",
    "firstSeen": "2026-12-04",
@@ -23761,7 +23761,7 @@
    "views": 6400,
    "likes": 181,
    "manual": true,
-   "status": "aprobado",
+   "status": "en-sitio",
    "reason": "agregado a mano",
    "source": "manual",
    "firstSeen": "2026-12-04",
@@ -23784,7 +23784,7 @@
    "views": 362,
    "likes": 22,
    "manual": true,
-   "status": "aprobado",
+   "status": "en-sitio",
    "reason": "agregado a mano",
    "source": "manual",
    "firstSeen": "2026-12-04",
@@ -23807,7 +23807,7 @@
    "views": 1151,
    "likes": 17,
    "manual": true,
-   "status": "aprobado",
+   "status": "en-sitio",
    "reason": "agregado a mano",
    "source": "manual",
    "firstSeen": "2026-12-04",
@@ -23830,7 +23830,7 @@
    "views": 1447,
    "likes": 21,
    "manual": true,
-   "status": "aprobado",
+   "status": "en-sitio",
    "reason": "agregado a mano",
    "source": "manual",
    "firstSeen": "2026-12-04",
@@ -23862,6 +23862,116 @@
     [
      "2026-12-04",
      1861
+    ]
+   ]
+  },
+  "tiktok:7706991053601115405": {
+   "platform": "tiktok",
+   "id": "7706991053601115405",
+   "url": "https://www.tiktok.com/@luke4today_/video/7706991053601115405",
+   "author": "@luke4today_",
+   "title": "DUNK playtest is fire #DUNK#playtest #basketball #indiegame #gamingclips",
+   "desc": "DUNK playtest is fire #DUNK#playtest #basketball #indiegame #gamingclips",
+   "date": "2026-11-11",
+   "views": 140,
+   "likes": 6,
+   "status": "en-sitio",
+   "reason": "agregado a mano",
+   "source": "manual",
+   "firstSeen": "2026-12-04",
+   "checked": "2026-12-04",
+   "history": [
+    [
+     "2026-12-04",
+     140
+    ]
+   ]
+  },
+  "tiktok:7715201619083808030": {
+   "platform": "tiktok",
+   "id": "7715201619083808030",
+   "url": "https://www.tiktok.com/@hazexglaze/video/7715201619083808030",
+   "author": "@hazexglaze",
+   "title": "FIRST-PERSON BASKETBALL HAD ME FIGHTING FOR MY LIFE #dunk #basketball #gaming #indiegame ",
+   "desc": "FIRST-PERSON BASKETBALL HAD ME FIGHTING FOR MY LIFE #dunk #basketball #gaming #indiegame ",
+   "date": "2026-12-03",
+   "views": 305,
+   "likes": 11,
+   "status": "en-sitio",
+   "reason": "agregado a mano",
+   "source": "manual",
+   "firstSeen": "2026-12-04",
+   "checked": "2026-12-04",
+   "history": [
+    [
+     "2026-12-04",
+     305
+    ]
+   ]
+  },
+  "tiktok:7709135545590451486": {
+   "platform": "tiktok",
+   "id": "7709135545590451486",
+   "url": "https://www.tiktok.com/@sphinx.d.saiyan/video/7709135545590451486",
+   "author": "@sphinx.d.saiyan",
+   "title": "POV: Tarzan Plays Basketball #gaming #indiegames #gamingmemes #dunk",
+   "desc": "POV: Tarzan Plays Basketball #gaming #indiegames #gamingmemes #dunk",
+   "date": "2026-11-17",
+   "views": 930,
+   "likes": 27,
+   "status": "en-sitio",
+   "reason": "agregado a mano",
+   "source": "manual",
+   "firstSeen": "2026-12-04",
+   "checked": "2026-12-04",
+   "history": [
+    [
+     "2026-12-04",
+     930
+    ]
+   ]
+  },
+  "tiktok:7715477684633046285": {
+   "platform": "tiktok",
+   "id": "7715477684633046285",
+   "url": "https://www.tiktok.com/@attalus28/video/7715477684633046285",
+   "author": "@attalus28",
+   "title": "New game dunk wishlist on steam!!! #dunkgame #dunking #basketball #videogame",
+   "desc": "New game dunk wishlist on steam!!! #dunkgame #dunking #basketball #videogame",
+   "date": "2026-12-04",
+   "views": 2392,
+   "likes": 120,
+   "status": "en-sitio",
+   "reason": "agregado a mano",
+   "source": "manual",
+   "firstSeen": "2026-12-04",
+   "checked": "2026-12-04",
+   "history": [
+    [
+     "2026-12-04",
+     2392
+    ]
+   ]
+  },
+  "tiktok:7715101600485805326": {
+   "platform": "tiktok",
+   "id": "7715101600485805326",
+   "url": "https://www.tiktok.com/@attalus28/video/7715101600485805326",
+   "author": "@attalus28",
+   "title": "Huss Huss Huss #dunkgame #steam #basketball #baller@Ty ",
+   "desc": "Huss Huss Huss #dunkgame #steam #basketball #baller@Ty ",
+   "date": "2026-12-03",
+   "views": 329,
+   "likes": 10,
+   "status": "en-sitio",
+   "reason": "agregado a mano",
+   "source": "manual",
+   "firstSeen": "2026-12-04",
+   "checked": "2026-12-04",
+   "history": [
+    [
+     "2026-12-04",
+     329
     ]
    ]
   }
@@ -40519,90 +40629,6 @@
  },
  "runs": [
   {
-   "date": "2026-11-30T12:25:04.786Z",
-   "command": "add",
-   "found": 1,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-11-30T12:25:05.029Z",
-   "command": "add",
-   "found": 1,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-11-30T12:25:05.308Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-01T00:50:24.025Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-01T00:50:25.590Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-01T00:50:30.091Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-01T00:50:30.306Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-01T13:03:39.013Z",
-   "command": "scan",
-   "found": 16,
-   "requests": 721,
-   "kb": 156871
-  },
-  {
-   "date": "2026-12-01T13:03:54.005Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-02T11:11:49.749Z",
-   "command": "scan",
-   "found": 4,
-   "requests": 634,
-   "kb": 144227
-  },
-  {
-   "date": "2026-12-02T11:12:28.169Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-03T11:54:03.248Z",
-   "command": "scan",
-   "found": 18,
-   "requests": 775,
-   "kb": 157699
-  },
-  {
    "date": "2026-12-03T11:54:14.787Z",
    "command": "site",
    "found": 0,
@@ -40863,6 +40889,90 @@
   },
   {
    "date": "2026-12-04T20:59:50.388Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-04T22:18:06.999Z",
+   "command": "add",
+   "found": 1,
+   "requests": 1,
+   "kb": 399
+  },
+  {
+   "date": "2026-12-04T22:18:07.356Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-04T22:18:08.693Z",
+   "command": "add",
+   "found": 1,
+   "requests": 1,
+   "kb": 399
+  },
+  {
+   "date": "2026-12-04T22:18:09.030Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-04T22:18:10.343Z",
+   "command": "add",
+   "found": 1,
+   "requests": 1,
+   "kb": 401
+  },
+  {
+   "date": "2026-12-04T22:18:10.656Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-04T22:18:12.076Z",
+   "command": "add",
+   "found": 1,
+   "requests": 1,
+   "kb": 396
+  },
+  {
+   "date": "2026-12-04T22:18:12.394Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-04T22:18:13.864Z",
+   "command": "add",
+   "found": 1,
+   "requests": 1,
+   "kb": 393
+  },
+  {
+   "date": "2026-12-04T22:18:14.187Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-04T22:18:29.265Z",
+   "command": "site",
+   "found": 0,
+   "requests": 5,
+   "kb": 1987
+  },
+  {
+   "date": "2026-12-04T22:18:34.678Z",
    "command": "site",
    "found": 0,
    "requests": 0,
