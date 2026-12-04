@@ -280,12 +280,6 @@ export async function topicsStep(env) {
     await env.DB.prepare("DELETE FROM cursors WHERE key LIKE 'pt_topics:%' OR key = ?").bind(JOB_KEY).run();
     await putKey(env, 'assign_v', 2);
   }
-  // 2026-12-04: los enlaces viejos de la IA sin cita metían cualquier cosa en los temas (layups sin hablar de layups). Se borran una vez;
-  // el re-reparto (con cita) los vuelve a llenar, empezando por el playtest más nuevo.
-  if (!(await getKey(env, 'clean_noquote_v1'))) {
-    await env.DB.prepare("DELETE FROM item_topics WHERE COALESCE(src, 'ai') = 'ai' AND (why IS NULL OR why = '')").run();
-    await putKey(env, 'clean_noquote_v1', now());
-  }
   let job = await getKey(env, JOB_KEY);
   if (!job) {
     // Entre playtest y playtest se cruzan los temas que ya hay con los updates, así los arreglos aparecen sin esperar a que se lea todo.
@@ -482,6 +476,15 @@ async function fixesOnce(env) {
   return n;
 }
 export async function applyTeamVerdicts(env) {
+  // 2026-12-04: los enlaces viejos de la IA sin cita metían cualquier cosa en los temas (layups sin hablar de layups). Se borran una vez,
+  // acá (corre en cada cron, aunque la IA esté ocupada). Se corta el playtest a medio leer para que el re-reparto parta por el más nuevo.
+  if (!(await getKey(env, 'clean_noquote_v1'))) {
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM item_topics WHERE COALESCE(src, 'ai') = 'ai' AND (why IS NULL OR why = '')"),
+      env.DB.prepare('DELETE FROM cursors WHERE key = ?').bind(JOB_KEY),
+      env.DB.prepare("INSERT INTO cursors (key, value) VALUES ('clean_noquote_v1', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(now())),
+    ]);
+  }
   // Una vez: volver a repartir estados con las reglas nuevas (Reviewed para temas ya resueltos).
   if ((await getKey(env, 'apply_v')) !== 2) { await applyFixes(env); await putKey(env, 'apply_v', 2); }
   const last = Number((await getKey(env, 'team_verdicts_v1')) || 0);
