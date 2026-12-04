@@ -205,6 +205,7 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; }
 .tchip { display: inline-flex; align-items: center; gap: 2px; }
 .tchip .x { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0 4px; font-size: 14px; }
 .tchip .x:hover { color: var(--text); }
+.dtabs button { font-size: 13px; padding: 4px 12px; }
 .lovecard { border-color: color-mix(in srgb, var(--s3) 35%, var(--line)); }
 .lovechips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .lovechip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; border: 1px solid color-mix(in srgb, var(--s3) 40%, var(--line)); background: color-mix(in srgb, var(--s3) 10%, var(--surface)); border-radius: 999px; font-size: 14.5px; cursor: pointer; }
@@ -807,7 +808,7 @@ function renderSimple() {
   const delta = thisWeek - lastWeek;
   const deltaTxt = lastWeek ? `${delta >= 0 ? '+' : '−'}${fmt(Math.abs(delta))} vs last week` : 'first week of data';
 
-  const cats = Object.keys(CAT).map((k) => ({ key: k, label: CAT[k], value: canon.filter((i) => catOf(i) === k && now - new Date(i.created_at) < 30 * DAY).length }))
+  const cats = Object.keys(CAT).map((k) => ({ key: k, label: CAT[k], value: canon.filter((i) => catOf(i) === k && (sel || now - new Date(i.created_at) < 30 * DAY)).length }))
     .filter((r) => r.value).sort((a, b) => b.value - a.value);
   const statusParts = STATUSES.map((s) => ({ key: s, label: STATUS[s], value: canon.filter((i) => i.status === s).length, color: `var(--st-${s})` }));
   const likedAll = pool.filter((i) => i.liked).sort((a, b) => b.created_at.localeCompare(a.created_at));
@@ -859,16 +860,16 @@ function renderSimple() {
         <button class="btn-lg ghost" id="exportSimple" title="Download this feedback as an Excel file (also opens in Google Sheets)">${DL_ICON}<span class="dl-t">Sheet</span></button>
       </div>
     </section>
-    ${donutCard()}
+    ${donutCard(sel)}
     </div>
     ${loveCard}
     ${PT.playtests.length ? ptTopicsCard(sel) : themesCard()}
-    ${pendingCard()}
+    ${pendingCard(sel)}
     ${voiceCard}
     <div class="cards">
       <div class="card"><div class="card-h">${ico('thumb', '#7983f5')}<h2>Most liked on Discord</h2><span class="muted small">posts with the most reactions</span><div class="spacer"></div><button class="link-btn" data-go="top">See all</button></div>
         <div class="list-simple">${top.slice(0, 5).map(qrow).join('') || '<div class="empty">Nothing open.</div>'}</div></div>
-      <div class="card"><div class="card-h">${ico('bars', 'var(--s1)')}<h2>Which parts of the game they talk about</h2><span class="muted small">last 30 days</span></div>
+      <div class="card"><div class="card-h">${ico('bars', 'var(--s1)')}<h2>Which parts of the game they talk about</h2><span class="muted small">${sel ? 'in this playtest' : 'last 30 days'}</span></div>
         ${cats.length ? hbars(cats.slice(0, 6), { attr: 'data-cat' }) : '<div class="empty">No feedback in the last 30 days.</div>'}</div>
     </div>
     <details class="more" id="moreCharts" ${state.moreOpen ? 'open' : ''}><summary>More: team comments, feedback per day and progress</summary>
@@ -1014,18 +1015,20 @@ function pendingTopics() {
   return liveTopics().filter((t) => t.kind !== 'praise' && (t.status === 'open' || t.status === 'progress' || isBack(t)) && seenIn(t).some((p) => p.id !== last))
     .sort((a, b) => isBack(b) - isBack(a) || seenIn(b).length - seenIn(a).length || b.items.length - a.items.length);
 }
-function pendingCard() {
-  const list = pendingTopics(), last = ptLatest();
+function pendingCard(sel) {
+  const last = ptLatest();
+  // Con un playtest elegido: lo de ese playtest que sigue en la lista.
+  const list = sel ? liveTopics().filter((t) => t.kind !== 'praise' && tCount(t, sel) >= MIN_SEEN && (t.status === 'open' || t.status === 'progress' || isBack(t, sel))).sort((a, b) => tCount(b, sel) - tCount(a, sel)) : pendingTopics();
   const row = (t) => { const s = seenIn(t); const inLast = tCount(t, last) >= MIN_SEEN; return `<div class="li" data-topic="${t.id}"><div style="min-width:0"><div class="li-t">${esc(t.name)}</div>
     <div class="li-s">${isBack(t) ? `<span class="tbadge tune">Fixed${t.fixed_in ? ' in ' + esc(t.fixed_in) : ''} · fine-tuning</span> ` : ''}${s.length} ${s.length === 1 ? 'playtest' : 'playtests'} · ${inLast ? 'still coming up in the latest' : 'last seen in ' + esc(s.at(-1)?.name || '')}</div></div>${ptDots(t)}</div>`; };
-  return `<div class="card"><div class="card-h">${ico('list', 'var(--s4)')}<h2>Still on our list</h2><span class="muted small">topics from past playtests we're working through</span><div class="spacer"></div>${list.length > 6 ? `<button class="link-btn" data-go="topics">See all ${fmt(list.length)}</button>` : ''}</div>
-    <div class="list-simple">${list.slice(0, 6).map(row).join('') || '<div class="empty">Nothing pending from earlier playtests.</div>'}</div></div>`;
+  return `<div class="card"><div class="card-h">${ico('list', 'var(--s4)')}<h2>Still on our list</h2><span class="muted small">${sel ? `from ${esc(ptName(sel))}` : 'topics from past playtests we’re working through'}</span><div class="spacer"></div>${list.length > 6 ? `<button class="link-btn" data-go="topics">See all ${fmt(list.length)}</button>` : ''}</div>
+    <div class="list-simple">${list.slice(0, 6).map(row).join('') || `<div class="empty">${sel ? 'Nothing pending from this playtest 🙌' : 'Nothing pending from earlier playtests.'}</div>`}</div></div>`;
 }
 
 // Franja de arriba: qué playtest se está mirando, bien visible.
 function renderPtBar() {
   const el = $('#ptbar');
-  const show = PT.playtests.length && (state.mode === 'simple' || ['all', 'inbox'].includes(state.tab));
+  const show = PT.playtests.length && (state.mode === 'simple' || ['all', 'inbox', 'topics'].includes(state.tab));
   if (!show) { el.innerHTML = ''; return; }
   const sel = ptSel(), p = ptById(sel), latest = sel && sel === ptLatest();
   const n = real(items.filter((i) => inPt(i, sel) && !i.duplicate_of)).length;
@@ -1075,18 +1078,21 @@ function donutSvg(slices, size, { thick = 0.3, center = '', sub = '' } = {}) {
     ${center ? `<text x="${c}" y="${c + (sub ? 2 : size * 0.06)}" text-anchor="middle" class="dc" style="font-size:${size * 0.2}px">${center}</text>` : ''}
     ${sub ? `<text x="${c}" y="${c + size * 0.14}" text-anchor="middle" class="ds" style="font-size:${Math.max(10, size * 0.06)}px">${sub}</text>` : ''}</svg>`;
 }
-function donutCard() {
+function donutCard(sel) {
   // Cuenta TEMAS (problemas y pedidos), no feedbacks sueltos: lo que un update arregla es un tema.
-  const topics = liveTopics().filter((t) => t.kind !== 'praise' && t.status !== 'wontfix' && t.items.length >= MIN_SEEN);
-  if (!topics.length) return '';
-  const tState = (t, pid) => (t.status === 'fixed' ? (isBack(t, pid) ? 'back' : 'fixed') : t.status === 'progress' ? 'progress' : 'open');
+  // Con un playtest elegido muestra solo sus temas; la pestaña "All playtests" muestra el total.
+  const scope = sel && !state.dAll ? sel : null;
+  const tabs = sel ? `<div class="spacer"></div><div class="seg small-seg dtabs"><button class="${scope ? 'on' : ''}" data-dscope="pt">This playtest</button><button class="${scope ? '' : 'on'}" data-dscope="all">All playtests</button></div>` : '';
+  const topics = liveTopics().filter((t) => t.kind !== 'praise' && t.status !== 'wontfix' && (scope ? tCount(t, scope) : t.items.length) >= MIN_SEEN);
+  if (!topics.length) return sel ? `<div class="card listen dcard"><div class="card-h">${ico('fix', 'var(--s3)')}<h2>Players talk, we fix</h2>${tabs}</div><div class="empty">No problems or requests grouped for this playtest yet.</div></div>` : '';
+  const tState = (t) => (t.status === 'fixed' ? (isBack(t, scope) ? 'back' : 'fixed') : t.status === 'progress' ? 'progress' : 'open');
   const order = ['fixed', 'back', 'progress', 'open'];
   const cnt = { fixed: 0, back: 0, progress: 0, open: 0 };
   for (const t of topics) cnt[tState(t)]++;
   const done = cnt.fixed + cnt.back;
   if (!done) {
     const ring = donutSvg([{ value: 1, color: 'color-mix(in srgb, var(--s3) 35%, var(--surface))', tip: 'Matching updates with feedback' }], 210, { thick: 0.34, center: '🔎', sub: 'matching updates' });
-    return `<div class="card listen dcard"><div class="card-h">${ico('fix', 'var(--s3)')}<h2>Players talk, we fix</h2></div>
+    return `<div class="card listen dcard"><div class="card-h">${ico('fix', 'var(--s3)')}<h2>Players talk, we fix</h2>${tabs}</div>
       <div class="dgrid"><div class="dbig">${ring}</div>
         <div class="dside"><p class="dwait"><b>Lining up our ${fmt(PT.updates.length)} updates with what players told us.</b></p>
           <p class="muted">Players have raised ${fmt(topics.length)} topics so far. As each update gets matched, the topics it fixed turn green here.</p>
@@ -1096,13 +1102,13 @@ function donutCard() {
   const sorted = [...topics].sort((x, y) => order.indexOf(tState(x)) - order.indexOf(tState(y)) || y.items.length - x.items.length);
   const slices = sorted.map((t) => { const st = tState(t); return { value: 1, color: DSTATE[st][1], attr: `data-topic="${t.id}"`, tip: `${esc(t.name)} · ${DSTATE[st][0]}${st !== 'open' && t.fixed_in ? ' in ' + esc(t.fixed_in) : ''} · ${fmt(t.items.length)} feedback` }; });
   const LBL = { fixed: ['fixed'], back: ['fixed, still fine-tuning'], progress: ['we’re working on'], open: ['still on our list'] };
-  const minis = PT.playtests.map((p) => {
+  const minis = scope ? '' : PT.playtests.map((p) => {
     const ts = topics.filter((t) => tCount(t, p.id) >= MIN_SEEN);
     if (!ts.length) return '';
-    const c = { fixed: 0, back: 0, progress: 0, open: 0 }; for (const t of ts) c[tState(t)]++;
+    const c = { fixed: 0, back: 0, progress: 0, open: 0 }; for (const t of ts) c[t.status === 'fixed' ? (isBack(t, p.id) ? 'back' : 'fixed') : t.status === 'progress' ? 'progress' : 'open']++;
     return `<div class="dmini">${donutSvg(order.map((st) => ({ value: c[st], color: DSTATE[st][1], tip: `${esc(p.name)}: ${fmt(c[st])} ${c[st] === 1 ? 'topic' : 'topics'} ${LBL[st][0]}` })), 84, { thick: 0.32, center: `${c.fixed + c.back}/${ts.length}` })}<span>${esc(p.name.replace('Playtest ', ''))}</span></div>`;
   }).join('');
-  return `<div class="card listen dcard"><div class="card-h">${ico('fix', 'var(--s3)')}<h2>Players talk, we fix</h2><span class="muted small">each slice is one problem or request players raised</span></div>
+  return `<div class="card listen dcard"><div class="card-h">${ico('fix', 'var(--s3)')}<h2>Players talk, we fix</h2><span class="muted small">${scope ? `what players raised in ${esc(ptName(scope))}` : 'every playtest'} · each slice is one problem or request</span>${tabs}</div>
     <div class="dgrid"><div class="dbig">${donutSvg(slices, 210, { thick: 0.34, center: `${done}/${topics.length}`, sub: 'topics fixed' })}</div>
       <div class="dside">${order.filter((st) => cnt[st]).map((st) => `<div class="dleg"><i style="background:${DSTATE[st][1]}"></i><div><b>${fmt(cnt[st])}</b> <span>${cnt[st] === 1 ? 'topic' : 'topics'} ${LBL[st][0]}</span></div></div>`).join('')}
         ${minis ? `<div class="dminis-h">Topics fixed, per playtest</div><div class="dminis">${minis}</div>` : ''}</div></div>
@@ -1155,16 +1161,18 @@ function listeningCard({ full = false } = {}) {
 const TVIEW = { pending: 'On our list', back: 'Fine-tuning after a fix', fixed: 'Fixed', all: 'All topics' };
 function renderTopicsTab() {
   const v = state.tView || 'pending';
-  const all = liveTopics();
+  // Con un playtest elegido arriba, solo los temas que salieron en ese playtest.
+  const sel = ptSel();
+  const all = liveTopics().filter((t) => !sel || tCount(t, sel) >= MIN_SEEN);
   const lists = {
-    pending: pendingTopics(),
-    back: all.filter((t) => isBack(t)),
-    fixed: all.filter((t) => t.status === 'fixed' && !isBack(t)),
-    all: all.filter((t) => t.items.length).sort((a, b) => b.items.length - a.items.length),
+    pending: sel ? all.filter((t) => t.kind !== 'praise' && (t.status === 'open' || t.status === 'progress' || isBack(t, sel))) : pendingTopics(),
+    back: all.filter((t) => isBack(t, sel)),
+    fixed: all.filter((t) => t.status === 'fixed' && !isBack(t, sel)),
+    all: all.filter((t) => t.items.length).sort((a, b) => tCount(b, sel) - tCount(a, sel)),
   };
   const list = lists[v];
   const ups = PT.updates;
-  const others = all.filter((t) => t.items.length).sort((a, b) => a.name.localeCompare(b.name));
+  const others = liveTopics().filter((t) => t.items.length).sort((a, b) => a.name.localeCompare(b.name));
   const row = (t) => `<div class="trow">
     <div class="tmain"><button class="link-btn plain tname" data-topic="${t.id}">${esc(t.name)}</button>
       <div class="li-s">${THEME_KIND[t.kind]?.[0] || ''} · ${fmt(t.items.length)} feedback · ${badgeHtml(topicBadge(t, null)) || 'once'}${t.status === 'fixed' && t.fix_note ? ` · <span title="${esc(t.fix_note)}">“${esc(t.fix_note.slice(0, 90))}${t.fix_note.length > 90 ? '…' : ''}”</span>` : ''}${t.fix_auto ? ' <span class="muted">(matched by the AI)</span>' : ''}</div></div>
@@ -1184,7 +1192,7 @@ function renderTopicsTab() {
   </div>`;
   $('#advBody').innerHTML = `<div class="wide">
     <div class="seg small-seg">${Object.entries(TVIEW).map(([k, l]) => `<button class="${v === k ? 'on' : ''}" data-tview="${k}">${l} <span class="n">${fmt(lists[k].length)}</span></button>`).join('')}</div>
-    <p class="muted small" style="margin:10px 0 12px">${v === 'pending' ? 'Problems and requests from earlier playtests that nobody marked as fixed, most repeated first. Each square is a playtest.' : v === 'back' ? 'Marked as fixed, but players kept bringing it up after the update.' : v === 'fixed' ? 'Fixed by an update and not back since.' : 'Every topic the AI found. Rename or merge if two mean the same thing.'} Updates are matched to topics by the AI; change the status by hand if it got it wrong.</p>
+    <p class="muted small" style="margin:10px 0 12px">${sel ? `Only topics from ${esc(ptName(sel))}. Pick “Every playtest” at the top to see them all. ` : ''}${v === 'pending' ? (sel ? 'Problems and requests from this playtest that are not fixed yet.' : 'Problems and requests from earlier playtests that nobody marked as fixed, most repeated first. Each square is a playtest.') : v === 'back' ? 'Marked as fixed, but players kept bringing it up after the update.' : v === 'fixed' ? 'Fixed by an update and not back since.' : 'Every topic the AI found. Rename or merge if two mean the same thing.'} Updates are matched to topics by the AI; change the status by hand if it got it wrong.</p>
     <div class="tlist">${list.map(row).join('') || '<div class="empty"><b>Nothing here</b></div>'}</div></div>`;
 }
 
@@ -1730,6 +1738,7 @@ document.addEventListener('click', async (e) => {
   if (ud2) { const uid = +ud2.dataset.upd, u = PT.updates.find((x) => x.id === uid); state.pt = 'all';
     goAdvanced('all', { ids: new Set(items.filter((it) => fixOf(it)?.t.update_id === uid).map((it) => it.id)), idsLabel: `Fixed in ${u?.version || 'update'}`, sort: 'new' }); return; }
   const tv = t.closest('[data-tview]'); if (tv) { state.tView = tv.dataset.tview; render(); return; }
+  const ds = t.closest('[data-dscope]'); if (ds) { state.dAll = ds.dataset.dscope === 'all'; render(); return; }
   const ut = t.closest('[data-untopic]');
   if (ut) {
     const iid = ut.dataset.item, tid = +ut.dataset.untopic;
