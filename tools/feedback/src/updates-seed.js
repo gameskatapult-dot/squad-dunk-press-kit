@@ -375,44 +375,66 @@ export const SEED_UPDATES = [
 - Fixed a stutter the first time the ball spun in a session`,
   },
   {
-    version: 'v0.6.25', released_at: '2026-12-03T12:00:00Z', body: `Playtest Update v0.6.25: Handoff, Chat, Friends and Social Ratings
-- Handoff: hold Q with the ball to hold it out; a teammate takes it from your hand, or let go to toss it softly
-- Players accelerate instead of hitting full speed at once; sharp cuts cost speed
-- The ball is protected for 0.8 s after a player gets it (was 0.5 s); a shield shows on protected balls
-- The rim reacts and flexes when a ball hits it
-- Passes bounce off the rim harder than shots
-- A Golden Basket empties everyone's power jump charge
-- Stamina recovers faster on bigger courts
-- Text chat (Enter), team chat and direct messages
-- Player menu: send message, invite, join, add friend, mute voice, mute chat, report, kick
-- Setting for who can message and invite you
-- Invite prompts (never mid-match)
-- Voice and chat mutes are separate
-- FRIENDS tab in the pause menu to see and join friends
-- Like or Dislike other players after matchmade matches; social rating
-- Report players for cheating, harassment, hate speech or losing on purpose
-- Leave match in the pause menu, with matchmaking cooldown for repeat leavers
-- Forfeit vote after 2 minutes
-- A matchmade team whose players all left forfeits
-- Players who leave are marked LEFT and can't be MVP
-- Setting a screen at jogging speed hop-stops into it
-- Faster screen pose; stumble hit effect on the player's body
-- Host Settings tab: only the host can change settings
-- Practice court size option
-- Single Invert vertical look toggle for mouse, controller and spectator
-- Simplified scenery on by default for better frame rate
-- New players get a TALK TO THE COACH sign
-- Signs leading to the clothing shop for players who never visited it
-- New players unlock matchmaking after 10 lobby matches
-- Progress saved per Steam account, ready for Steam Cloud
-- Fixed host migration failing with a game license error
-- Fixed long matchmaking searches stalling
-- Fixed a stutter on the first basket of a session
-- Fixed a stutter on the first shot or pass after a crossover`,
+    // Pegado por Trapo el 2026-12-04 (antes figuraba como v0.6.25 con una versión resumida). Discord: 3 dic 14:06.
+    version: 'v0.6.27', released_at: '2026-12-03T14:06:00Z', body: `Playtest Update v0.6.27: Handoff, Chat, Friends and Social Ratings
+- Handoff: hold Q (A on a controller) with the ball to hold it out on your palm; a teammate who comes within reach and looks at it takes it. Let go to toss it softly where you're aiming. Q no longer drops the ball in practice.
+- Players now accelerate instead of hitting full speed at once: walking pace first, jogging in about 0.3 s, full sprint in about 1 s. Sharp cuts cost speed; players without the ball reach a slightly higher top speed.
+- The ball is now protected for 1.25 s after a player gets it (was 0.5 s). Clicking at a protected ball does nothing and costs nothing.
+- A thin ring around the crosshair shows when you can steal again.
+- The steal cooldown is a little longer (0.85 s, was 0.625 s), but a slap that lands on a player without the ball cuts it back down and flashes a hit marker.
+- When your defensive stance slows a dribbler you can see it: a fading trail and a soft circle on the floor.
+- A fire next to the name tag shows when a player's power jump is ready.
+- Catching a pass follows where you're looking, so passes from the side are no longer missed with free look.
+- The rim now reacts and flexes when a ball hits it.
+- A Golden Basket now empties everyone's power jump charge, so overtime starts even.
+- Stamina recovers faster on bigger courts; an empty bar refills in the same time on every court size.
+- A ball falling part-way through the rim is protected by goaltending; shots hitting a defender's body or stance are judged by the goaltending rule too.
+- If a steal or block leaves the ball loose as the shot clock hits zero, play goes on (defence pickup is a change of possession).
+- In half-court matches, a loose ball bounces off the centre line instead of rolling into the other half.
+- New post-match options after matchmade matches: LOBBY WITH ALL, REMATCH or KEEP TEAM, with visible votes.
+- AUTO-QUEUE checkbox next to the countdown, shared across your party.
+- Text chat: Enter to open, Tab for team chat in matches, direct messages, messages pop up above name tags, Steam text filter and spam limits.
+- Player menu (right-click a player): send message, invite, join, add friend, mute voice, mute chat, report, kick for hosts. New "Messages and invites from" setting.
+- Voice and chat mutes are separate.
+- New FRIENDS tab in the pause menu to see what friends are doing, join them or invite them.
+- Like or Dislike other players after matchmade matches; social rating with a heart and a number.
+- Report players for cheating, harassment, hate speech or losing on purpose.
+- Leave match in the pause menu during matchmade matches, with a matchmaking cooldown for repeat leavers (1, 5, then 15 minutes).
+- Forfeit vote after 2 minutes on the match clock.
+- A matchmade team whose players have all left now forfeits instead of the match being cancelled.
+- Players who leave are marked LEFT and can't be MVP.
+- New MOVES tab in the F1 controls listing every move with your own bindings.
+- Cancel jump charge is its own control (Left Ctrl, or LB on a controller) and can be rebound.
+- On a controller, the dribbling stance and the screen can be rebound; the stance can be held or toggled.
+- F1 controls switch between keyboard and controller drawings; emote keys named after their emotes; left and right click can be rebound.
+- Every menu now works with a controller.
+- Look stick default deadzone is 10% (was 6%) to stop drifting; the slider shows live tilt.
+- New "Between legs: ball side" setting.
+- On a controller, running on L1 while aiming or offering a handoff no longer starts a crossover.
+- Setting a screen at jogging speed or faster hop-stops into it instead of stopping dead.
+- The screen pose plays faster.
+- Host Settings tab: "Only the host can change settings".
+- New Practice court size option (Normal, Large, Extra large).
+- One Invert vertical look toggle for mouse, controller and spectator camera.
+- New language: Brazilian Portuguese.
+- New players unlock matchmaking after 10 lobby matches.
+- New players get a TALK TO THE COACH sign; signs lead players who never visited the clothing shop to it.
+- Shooting drill shows only the button you need next.
+- Progress is saved per Steam account and ready for Steam Cloud.
+- The public match history was reset during a server upgrade.
+- Holding a direction as you catch the ball no longer starts a dribble straight away.
+- Going into the defensive stance stops any emote or high-five offer.
+- Fixed host migration failing with a game license error when the host quit.
+- Fixed long matchmaking searches sometimes stalling.
+- Fixed a stutter on the first basket of a session.
+- Fixed a stutter on the first shot or pass after a crossover.
+- Fixed a stutter the first time a power jump was used in a match.
+- Fixed sprint dropping when releasing Alt while holding Shift switched the Windows keyboard layout.
+- Simplified scenery is on by default for a better frame rate.`,
   },
   {
-    // Pegado por Trapo el 2026-12-04; hora aproximada (primer feedback con v0.6.29: 3 dic 18:48 GMT).
-    version: 'v0.6.29', released_at: '2026-12-03T18:30:00Z', body: `Playtest Hotfix v0.6.29: Player Movement and Defensive stance
+    // Pegado por Trapo el 2026-12-04; Discord: 3 dic 18:20.
+    version: 'v0.6.29', released_at: '2026-12-03T18:20:00Z', body: `Playtest Hotfix v0.6.29: Player Movement and Defensive stance
 - Starting to move and changing direction are instant again: your first step is at jogging speed, and only the stretch from jogging to a full sprint (and the extra top speed without the ball) builds up. A sharp turn now only costs the speed you'd built up past a jog.
 - The defensive stance now slows a dribbler by at most 40% (was 60%). Also the stance's pressure zone is now narrower.
 - The rim's wobble is softer, and hard hits bend it less.

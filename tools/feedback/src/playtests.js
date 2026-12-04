@@ -46,11 +46,20 @@ export async function ensureTables(env) {
   // Los updates que Trapo pegó en el hilo se cargan una sola vez.
   // Si la lista cambió (se sumaron versiones), se agregan las que falten, sin duplicar.
   const seeded = await env.DB.prepare("SELECT value FROM cursors WHERE key = 'updates_seed'").first();
-  const want = JSON.stringify(SEED_UPDATES.length);
+  const want = JSON.stringify(SEED_UPDATES.map((u) => u.version + '@' + u.released_at).join(','));
   if (seeded?.value !== want && SEED_UPDATES.length) {
-    const stmts = SEED_UPDATES.map((u) => env.DB.prepare(`INSERT INTO updates (version, released_at, body, changes, created_at, created_by)
+    // La "v0.6.25" que se cargó el 3 dic era en realidad la v0.6.27 (resumida): se renombra y se pone el texto completo.
+    const stmts = [
+      env.DB.prepare("UPDATE updates SET version = 'v0.6.27' WHERE version = 'v0.6.25' AND created_by = 'Discord updates' AND NOT EXISTS (SELECT 1 FROM updates WHERE version = 'v0.6.27')"),
+      env.DB.prepare("UPDATE topics SET fixed_in = 'v0.6.27' WHERE fixed_in = 'v0.6.25'"),
+      ...SEED_UPDATES.map((u) => env.DB.prepare("UPDATE updates SET released_at = ?, body = ?, changes = ? WHERE version = ? AND created_by = 'Discord updates'")
+        .bind(u.released_at, u.body, JSON.stringify(splitChanges(u.body)), u.version || '')),
+    ];
+    stmts.push(...SEED_UPDATES.map((u) => env.DB.prepare(`INSERT INTO updates (version, released_at, body, changes, created_at, created_by)
       SELECT ?, ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM updates WHERE version = ?)`)
-      .bind(u.version || null, u.released_at, u.body, JSON.stringify(splitChanges(u.body)), now(), 'Discord updates', u.version || ''));
+      .bind(u.version || null, u.released_at, u.body, JSON.stringify(splitChanges(u.body)), now(), 'Discord updates', u.version || '')));
+    stmts.push(env.DB.prepare(`UPDATE topics SET fixed_at = (SELECT u.released_at FROM updates u WHERE u.id = topics.update_id)
+      WHERE status = 'fixed' AND update_id IN (SELECT id FROM updates WHERE created_by = 'Discord updates')`));
     stmts.push(env.DB.prepare("INSERT INTO cursors (key, value) VALUES ('updates_seed', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(want));
     await env.DB.batch(stmts);
   }
