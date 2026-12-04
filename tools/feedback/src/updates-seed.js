@@ -410,4 +410,15 @@ export const SEED_UPDATES = [
 - Fixed a stutter on the first basket of a session
 - Fixed a stutter on the first shot or pass after a crossover`,
   },
+  {
+    // Pegado por Trapo el 2026-12-04; hora aproximada (primer feedback con v0.6.29: 3 dic 18:48 GMT).
+    version: 'v0.6.29', released_at: '2026-12-03T18:30:00Z', body: `Playtest Hotfix v0.6.29: Player Movement and Defensive stance
+- Starting to move and changing direction are instant again: your first step is at jogging speed, and only the stretch from jogging to a full sprint (and the extra top speed without the ball) builds up. A sharp turn now only costs the speed you'd built up past a jog.
+- The defensive stance now slows a dribbler by at most 40% (was 60%). Also the stance's pressure zone is now narrower.
+- The rim's wobble is softer, and hard hits bend it less.
+- A ball released while you're standing against a court fence now bounces back onto the court instead of going through it.
+- Faking a shot or pass in mid-air now keeps your jump's momentum instead of dropping you straight down.
+- Fixed the ball flashing back into the hand for a frame when tossing a handoff.
+- Fixed a bug that allowed you to move indefinitely while offering a handoff.`,
+  },
 ];

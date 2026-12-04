@@ -246,11 +246,14 @@ async function nextPlaytest(env) {
   if (!real.length) return null;
   // Lo de antes del primer playtest también se lee (como un "playtest" más), para comparar con los updates viejos.
   const pts = [{ id: 'before', start_at: '0000' }, ...real];
+  // Primero los que faltan, del más nuevo al más viejo (lo que el equipo mira primero se arregla primero).
+  for (let i = pts.length - 1; i >= 0; i--) {
+    if (!(await getKey(env, PT_KEY(pts[i].id)))) return { p: pts[i], from: pts[i].start_at, until: pts[i + 1]?.start_at || '9999' };
+  }
   for (let i = 0; i < pts.length; i++) {
     const p = pts[i];
     const until = pts[i + 1]?.start_at || '9999';
     const st = await getKey(env, PT_KEY(p.id));
-    if (!st) return { p, from: p.start_at, until };
     if (i === pts.length - 1 && Date.now() - new Date(st.at) > RERUN_EVERY) {
       const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM items WHERE created_at > ? AND created_at < ? AND COALESCE(category, auto_category, '') != 'spam'").bind(st.upto, until).first();
       if (c.n >= RERUN_MIN_NEW) return { p, from: st.upto, until, again: true };
@@ -267,6 +270,12 @@ export async function topicsStep(env) {
   if ((await getKey(env, 'assign_v')) !== 2) {
     await env.DB.prepare("DELETE FROM cursors WHERE key LIKE 'pt_topics:%' OR key = ?").bind(JOB_KEY).run();
     await putKey(env, 'assign_v', 2);
+  }
+  // 2026-12-04: los enlaces viejos de la IA sin cita metían cualquier cosa en los temas (layups sin hablar de layups). Se borran una vez;
+  // el re-reparto (con cita) los vuelve a llenar, empezando por el playtest más nuevo.
+  if (!(await getKey(env, 'clean_noquote_v1'))) {
+    await env.DB.prepare("DELETE FROM item_topics WHERE COALESCE(src, 'ai') = 'ai' AND (why IS NULL OR why = '')").run();
+    await putKey(env, 'clean_noquote_v1', now());
   }
   let job = await getKey(env, JOB_KEY);
   if (!job) {
@@ -442,12 +451,33 @@ async function mergeOnce(env) {
   await env.DB.prepare("UPDATE topics SET status = 'open', fixed_in = NULL, fixed_at = NULL, fix_note = NULL, update_id = NULL, locked = 0, updated_by = 'Cleanup' WHERE name = 'Wants Easier Dunking' AND updated_by = 'Team'").run();
   return n;
 }
+// Hotfix v0.6.29 (Trapo, 2026-12-04): estos temas se arreglaron ahí. Una vez, por id y nombre exacto de producción.
+const FIXES_V0629 = [
+  [50, 'Hoop Shaking Too Much', 'The rim\'s wobble is softer, and hard hits bend it less.'],
+  [52, 'Defending Stance Too Slow', 'The defensive stance now slows a dribbler by at most 40% (was 60%).'],
+  [54, 'Pump Fake Momentum Loss', 'Faking a shot or pass in mid-air now keeps your jump\'s momentum.'],
+];
+async function fixesOnce(env) {
+  if ((await getKey(env, 'fixes_v0629')) === 1) return 0;
+  const up = await env.DB.prepare("SELECT id FROM updates WHERE version = 'v0.6.29'").first();
+  if (!up) return 0;
+  await putKey(env, 'fixes_v0629', 1);
+  let n = 0;
+  for (const [id, name, note] of FIXES_V0629) {
+    const t = await env.DB.prepare('SELECT name, merged_into FROM topics WHERE id = ?').bind(id).first();
+    if (t?.name !== name || t.merged_into) continue;
+    await editTopic(env, id, { status: 'fixed', update_id: up.id, fix_note: note }, { name: 'Team' });
+    n++;
+  }
+  if (n) await applyFixes(env);
+  return n;
+}
 export async function applyTeamVerdicts(env) {
   // Una vez: volver a repartir estados con las reglas nuevas (Reviewed para temas ya resueltos).
   if ((await getKey(env, 'apply_v')) !== 2) { await applyFixes(env); await putKey(env, 'apply_v', 2); }
   const last = Number((await getKey(env, 'team_verdicts_v1')) || 0);
   // Los veredictos eran para los temas que Trapo revisó; los temas nuevos no se marcan solos por el nombre.
-  if (last > 0) return mergeOnce(env);
+  if (last > 0) return (await mergeOnce(env)) + (await fixesOnce(env));
   const max = (await env.DB.prepare('SELECT MAX(id) AS m FROM topics').first())?.m || 0;
   if (max <= last) return 0;
   const ts = (await env.DB.prepare("SELECT id, name, kind FROM topics WHERE id > ? AND merged_into IS NULL AND kind != 'praise' AND COALESCE(locked, 0) = 0").bind(last).all()).results;
