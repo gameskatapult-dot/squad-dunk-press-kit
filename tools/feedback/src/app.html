@@ -199,6 +199,12 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; }
 .small-seg button { font-size: 13px; }
 @media (max-width: 700px) { .trow { grid-template-columns: minmax(0, 1fr) auto; } .trow .ptdots { display: none; } .upform { grid-template-columns: 1fr; } }
 .hico { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: var(--ic); background: color-mix(in srgb, var(--ic) 16%, transparent); margin-right: 2px; }
+.small-sel { font-size: 12.5px; padding: 2px 6px; max-width: 180px; }
+.why { font-size: 12.5px; color: var(--text-2); margin: 4px 0 2px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.why .link-btn { font-size: 12px; }
+.tchip { display: inline-flex; align-items: center; gap: 2px; }
+.tchip .x { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0 4px; font-size: 14px; }
+.tchip .x:hover { color: var(--text); }
 .lovecard { border-color: color-mix(in srgb, var(--s3) 35%, var(--line)); }
 .lovechips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .lovechip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; border: 1px solid color-mix(in srgb, var(--s3) 40%, var(--line)); background: color-mix(in srgb, var(--s3) 10%, var(--surface)); border-radius: 999px; font-size: 14.5px; cursor: pointer; }
@@ -763,7 +769,7 @@ function filtered({ tab = state.tab } = {}) {
   return list.sort(sorts[state.sort] || sorts.new);
 }
 function goAdvanced(tab, filters = {}) {
-  Object.assign(state, { mode: 'advanced', tab, q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', fix: '', ids: null, idsLabel: '' }, filters);
+  Object.assign(state, { mode: 'advanced', tab, q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', fix: '', ids: null, idsLabel: '', topicId: null }, filters);
   render();
 }
 
@@ -906,7 +912,7 @@ function themesCard() {
 
 // ---------- Playtests (temas fijos por playtest, qué se repite y qué arreglaron los updates) ----------
 let PT = { playtests: [], topics: [], links: [], updates: [], working: null };
-let topicById = new Map(), itemTopicIds = new Map();
+let topicById = new Map(), itemTopicIds = new Map(), topicWhy = new Map();
 const ptOf = (it) => {
   if (it._pt !== undefined) return it._pt;
   let id = 'before';
@@ -915,11 +921,12 @@ const ptOf = (it) => {
 };
 function rebuildPT() {
   for (const it of items) { delete it._pt; delete it._fix; }
-  itemTopicIds = new Map();
+  itemTopicIds = new Map(); topicWhy = new Map();
   topicById = new Map(PT.topics.map((t) => [t.id, { ...t, items: [], byPt: new Map() }]));
-  for (const [iid, tid] of PT.links) {
+  for (const [iid, tid, why, src] of PT.links) {
     const t = topicById.get(tid), it = byId.get(iid);
     if (!t || !it || t.merged_into) continue;
+    topicWhy.set(iid + ':' + tid, { why: why || '', src: src || 'ai' });
     t.items.push(iid); const p = ptOf(it); t.byPt.set(p, (t.byPt.get(p) || 0) + 1);
     if (!itemTopicIds.has(iid)) itemTopicIds.set(iid, []);
     itemTopicIds.get(iid).push(tid);
@@ -1298,6 +1305,12 @@ function fitWork() {
   if (innerWidth <= 900) { w.style.height = ''; return; }
   w.style.height = Math.max(420, innerHeight - w.getBoundingClientRect().top - window.scrollY) + 'px';
 }
+// Por qué un feedback cayó en un tema: las palabras que la IA citó (o que lo puso el equipo).
+function whyLine(it, tid) {
+  const w = topicWhy.get(it.id + ':' + tid) || (it.duplicate_of ? topicWhy.get(it.duplicate_of + ':' + tid) : null);
+  if (!w) return '';
+  return `<div class="why">${w.src === 'team' ? 'Added by the team' : w.why ? `Why: “${esc(w.why)}”` : 'Why: no quote (sorted before quotes were added)'}<button class="link-btn muted-link" data-untopic="${tid}" data-item="${it.id}" title="This feedback is not about this topic">Not this topic ✕</button></div>`;
+}
 function rowHtml(it) {
   const n = asked(it);
   return `<div class="row ${state.sel === it.id ? 'sel' : ''}" data-id="${it.id}">
@@ -1305,6 +1318,7 @@ function rowHtml(it) {
     <div style="min-width:0">
       <div class="t">${esc(headline(it))}</div>
       ${preview(it) ? `<div class="p">${esc(preview(it))}</div>` : ''}
+      ${state.topicId ? whyLine(it, state.topicId) : ''}
       <div class="m">${srcDot(it.source)}<span class="${it.category ? '' : 'suggested'}" title="${it.category ? '' : 'Suggested topic, not confirmed'}">${CAT_ONE[catOf(it)]}</span>${it.build ? `<span>v${esc(it.build)}</span>` : ''}${playSpan(it)}<span>${ago(it.created_at)}</span></div>
     </div>
     <div class="r">${fixBadge(it)}${statusPill(it.status)}${it.team_count ? `<span class="talk ${unread(it) ? 'unread' : ''}" title="${unread(it) ? 'New team comments' : 'Team comments'}">${TALK_ICON}${it.team_count}</span>` : ''}${n > 1 ? `<span class="count" title="People who asked for the same thing">×${n}</span>` : ''}${it.priority === 1 ? '<span class="small" style="color:var(--accent);font-weight:600">High priority</span>' : ''}</div>
@@ -1454,7 +1468,8 @@ function renderDetail(it, full) {
       ${it.reactions || it.replies ? `<div class="small muted" style="margin-top:10px">${it.reactions ? `${fmt(it.reactions)} reactions` : ''}${it.reactions && it.replies ? ' · ' : ''}${it.replies ? `${fmt(it.replies)} replies` : ''}</div>` : ''}
     </div>
 
-    ${(itemTopicIds.get(it.id) || []).length ? `<div class="mentions">Topics ${(itemTopicIds.get(it.id) || []).map((id) => topicById.get(id)).filter(Boolean).map((t) => `<button class="chip" data-topic="${t.id}" title="See every feedback on this topic">${esc(t.name)}${t.status === 'fixed' ? ` · ${it.created_at < (t.fixed_at || '') ? '✓ fixed in ' : '⚠ after '}${esc(t.fixed_in || 'update')}` : ''}</button>`).join(' ')}</div>` : ''}
+    <div class="mentions">Topics ${(itemTopicIds.get(it.id) || []).map((id) => topicById.get(id)).filter(Boolean).map((t) => `<span class="tchip"><button class="chip" data-topic="${t.id}" title="${esc(topicWhy.get(it.id + ':' + t.id)?.why ? 'Why: “' + topicWhy.get(it.id + ':' + t.id).why + '” · click to see every feedback on this topic' : 'See every feedback on this topic')}">${esc(t.name)}${t.status === 'fixed' ? ` · ${it.created_at < (t.fixed_at || '') ? '✓ fixed in ' : '⚠ after '}${esc(t.fixed_in || 'update')}` : ''}</button><button class="x" data-untopic="${t.id}" data-item="${it.id}" title="Not about this topic" aria-label="Remove topic">×</button></span>`).join(' ')}
+      <select class="select small-sel" data-addtopic="${it.id}" aria-label="Add a topic"><option value="">+ Add topic</option>${liveTopics().filter((t) => !(itemTopicIds.get(it.id) || []).includes(t.id)).sort((a, b) => a.name.localeCompare(b.name)).map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select></div>
     <div class="mentions">Mentions ${(it.systems || []).map((x) => `<span class="mchip"><button class="chip" data-sysq="${x}" title="See all feedback about this">${SYS[x] || esc(x)}</button><button class="mx" data-sysdel="${x}" title="Remove this tag" aria-label="Remove ${SYS[x] || esc(x)}">×</button></span>`).join('')}
       <select id="dSysAdd" class="madd" title="Add a part of the game this feedback talks about"><option value="">+ Add</option>${Object.entries(SYS).filter(([k]) => !(it.systems || []).includes(k)).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
       ${it.systems_by_team ? '<span class="small muted">· set by the team</span>' : ''}</div>
@@ -1715,13 +1730,20 @@ document.addEventListener('click', async (e) => {
   if (ud2) { const uid = +ud2.dataset.upd, u = PT.updates.find((x) => x.id === uid); state.pt = 'all';
     goAdvanced('all', { ids: new Set(items.filter((it) => fixOf(it)?.t.update_id === uid).map((it) => it.id)), idsLabel: `Fixed in ${u?.version || 'update'}`, sort: 'new' }); return; }
   const tv = t.closest('[data-tview]'); if (tv) { state.tView = tv.dataset.tview; render(); return; }
+  const ut = t.closest('[data-untopic]');
+  if (ut) {
+    const iid = ut.dataset.item, tid = +ut.dataset.untopic;
+    try { await call(`/api/items/${encodeURIComponent(iid)}/topics`, { method: 'PATCH', body: JSON.stringify({ remove: [tid] }) });
+      PT.links = PT.links.filter((l) => !(l[0] === iid && l[1] === tid)); if (state.topicId === tid && state.ids) state.ids.delete(iid); rebuildPT(); render(); toast('Removed. The AI won’t put it back.'); } catch (err) { toast('Error: ' + err.message); }
+    return;
+  }
   const tp = t.closest('[data-topic]');
   if (tp && !t.closest('select,input,summary')) {
     const x = topicById.get(+tp.dataset.topic); if (!x) return;
     // Desde el inicio: solo lo de ese playtest. Desde la lista de temas: todos los playtests.
     const fromHome = state.mode === 'simple' && tp.classList.contains('pt');
     if (!fromHome) state.pt = 'all';
-    goAdvanced('all', { ids: new Set(topicItemsIn(x, fromHome ? ptSel() : null)), idsLabel: x.name, sort: 'new' }); return;
+    goAdvanced('all', { ids: new Set(topicItemsIn(x, fromHome ? ptSel() : null)), idsLabel: x.name, topicId: x.id, sort: 'new' }); return;
   }
   if (t.id === 'ptLatest') { state.pt = 'latest'; state.ids = null; state.idsLabel = ''; render(); return; }
   if (t.id === 'ptNow') {
@@ -1775,7 +1797,7 @@ document.addEventListener('click', async (e) => {
   if (t.closest('#fToggle')) { state.fOpen = !state.fOpen; render(); return; }
   const unf = t.closest('[data-unf]'); if (unf) { const k = unf.dataset.unf; state[k] = k === 'dups' ? false : k === 'ids' ? null : ''; render(); return; }
   if (t.closest('[data-showdups]')) { state.dups = true; render(); return; }
-  if (t.id === 'clearF') { Object.assign(state, { q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', fix: '', ids: null, idsLabel: '', dups: false }); render(); return; }
+  if (t.id === 'clearF') { Object.assign(state, { q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', fix: '', ids: null, idsLabel: '', topicId: null, dups: false }); render(); return; }
   const id = state.sel;
   const sb = t.closest('[data-status]');
   if (sb && id) { await patch(id, { status: sb.dataset.status }, `Marked as ${STATUS[sb.dataset.status]}`); refresh(id); return; }
@@ -1809,6 +1831,12 @@ document.addEventListener('change', async (e) => {
   const t = e.target, id = state.sel;
   const set = (k, v) => { state[k] = v; render(); };
   if (t.id === 'sPt' || t.id === 'fPt') { state.ids = null; state.idsLabel = ''; return set('pt', t.value); }
+  if (t.dataset.addtopic) {
+    const iid = t.dataset.addtopic, tid = +t.value; if (!tid) return;
+    try { await call(`/api/items/${encodeURIComponent(iid)}/topics`, { method: 'PATCH', body: JSON.stringify({ add: [tid] }) });
+      PT.links.push([iid, tid, '', 'team']); rebuildPT(); render(); toast('Topic added'); } catch (err) { toast('Error: ' + err.message); }
+    return;
+  }
   if (t.dataset.tstat) {
     const v = t.value, body = v === 'open' || v === 'wontfix' || v === 'progress' ? { status: v } : v.startsWith('fix:') ? { status: 'fixed', update_id: v.slice(4) ? Number(v.slice(4)) : null } : null;
     if (!body) return;

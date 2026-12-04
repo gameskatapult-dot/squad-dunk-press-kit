@@ -2,7 +2,7 @@ import APP_HTML from './app.html';
 import { currentUser, login, callback, logout, page, passwordLogin, hasTeamLogins } from './auth.js';
 import { syncAll, fetchThreadMessages, BUDGET } from './sync.js';
 import { classifyPending, relabelOnce, buildThemesNow, getThemes } from './ai.js';
-import { refreshPlaytests, topicsStep, topicsNow, playtestData, editTopic, addUpdate, deleteUpdate, editPlaytest, ensureTables, applyTeamVerdicts } from './playtests.js';
+import { refreshPlaytests, topicsStep, topicsNow, playtestData, editTopic, addUpdate, deleteUpdate, editPlaytest, ensureTables, applyTeamVerdicts, setItemTopics } from './playtests.js';
 import { guessCategory, SYSTEMS } from './parse.js';
 
 const STATUSES = ['new', 'reviewed', 'planned', 'in_progress', 'fixed', 'wontfix'];
@@ -187,6 +187,8 @@ async function api(req, env, user, path) {
   }
   const pm = path.match(/^\/api\/playtests\/([\w-]+)$/);
   if (pm && method === 'PATCH') return json(await editPlaytest(env, pm[1], await req.json()));
+  const itm = path.match(/^\/api\/items\/([^/]+)\/topics$/);
+  if (itm && method === 'PATCH') return json(await setItemTopics(env, decodeURIComponent(itm[1]), await req.json()));
   const tm = path.match(/^\/api\/topics\/(\d+)$/);
   if (tm && method === 'PATCH') { const r = await editTopic(env, Number(tm[1]), await req.json(), user); return json(r, r.error ? 400 : 200); }
   if (path === '/api/updates' && method === 'POST') { const r = await addUpdate(env, await req.json(), user); return json(r, r.error ? 400 : 200); }

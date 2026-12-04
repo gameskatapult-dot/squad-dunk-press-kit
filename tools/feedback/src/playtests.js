@@ -14,7 +14,7 @@ const DEFAULT_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const KINDS = ['problem', 'request', 'praise'];
 const MIN_GAME_FEEDBACK = 12;     // feedback del juego en el fin de semana para contarlo como playtest
 const NAME_ITEMS = 300;           // cuántos feedbacks lee la IA para nombrar los temas de un playtest
-const BATCH = 50;
+const BATCH = 25;                 // de a pocos: la IA se equivoca menos
 const RERUN_EVERY = 12 * 3600 * 1000;
 const RERUN_MIN_NEW = 25;         // un playtest ya leído se vuelve a mirar si llegaron al menos estos nuevos
 const JOB_KEY = 'pt_job';
@@ -39,6 +39,10 @@ export async function ensureTables(env) {
   ]);
   // locked = el equipo eligió el estado a mano; la IA ya no lo cambia.
   try { await env.DB.prepare('ALTER TABLE topics ADD COLUMN locked INTEGER NOT NULL DEFAULT 0').run(); } catch { /* ya existe */ }
+  // why = las palabras del feedback que justifican el tema; src = 'ai' o 'team'. Los que el equipo saca quedan bloqueados para la IA.
+  try { await env.DB.prepare('ALTER TABLE item_topics ADD COLUMN why TEXT').run(); } catch { /* ya existe */ }
+  try { await env.DB.prepare("ALTER TABLE item_topics ADD COLUMN src TEXT NOT NULL DEFAULT 'ai'").run(); } catch { /* ya existe */ }
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS item_topic_blocks (item_id TEXT NOT NULL, topic_id INTEGER NOT NULL, PRIMARY KEY (item_id, topic_id))').run();
   // Los updates que Trapo pegó en el hilo se cargan una sola vez.
   // Si la lista cambió (se sumaron versiones), se agregan las que falten, sin duplicar.
   const seeded = await env.DB.prepare("SELECT value FROM cursors WHERE key = 'updates_seed'").first();
@@ -103,7 +107,7 @@ export async function listPlaytests(env) {
 }
 
 // ---------- Temas por playtest ----------
-function itemLine(it, max = 75) {
+function itemLine(it, max = 160) {
   const fields = JSON.parse(it.fields || '[]').filter((f) => !isStatField(f.q) && !isJunkAnswer(f.a));
   if (fields.length) return fields.map((f) => { const k = answerKind(f.q); return `${k === 'love' ? 'liked' : k === 'pain' ? 'problem' : k === 'want' ? 'wants' : 'says'}: ${String(f.a).replace(/\s+/g, ' ').slice(0, max)}`; }).join('; ');
   return `${it.title ? it.title + ': ' : ''}${String(it.content || '').replace(/\s+/g, ' ')}`.slice(0, max * 2);
@@ -145,11 +149,27 @@ Reply with ONLY a JSON object, no other text:
 - 5 to 9 themes, only things several players mention.`;
 
 const ASSIGN_PROMPT = (themes) => `You sort player feedback for DUNK, an online 3v3 arcade basketball game, into themes.
-Themes:
-${themes.map((t, i) => `${i + 1}. ${t.name} (${t.kind})`).join('\n')}
+Themes (codes start with T):
+${themes.map((t, i) => `T${i + 1}. ${t.name} (${t.kind})`).join('\n')}
 
-You get numbered feedbacks, one per line. For EACH feedback, list the numbers of the themes it clearly talks about (0 to 4 themes; [] when none fits). A problem theme only fits if the player complains about that; a praise theme only if they like that (the "liked:" part or clear praise); a request theme only if they ask for that. Use "Fun overall" only when the praise names nothing more specific.
-Reply with ONLY a JSON object mapping each feedback number to its theme numbers, like {"1":[2],"2":[],"3":[1,7]}.`;
+You get feedbacks, each starting with a code like F1. For EACH feedback, pick the themes it is really about (0 to 3) and copy the exact words from that feedback that show it.
+Rules:
+- Only pick a theme when the feedback itself talks about that exact thing. If you have to guess, pick nothing.
+- A problem theme fits only if the player complains about it; a praise theme only if they like it; a request theme only if they ask for it.
+- Use "Fun overall" only when the praise names nothing more specific.
+- The quote must be copied word for word from that same feedback (3 to 10 words).
+Reply with ONLY JSON like {"F1":[{"t":"T3","q":"steals are way too easy"}],"F2":[],"F3":[{"t":"T1","q":"lag every game"},{"t":"T7","q":"want ranked mode"}]}.`;
+
+const norm = (x) => ` ${String(x || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim()} `;
+// Que la cita esté de verdad en el feedback: frase igual, o casi todas sus palabras.
+export function quoteFits(quote, text) {
+  const q = norm(quote), t = norm(text);
+  if (q.trim().length < 3) return false;
+  if (t.includes(q)) return true;
+  const words = q.trim().split(' ').filter((w) => w.length >= 3);
+  if (words.length < 2) return false;
+  return words.filter((w) => t.includes(` ${w} `)).length / words.length >= 0.75;
+}
 
 export function parsePicks(raw, known, kindDefault) {
   const o = readJson(raw);
@@ -171,12 +191,21 @@ export function parsePicks(raw, known, kindDefault) {
   }
   return { ids: [...ids], fresh: fresh.slice(0, 12) };
 }
-export function parseAssign(raw, n, nThemes) {
+export function parseAssign(raw, n, nThemes, texts = null) {
   const o = readJson(raw) || {};
   const out = [];
   for (let i = 1; i <= n; i++) {
-    const v = o[i] ?? o[String(i)];
-    out.push([...new Set((Array.isArray(v) ? v : []).map(Number).filter((x) => x >= 1 && x <= nThemes).map((x) => x - 1))].slice(0, 4));
+    const v = o[`F${i}`] ?? o[i] ?? o[String(i)];
+    const picks = new Map();
+    for (const e of Array.isArray(v) ? v : []) {
+      const k = Number(String(e && typeof e === 'object' ? e.t : e).replace(/\D/g, ''));
+      const q = e && typeof e === 'object' ? String(e.q || '').trim().slice(0, 160) : '';
+      if (!(k >= 1 && k <= nThemes) || picks.has(k - 1)) continue;
+      // Sin cita que se encuentre en el feedback, no se asigna (así la IA no inventa).
+      if (texts && !quoteFits(q, texts[i - 1])) continue;
+      picks.set(k - 1, q);
+    }
+    out.push([...picks].slice(0, 3).map(([t, q]) => ({ t, q })));
   }
   return out;
 }
@@ -210,6 +239,11 @@ async function nextPlaytest(env) {
 export async function topicsStep(env) {
   if (!env.AI) return null;
   await ensureTables(env);
+  // v2 (2026-12-04): temas con cita del feedback. Se vuelve a repartir todo una vez; lo viejo queda hasta que se reemplaza.
+  if ((await getKey(env, 'assign_v')) !== 2) {
+    await env.DB.prepare("DELETE FROM cursors WHERE key LIKE 'pt_topics:%' OR key = ?").bind(JOB_KEY).run();
+    await putKey(env, 'assign_v', 2);
+  }
   let job = await getKey(env, JOB_KEY);
   if (!job) {
     // Entre playtest y playtest se cruzan los temas que ya hay con los updates, así los arreglos aparecen sin esperar a que se lea todo.
@@ -255,9 +289,11 @@ export async function topicsStep(env) {
   const themes = job.topics.map((id) => all.find((t) => t.id === id)).filter(Boolean);
   const part = job.list.slice(job.next, job.next + BATCH);
   if (themes.length && part.length) {
-    const res = parseAssign(await run(env, ASSIGN_PROMPT(themes), part.map((x, i) => `${i + 1}. ${x.text}`).join('\n'), 40 + part.length * 9), part.length, themes.length);
-    const stmts = [];
-    res.forEach((ts, i) => ts.forEach((t) => stmts.push(env.DB.prepare('INSERT OR IGNORE INTO item_topics (item_id, topic_id) VALUES (?, ?)').bind(part[i].id, themes[t].id))));
+    const res = parseAssign(await run(env, ASSIGN_PROMPT(themes), part.map((x, i) => `F${i + 1}. ${x.text}`).join('\n'), 60 + part.length * 40), part.length, themes.length, part.map((x) => x.text));
+    // Lo que la IA había puesto antes en estos feedbacks se reemplaza; lo que puso o sacó el equipo se respeta.
+    const stmts = part.map((x) => env.DB.prepare("DELETE FROM item_topics WHERE item_id = ? AND COALESCE(src, 'ai') = 'ai'").bind(x.id));
+    res.forEach((ts, i) => ts.forEach(({ t, q }) => stmts.push(env.DB.prepare(`INSERT OR IGNORE INTO item_topics (item_id, topic_id, why, src) SELECT ?, ?, ?, 'ai'
+      WHERE NOT EXISTS (SELECT 1 FROM item_topic_blocks b WHERE b.item_id = ? AND b.topic_id = ?)`).bind(part[i].id, themes[t].id, q || null, part[i].id, themes[t].id))));
     for (let i = 0; i < stmts.length; i += 50) await env.DB.batch(stmts.slice(i, i + 50));
   }
   job.next += part.length;
@@ -430,17 +466,33 @@ export async function playtestData(env) {
   const [pts, topics, links, ups, job] = await Promise.all([
     listPlaytests(env),
     env.DB.prepare('SELECT * FROM topics ORDER BY id').all(),
-    env.DB.prepare('SELECT item_id, topic_id FROM item_topics').all(),
+    env.DB.prepare("SELECT item_id, topic_id, why, COALESCE(src, 'ai') AS src FROM item_topics").all(),
     env.DB.prepare('SELECT id, version, released_at, body, changes, created_by FROM updates ORDER BY released_at DESC').all(),
     getKey(env, JOB_KEY),
   ]);
   return {
     playtests: pts,
     topics: topics.results,
-    links: links.results.map((l) => [l.item_id, l.topic_id]),
+    links: links.results.map((l) => [l.item_id, l.topic_id, l.why || '', l.src]),
     updates: ups.results.map((u) => ({ ...u, changes: JSON.parse(u.changes || '[]') })),
     working: job ? { playtest: job.pt, done: job.next, of: job.list.length, phase: job.phase } : null,
   };
+}
+
+// El equipo agrega o saca un tema de un feedback. Lo que se saca queda bloqueado: la IA no lo vuelve a poner.
+export async function setItemTopics(env, itemId, body) {
+  await ensureTables(env);
+  const stmts = [];
+  for (const tid of (body.remove || []).map(Number).filter(Boolean)) {
+    stmts.push(env.DB.prepare('DELETE FROM item_topics WHERE item_id = ? AND topic_id = ?').bind(itemId, tid));
+    stmts.push(env.DB.prepare('INSERT OR IGNORE INTO item_topic_blocks (item_id, topic_id) VALUES (?, ?)').bind(itemId, tid));
+  }
+  for (const tid of (body.add || []).map(Number).filter(Boolean)) {
+    stmts.push(env.DB.prepare('DELETE FROM item_topic_blocks WHERE item_id = ? AND topic_id = ?').bind(itemId, tid));
+    stmts.push(env.DB.prepare("INSERT INTO item_topics (item_id, topic_id, why, src) VALUES (?, ?, NULL, 'team') ON CONFLICT(item_id, topic_id) DO UPDATE SET src = 'team'").bind(itemId, tid));
+  }
+  if (stmts.length) await env.DB.batch(stmts);
+  return { ok: true };
 }
 
 export async function editTopic(env, id, body, user) {
