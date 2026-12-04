@@ -962,30 +962,11 @@
   "gn:CBMie0FVX3lxTE50czN6d01hYW5YaTFYV2JNbFpycDF1bS1ucW14eE5FVERGTXV0ZmJyXzZfajJSbWhrNlVKTldNUk1FeHpTVWZxODVoeG9uMUowUGlhNEwtT19BQ2RDNmtrWm00LWVZR3JvR2dfQnJUckQtekg2MjN4emJ2SQ": "2026-12-01",
   "gn:CBMivwFBVV95cUxOclNseDFOMnB2U2lScHpIVzlXRGsyV3hkcW5HcWtHRGp2QVBVYzZkS0dka3B6b29iUWwtUDNwVnpsMU9UMm9sbzNEM0FEOUh0NzFPaVkyZjhQU1FCM2F1VE5FM3dTZzdQX1hzTVJlNl82R2RYVEFTckIzSTRwSDRxSGJtb3VYYXEyWXg2VU1XWk15ZXZGMFIxMXJ2cDhPWS1BSTQ5Z3hjbHoyQkV5ZHBYMXhmNS1mSUMydkpDTTdQaw": "2026-12-02",
   "gn:CBMidkFVX3lxTFA5b0Z5aDgxcDFCdWl2OE9HS1NUajJ1dUJxdFRjUjNWRjZVcEZXdUxHQUsyQ1F0MGptYm4yYWEwZ2NWRnVQM1F0aXl1QTZ1T1hqWDQ2RjNHVllvUUs3LUx5S1U4Ukc2emZmbGhHWEtCYm9uYVlTTVE": "2026-12-02",
-  "sport1.de/news/us-sport/nba/2026/11/bringt-mich-um-wembanyama-verzichtet-aufs-dunken-und-siegt": "2026-12-03"
+  "sport1.de/news/us-sport/nba/2026/11/bringt-mich-um-wembanyama-verzichtet-aufs-dunken-und-siegt": "2026-12-03",
+  "si.com/nba/suns/onsi/phoenix-suns-trade-grade-why-dejounte-murray-has-slam-dunk-potential": "2026-12-04",
+  "gn:CBMiVEFVX3lxTE5tM2wtVXJNc2VQSHc3Yjg4V1Z0OU1HYzliT0xLUW9VclV0UG12b05KX1Y0WXYtNU1zNXBpdnA1WjBpU2lyRHZ0dWxqeklSQktUYnkzdw": "2026-12-04"
  },
  "runs": [
-  {
-   "date": "2026-11-17T11:07:07.844Z",
-   "command": "scan",
-   "found": 1,
-   "requests": 31,
-   "kb": 1854
-  },
-  {
-   "date": "2026-11-17T11:07:24.930Z",
-   "command": "scan",
-   "found": 0,
-   "requests": 27,
-   "kb": 498
-  },
-  {
-   "date": "2026-11-17T11:07:25.128Z",
-   "command": "approve",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
   {
    "date": "2026-11-17T11:07:25.322Z",
    "command": "site",
@@ -1310,6 +1291,27 @@
   },
   {
    "date": "2026-12-03T11:54:40.729Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-04T10:07:26.257Z",
+   "command": "scan",
+   "found": 0,
+   "requests": 31,
+   "kb": 2035
+  },
+  {
+   "date": "2026-12-04T10:07:26.468Z",
+   "command": "approve",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-04T10:07:26.669Z",
    "command": "site",
    "found": 0,
    "requests": 0,
