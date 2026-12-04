@@ -105,11 +105,11 @@ export async function callback(req, env) {
 }
 
 // Usuario y clave para quien no quiere entrar con Discord.
-// Las cuentas van en el secreto TEAM_LOGINS ("nombre:clave,nombre2:clave2"), nunca en el código.
+// Las cuentas van en el secreto TEAM_LOGINS ("nombre:clave,nombre2:clave2"), nunca en el código. TEAM_LOGINS_EXTRA suma cuentas sin tocar las de TEAM_LOGINS.
 // Tras 8 intentos fallidos, ese usuario queda bloqueado 15 minutos.
 function teamLogins(env) {
   const out = new Map();
-  for (const pair of String(env.TEAM_LOGINS || '').split(',')) {
+  for (const pair of [env.TEAM_LOGINS, env.TEAM_LOGINS_EXTRA].filter(Boolean).join(',').split(',')) {
     const i = pair.indexOf(':');
     if (i > 0) out.set(pair.slice(0, i).trim().toLowerCase(), pair.slice(i + 1).trim());
   }
