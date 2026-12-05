@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -8,38 +11,39 @@
 <style>
 :root {
   color-scheme: light;
-  --bg: #f4f3ef; --surface: #fcfcfb; --surface-2: #f0efec; --line: #e3e1db; --line-strong: #cfcdc5;
-  --text: #1b1b1a; --text-2: #52514e; --muted: #7b7a74;
-  --accent: #e2602b; --accent-ink: #fff; --accent-soft: #fdeee6;
-  --grid: #ebe9e3;
-  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --bg: #f7f1e6; --surface: #fffaf0; --surface-2: #f1e9db; --line: #e6dccb; --line-strong: #d4c8b4;
+  --text: #1b1916; --text-2: #4d463d; --muted: #7d7365;
+  --accent: #c9631d; --accent-ink: #fff8ea; --accent-soft: #fbe8d6;
+  --grid: #ece3d3;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s3-soft: #8fd6b9;
   --st-new: #2a78d6; --st-reviewed: #6250d6; --st-planned: #eda100; --st-in_progress: #eb6834; --st-fixed: #1baf7a; --st-wontfix: #9a9890;
-  --seq-0: #f0efec; --seq-1: #cde2fb; --seq-2: #9ec5f4; --seq-3: #6da7ec; --seq-4: #3987e5; --seq-5: #256abf; --seq-6: #184f95;
+  --seq-0: #f1e9db; --seq-1: #cde2fb; --seq-2: #9ec5f4; --seq-3: #6da7ec; --seq-4: #3987e5; --seq-5: #256abf; --seq-6: #184f95;
   --shadow: 0 1px 2px rgba(20, 20, 18, .05), 0 4px 16px rgba(20, 20, 18, .04);
-  --radius: 14px;
+  --radius: 10px;
+  --display: "Baloo 2", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #121211; --surface: #1a1a19; --surface-2: #232321; --line: #2c2c2a; --line-strong: #3b3b38;
-    --text: #f0efec; --text-2: #c3c2b7; --muted: #8f8e87;
-    --accent: #eb6834; --accent-ink: #1a0d02; --accent-soft: #2e1a10;
-    --grid: #262624;
-    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+    --bg: #1b1916; --surface: #23201c; --surface-2: #2c2924; --line: #363129; --line-strong: #4a443b;
+    --text: #fff8ea; --text-2: #cdc4b6; --muted: #9c9385;
+    --accent: #ef8a3c; --accent-ink: #1b1916; --accent-soft: #35261a;
+    --grid: #2c2924;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s3-soft: #86cfb1;
     --st-new: #3987e5; --st-reviewed: #9085e9; --st-planned: #c98500; --st-in_progress: #d95926; --st-fixed: #199e70; --st-wontfix: #6f6e68;
-    --seq-0: #232321; --seq-1: #0d366b; --seq-2: #104281; --seq-3: #184f95; --seq-4: #256abf; --seq-5: #3987e5; --seq-6: #6da7ec;
+    --seq-0: #2c2924; --seq-1: #0d366b; --seq-2: #104281; --seq-3: #184f95; --seq-4: #256abf; --seq-5: #3987e5; --seq-6: #6da7ec;
     --shadow: none;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #121211; --surface: #1a1a19; --surface-2: #232321; --line: #2c2c2a; --line-strong: #3b3b38;
-  --text: #f0efec; --text-2: #c3c2b7; --muted: #8f8e87;
-  --accent: #eb6834; --accent-ink: #1a0d02; --accent-soft: #2e1a10;
-  --grid: #262624;
-  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+  --bg: #1b1916; --surface: #23201c; --surface-2: #2c2924; --line: #363129; --line-strong: #4a443b;
+  --text: #fff8ea; --text-2: #cdc4b6; --muted: #9c9385;
+  --accent: #ef8a3c; --accent-ink: #1b1916; --accent-soft: #35261a;
+  --grid: #2c2924;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s3-soft: #86cfb1;
   --st-new: #3987e5; --st-reviewed: #9085e9; --st-planned: #c98500; --st-in_progress: #d95926; --st-fixed: #199e70; --st-wontfix: #6f6e68;
-  --seq-0: #232321; --seq-1: #0d366b; --seq-2: #104281; --seq-3: #184f95; --seq-4: #256abf; --seq-5: #3987e5; --seq-6: #6da7ec;
+  --seq-0: #2c2924; --seq-1: #0d366b; --seq-2: #104281; --seq-3: #184f95; --seq-4: #256abf; --seq-5: #3987e5; --seq-6: #6da7ec;
   --shadow: none;
 }
 * { box-sizing: border-box; }
@@ -48,17 +52,29 @@ html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: var(--s1); }
-h1, h2, h3 { margin: 0; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; }
+.card-h h2 { line-height: 1.2; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
 
 /* Header */
 .top { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.ptbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.ptbar-in { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; padding: 12px 20px; max-width: 1400px; margin: 0 auto; }
+.ptbar .pt-k { font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.ptbar .pt-n { font-family: var(--display); font-size: 26px; font-weight: 800; line-height: 1.1; }
+.ptbar .pt-s { color: var(--text-2); font-size: 13.5px; }
+.ptbar .pt-tag { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; background: var(--s3); color: #fff; }
+.ptbar .pt-tag.old { background: var(--s4); color: #1a1100; }
+.ptbar .pt-tag.all { background: var(--surface-2); color: var(--text-2); }
+.ptbar .spacer { flex: 1; }
+@media (max-width: 700px) { .ptbar-in { padding: 10px 16px; } .ptbar .pt-n { font-size: 17px; } }
 .top-in { display: flex; align-items: center; gap: 14px; padding: 10px 20px; max-width: 1400px; margin: 0 auto; }
-.brand { font-weight: 800; font-size: 16px; letter-spacing: .2px; white-space: nowrap; }
-.brand b { color: var(--accent); }
-.seg { display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 3px; }
-.seg button { border: 0; background: none; padding: 5px 14px; border-radius: 8px; color: var(--text-2); font-weight: 500; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: .2px; white-space: nowrap; }
+.brand b { color: var(--text); }
+.brand span { color: var(--text-2); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding-left: 10px; margin-left: 8px; border-left: 1px solid var(--line); }
+.seg { display: inline-flex; background: var(--surface-2); border-radius: 8px; padding: 3px; }
+.seg button { border: 0; background: none; padding: 5px 14px; border-radius: 6px; color: var(--text-2); font-weight: 600; }
 .seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .spacer { flex: 1; }
 .synced { font-size: 12px; color: var(--muted); white-space: nowrap; }
@@ -75,8 +91,8 @@ h1, h2, h3 { margin: 0; }
 .select { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; }
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
 .tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.tile .label { font-size: 13px; color: var(--text-2); }
-.tile .value { font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -.5px; }
+.tile .label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
+.tile .value { font-family: var(--display); font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: -.5px; }
 .tile .value.text { font-size: 16px; line-height: 1.35; letter-spacing: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tile .sub { font-size: 12px; color: var(--muted); }
 .tile .go { margin-top: auto; padding-top: 8px; }
@@ -85,8 +101,8 @@ h1, h2, h3 { margin: 0; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); min-width: 0; margin-bottom: 12px; }
 .cards .card { margin-bottom: 0; }
 .card.full { grid-column: 1 / -1; }
-.card-h { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-.card-h h2 { font-size: 15px; font-weight: 650; }
+.card-h { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.card-h h2 { font-size: 18px; font-weight: 700; }
 .card-h .spacer { flex: 1; }
 .list-simple { display: flex; flex-direction: column; }
 .li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); cursor: pointer; align-items: center; }
@@ -107,6 +123,94 @@ h1, h2, h3 { margin: 0; }
 .themes-foot { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
 .catchup { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 20px; background: var(--accent-soft); border-bottom: 1px solid var(--line); font-size: 13.5px; }
 @media (max-width: 900px) { .themes { grid-template-columns: 1fr; } }
+.theme.pt { grid-template-columns: minmax(0, 1fr) 56px 30px; }
+.theme.pt .tnw { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.theme.pt .tbadge { align-self: flex-start; }
+.tbadge { display: inline-block; font-size: 11px; font-weight: 600; line-height: 1.5; padding: 0 7px; border-radius: 999px; white-space: nowrap; background: var(--surface-2); color: var(--text-2); }
+.tbadge.new { background: color-mix(in srgb, var(--s1) 16%, transparent); color: var(--s1); }
+.tbadge.rep { background: color-mix(in srgb, var(--s4) 20%, transparent); color: var(--text); }
+.tbadge.tune { background: color-mix(in srgb, var(--s3) 14%, transparent); color: var(--text-2); }
+.tbadge.bad { background: color-mix(in srgb, var(--s2) 18%, transparent); color: var(--s2); }
+.tbadge.wip { background: color-mix(in srgb, var(--s1) 18%, transparent); color: var(--s1); }
+.tbadge.good { background: color-mix(in srgb, var(--s3) 18%, transparent); color: var(--s3); }
+.card.listen { border: 2px solid color-mix(in srgb, var(--s3) 45%, var(--line)); }
+.dgrid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; align-items: center; }
+.dbig { display: grid; place-items: center; }
+.donut path { cursor: pointer; } .donut path:hover { opacity: .85; }
+.donut .dc { font-weight: 800; fill: var(--text); } .donut .ds { fill: var(--muted); }
+.dside { display: flex; flex-direction: column; gap: 10px; }
+.dleg { display: flex; gap: 10px; align-items: flex-start; }
+.dleg i { width: 14px; height: 14px; border-radius: 4px; margin-top: 6px; flex: none; }
+.dleg b { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.dleg span { color: var(--text-2); font-size: 14px; }
+.dleg small { display: block; color: var(--muted); font-size: 12px; }
+.dminis-h { font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-top: 6px; }
+.dminis { display: flex; flex-wrap: wrap; gap: 12px; }
+.dmini { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: var(--text-2); }
+@media (max-width: 700px) { .dgrid { grid-template-columns: 1fr; } }
+.shead h2 { font-size: 20px; font-weight: 750; line-height: 1.25; margin: 0 0 6px; }
+.shead p { margin: 0 0 16px; color: var(--text-2); font-size: 14px; max-width: 900px; }
+.story { display: flex; flex-direction: column; }
+.srow { display: grid; grid-template-columns: minmax(120px, 230px) minmax(0, 1fr) 230px; gap: 12px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.srow:hover .sname { color: var(--accent); }
+.saxis, .smonths { border-top: 0; cursor: default; padding: 0; }
+.saxis .strack { height: 18px; } .smonths .strack { height: 16px; }
+.sname { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.strack { position: relative; display: flex; gap: 2px; height: 16px; align-items: center; }
+.strack i { flex: 1; height: 12px; border-radius: 2px; display: block; }
+.strack i.z { background: var(--surface-2); opacity: 1; }
+.sfade { position: absolute; top: -6px; bottom: -6px; right: 0; background: color-mix(in srgb, var(--s3) 10%, transparent); border-left: 2px solid var(--s3); pointer-events: none; }
+.smark { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; border-radius: 50%; background: var(--s3); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--surface); }
+.smark.sback { background: var(--s2); }
+.sup { position: absolute; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: var(--s3); white-space: nowrap; bottom: 0; }
+.smonths span span, .smonths .strack span { position: absolute; font-size: 11px; color: var(--muted); }
+.sstate { text-align: right; }
+@media (max-width: 800px) { .srow { grid-template-columns: 110px minmax(0, 1fr); } .sstate { display: none; } }
+.lstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.lstats div { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.lstats b { font-size: 24px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.lstats span { font-size: 12.5px; color: var(--text-2); }
+.lrows { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.lrow { display: grid; grid-template-columns: 92px minmax(0, 1fr) 70px; gap: 10px; align-items: center; cursor: pointer; padding: 3px 0; }
+.lrow:hover .lname { color: var(--accent); }
+.lname { font-weight: 600; font-size: 13px; display: flex; flex-direction: column; line-height: 1.2; }
+.lname small { font-weight: 400; color: var(--muted); font-size: 11.5px; }
+.ltrack { display: flex; gap: 2px; height: 14px; }
+.lseg { display: block; height: 100%; min-width: 3px; }
+.lseg:first-child { border-radius: 0; }
+.lseg:last-child { border-radius: 0 4px 4px 0; }
+.lnum { text-align: right; font-weight: 650; font-size: 13px; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .lstats { grid-template-columns: 1fr; } .lrow { grid-template-columns: 70px minmax(0, 1fr) 56px; } }
+.ptdots { display: inline-flex; gap: 3px; align-items: center; }
+.ptdots i { width: 10px; height: 10px; border-radius: 2px; background: var(--s1); display: inline-block; }
+.tlist { display: flex; flex-direction: column; }
+.trow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 8px 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.trow .link-btn.plain.tname { font-weight: 600; text-align: left; }
+.trow .tstat { max-width: 170px; }
+.tedit summary { cursor: pointer; font-size: 13px; color: var(--muted); list-style: none; }
+.tedit summary::-webkit-details-marker { display: none; }
+.tedit[open] { grid-column: 1 / -1; }
+.tedit-in { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.tedit-in label { display: flex; flex-direction: column; gap: 4px; }
+.input { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; color: inherit; font: inherit; }
+.upform { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.upform textarea, .upform > div { grid-column: 1 / -1; }
+.uplist { margin: 6px 0 0; padding-left: 18px; color: var(--text-2); }
+.small-seg button { font-size: 13px; }
+@media (max-width: 700px) { .trow { grid-template-columns: minmax(0, 1fr) auto; } .trow .ptdots { display: none; } .upform { grid-template-columns: 1fr; } }
+.hico { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: var(--ic); background: color-mix(in srgb, var(--ic) 16%, transparent); margin-right: 2px; }
+.small-sel { font-size: 12.5px; padding: 2px 6px; max-width: 180px; }
+.why { font-size: 12.5px; color: var(--text-2); margin: 4px 0 2px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.why .link-btn { font-size: 12px; }
+.tchip { display: inline-flex; align-items: center; gap: 2px; }
+.tchip .x { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0 4px; font-size: 14px; }
+.tchip .x:hover { color: var(--text); }
+.dtabs button { font-size: 13px; padding: 4px 12px; }
+.lovecard { border-color: color-mix(in srgb, var(--s3) 35%, var(--line)); }
+.lovechips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.lovechip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; border: 1px solid color-mix(in srgb, var(--s3) 40%, var(--line)); background: color-mix(in srgb, var(--s3) 10%, var(--surface)); border-radius: 999px; font-size: 14.5px; cursor: pointer; }
+.lovechip b { font-family: var(--display); font-size: 13px; background: var(--s3); color: #fff; border-radius: 999px; padding: 0 8px; }
+.lovechip:hover { border-color: var(--s3); }
 .likes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .like { margin: 0; background: var(--surface-2); border-radius: 10px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
 .like:hover { outline: 1px solid var(--line-strong); }
@@ -208,7 +312,7 @@ textarea { min-height: 76px; resize: vertical; }
 .sim { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; margin-top: 6px; }
 .sim .x { flex: 1; min-width: 0; cursor: pointer; }
 .sim .x div:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 5px 10px; font-size: 13px; white-space: nowrap; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 5px 10px; font-size: 13px; white-space: nowrap; }
 .btn:hover { border-color: var(--line-strong); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
 .comment { padding: 8px 0; border-top: 1px solid var(--line); }
@@ -250,12 +354,35 @@ textarea { min-height: 76px; resize: vertical; }
 /* Calmer layout: hero, welcome, collapsible sections */
 .topbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 13px; color: var(--muted); }
 .hero { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 26px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-bottom: 16px; }
-.hero h1 { font-size: 26px; font-weight: 750; letter-spacing: -.3px; line-height: 1.2; }
+.toprow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 12px; margin-bottom: 12px; align-items: stretch; }
+.toprow > .card, .toprow > .hero { margin: 0; }
+.ptcard { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 0; padding: 22px 24px; }
+.ptcard .pt-kick { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--s3); }
+.ptcard h1 { font-size: 28px; margin-top: 4px; }
+.pt-big { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; }
+.pt-big b { font-family: var(--display); font-size: 64px; font-weight: 800; line-height: .9; font-variant-numeric: tabular-nums; }
+.pt-big span { color: var(--text-2); font-size: 15px; }
+.pt-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.pt-stats div { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; }
+.pt-stats b { font-family: var(--display); font-size: 22px; font-weight: 800; line-height: 1.1; }
+.pt-stats span { font-size: 12.5px; color: var(--text-2); line-height: 1.3; }
+.hero.ptcard p { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); }
+.pt-actions { display: flex; flex-wrap: nowrap; gap: 10px; margin-top: auto; padding-top: 18px; }
+.btn-go { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 0 18px 0 22px; background: var(--text); color: var(--bg); border: 2px solid var(--text); border-radius: 6px; font-family: var(--display); font-weight: 800; font-size: 19px; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.btn-go:hover { background: color-mix(in srgb, var(--text) 88%, var(--accent)); }
+.btn-go:hover svg { transform: translateX(3px); }
+.btn-go svg { transition: transform .15s ease; }
+.pt-actions .btn-lg.ghost { flex: none; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; padding: 0 14px; border-color: var(--line-strong); }
+.pt-actions .btn-lg.ghost svg { width: 16px; height: 16px; }
+.toprow .dgrid { grid-template-columns: 220px minmax(0, 1fr); gap: 20px; }
+@media (max-width: 980px) { .toprow { grid-template-columns: 1fr; } }
+.hero h1 { font-size: 30px; font-weight: 800; line-height: 1.1; }
 .hero p { margin: 6px 0 0; color: var(--text-2); font-size: 15px; }
-.btn-lg { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 11px; padding: 12px 20px; font-weight: 650; font-size: 15px; white-space: nowrap; }
+.btn-lg { background: var(--text); color: var(--bg); border: 2px solid var(--text); border-radius: 6px; padding: 11px 22px; font-family: var(--display); font-weight: 800; font-size: 17px; line-height: 1.2; white-space: nowrap; }
 .btn-lg:hover { filter: brightness(1.05); }
-.btn-lg.ghost { background: var(--surface-2); color: var(--text); }
-.welcome { display: flex; gap: 16px; align-items: flex-start; background: var(--accent-soft); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px; }
+.btn-lg.ghost { background: transparent; color: var(--text); }
+.welcome { display: flex; gap: 16px; align-items: flex-start; background: var(--surface-2); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px; }
+.dwait { font-size: 17px; margin: 4px 0 8px; }
 .welcome ol { margin: 6px 0 0; padding-left: 20px; color: var(--text-2); }
 .welcome li { margin: 3px 0; }
 .tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -357,6 +484,7 @@ details.sec[open] > summary { color: var(--text); }
   <img class="avatar" id="avatar" alt="">
   <a href="/auth/logout" class="signout">Sign out</a>
 </div></header>
+<div id="ptbar"></div>
 <main id="app"></main>
 <div class="bulk" id="bulk"></div>
 <div class="tip" id="tip"></div>
@@ -434,17 +562,17 @@ const unread = (it) => it.team_count > 0 && (!seen[it.id] || seen[it.id] < it.te
 const TALK_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>';
 const DL_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
 const state = {
-  mode: 'simple', tab: 'inbox', q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', sort: 'new', dups: false,
-  sel: null, checked: new Set(), sBuild: '', iBuild: '', iSrc: '',
+  mode: 'simple', tab: 'all', q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', fix: '', sort: 'new', dups: false,
+  sel: null, checked: new Set(), sBuild: '', iBuild: '', iSrc: '', pt: 'latest', tView: 'pending',
   welcomed: false, fOpen: false, moreOpen: false, open: {},
 };
 try { Object.assign(state, JSON.parse(localStorage.getItem('fb_state') || '{}')); } catch {}
-state.checked = new Set(); state.sel = null;
+state.checked = new Set(); state.sel = null; state.sBuild = '';
 if (state.tab === 'top') { state.tab = 'all'; state.sort = 'asked'; }
 function persist() {
   try {
-    const { mode, tab, src, status, cat, build, sys, played, sort, dups, sBuild, iBuild, iSrc, welcomed, fOpen, moreOpen, open } = state;
-    localStorage.setItem('fb_state', JSON.stringify({ mode, tab, src, status, cat, build, sys, played, sort, dups, sBuild, iBuild, iSrc, welcomed, fOpen, moreOpen, open }));
+    const { mode, tab, src, status, cat, build, sys, played, fix, sort, dups, iBuild, iSrc, welcomed, fOpen, moreOpen, open, pt, tView } = state;
+    localStorage.setItem('fb_state', JSON.stringify({ mode, tab, src, status, cat, build, sys, played, fix, sort, dups, iBuild, iSrc, welcomed, fOpen, moreOpen, open, pt, tView }));
   } catch {}
 }
 
@@ -587,8 +715,8 @@ function columnChart(el, days, series, { height = 200, onPick } = {}) {
   svg.addEventListener('mouseleave', () => { hideTip(); xh.style.display = 'none'; });
   if (onPick) svg.addEventListener('click', (e) => { const r = e.target.closest('[data-i]'); if (r) onPick(days[+r.dataset.i]); });
 }
-function lastDays(list, n) {
-  const out = []; const today = new Date(); today.setHours(12, 0, 0, 0);
+function lastDays(list, n, end) {
+  const out = []; const today = end ? new Date(end) : new Date(); today.setHours(12, 0, 0, 0);
   for (let i = n - 1; i >= 0; i--) out.push({ key: dayKey(today - i * DAY), values: {} });
   const idx = new Map(out.map((d, i) => [d.key, i]));
   return { days: out, add(it, k) { const i = idx.get(dayKey(it.created_at)); if (i !== undefined) out[i].values[k] = (out[i].values[k] || 0) + 1; } };
@@ -606,15 +734,18 @@ function stackBar(parts, attr) {
 // ---------- Filtering ----------
 function filtered({ tab = state.tab } = {}) {
   const q = state.q.trim().toLowerCase();
+  const sel = ptSel();
   const list = items.filter((it) => {
     if (tab === 'inbox') { if (it.status !== 'new' || it.duplicate_of) return false; }
     else if (!state.dups && it.duplicate_of) return false;
+    if (!inPt(it, sel)) return false;
     if (state.src && it.source !== state.src) return false;
     if (state.status && tab !== 'inbox' && it.status !== state.status) return false;
     if (state.cat && catOf(it) !== state.cat) return false;
     if (state.cat !== 'spam' && isSpam(it)) return false;
     if (state.build && buildOf(it) !== state.build) return false;
     if (state.played && playedGroup(it) !== state.played) return false;
+    if (state.fix) { const f = fixOf(it); if (state.fix === 'open' ? f && f.kind !== 'back' : state.fix === 'fixed' ? !f || f.kind === 'back' : f?.kind !== 'back') return false; }
     if (state.ids && !state.ids.has(it.id)) return false;
     if (state.voice) {
       const v = (it.voice || {})[state.voice] || [];
@@ -639,7 +770,7 @@ function filtered({ tab = state.tab } = {}) {
   return list.sort(sorts[state.sort] || sorts.new);
 }
 function goAdvanced(tab, filters = {}) {
-  Object.assign(state, { mode: 'advanced', tab, q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', ids: null, idsLabel: '' }, filters);
+  Object.assign(state, { mode: 'advanced', tab, q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', fix: '', ids: null, idsLabel: '', topicId: null }, filters);
   render();
 }
 
@@ -648,14 +779,25 @@ function render() {
   persist();
   document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === state.mode));
   hideTip();
+  renderPtBar();
   if (state.mode === 'simple') renderSimple(); else renderAdvanced();
 }
 
 // ---------- Simple mode ----------
 function renderSimple() {
-  const vb = state.sBuild;
-  const pool = real(items.filter((i) => !vb || buildOf(i) === vb));
-  const spamN = items.filter((i) => isSpam(i) && !i.duplicate_of && (!vb || buildOf(i) === vb)).length;
+  const sel = ptSel();
+  const pool = real(items.filter((i) => inPt(i, sel)));
+  const spamN = items.filter((i) => isSpam(i) && !i.duplicate_of && inPt(i, sel)).length;
+  const selIdx = PT.playtests.findIndex((p) => p.id === sel);
+  const prevPt = selIdx > 0 ? PT.playtests[selIdx - 1] : null;
+  const ptPool = sel ? pool : [];
+  const ptFixedN = ptPool.filter((it) => !it.duplicate_of && (itemTopicIds.get(it.id) || []).length && itemState(it) !== 'open').length;
+  const ptLoved = ptPool.filter((it) => it.liked).length;
+  const ptTopicList = sel ? liveTopics().filter((t) => t.kind !== 'praise' && t.status !== 'wontfix' && tCount(t, sel) >= MIN_SEEN) : [];
+  const ptTopicsN = ptTopicList.length, ptTopicsFixed = ptTopicList.filter((t) => t.status === 'fixed').length;
+  const prevN = prevPt ? real(items.filter((i) => ptOf(i) === prevPt.id)).length : 0;
+  const backN = sel ? liveTopics().filter((t) => isBack(t, sel)).length : liveTopics().filter((t) => isBack(t)).length;
+  const pendN = pendingTopics().length;
   const canon = pool.filter((i) => !i.duplicate_of);
   const now = Date.now();
   const thisWeek = pool.filter((i) => now - new Date(i.created_at) < 7 * DAY).length;
@@ -666,7 +808,7 @@ function renderSimple() {
   const delta = thisWeek - lastWeek;
   const deltaTxt = lastWeek ? `${delta >= 0 ? '+' : '−'}${fmt(Math.abs(delta))} vs last week` : 'first week of data';
 
-  const cats = Object.keys(CAT).map((k) => ({ key: k, label: CAT[k], value: canon.filter((i) => catOf(i) === k && now - new Date(i.created_at) < 30 * DAY).length }))
+  const cats = Object.keys(CAT).map((k) => ({ key: k, label: CAT[k], value: canon.filter((i) => catOf(i) === k && (sel || now - new Date(i.created_at) < 30 * DAY)).length }))
     .filter((r) => r.value).sort((a, b) => b.value - a.value);
   const statusParts = STATUSES.map((s) => ({ key: s, label: STATUS[s], value: canon.filter((i) => i.status === s).length, color: `var(--st-${s})` }));
   const likedAll = pool.filter((i) => i.liked).sort((a, b) => b.created_at.localeCompare(a.created_at));
@@ -676,11 +818,11 @@ function renderSimple() {
     const r = { k, love: 0, pain: 0, want: 0 };
     for (const i of surveys) for (const v of ['love', 'pain', 'want']) if ((i.voice[v] || []).includes(k)) r[v]++;
     r.total = r.love + r.pain + r.want; return r;
-  }).filter((r) => r.total).sort((a, b) => b.pain + b.want - (a.pain + a.want) || b.total - a.total);
+  }).filter((r) => r.total).sort((a, b) => b.total - a.total || b.love - a.love);
   const vmax = Math.max(1, ...vrows.flatMap((r) => [r.love, r.pain, r.want]));
   const vcell = (r, v) => r[v] ? `<td><button class="vcell" data-voiceq="${v}|${r.k}" data-tip="${SYS[r.k]} · ${VOICE[v]}: ${r[v]}"><span class="vbar" style="width:${Math.max(8, (r[v] / vmax) * 100)}%;background:${VOICE_COLOR[v]}"></span><b>${fmt(r[v])}</b></button></td>` : '<td><span class="vzero">·</span></td>';
   const vrow = (r) => `<tr><th scope="row"><button class="link-btn plain" data-sysq="${r.k}">${SYS[r.k]}</button></th>${['love', 'pain', 'want'].map((v) => vcell(r, v)).join('')}</tr>`;
-  const voiceCard = `<div class="card voice-card"><div class="card-h"><h2>What players say about each part of the game</h2><span class="muted small">from ${fmt(surveys.length)} in-game surveys · click a number to read them</span></div>
+  const voiceCard = `<div class="card voice-card"><div class="card-h">${ico('pad', 'var(--st-reviewed)')}<h2>Each part of the game, in players’ words</h2><span class="muted small">from ${fmt(surveys.length)} in-game surveys · click a number to read them</span></div>
     ${vrows.length ? `<div class="scroll-x"><table class="vtable"><thead><tr><th></th>${['love', 'pain', 'want'].map((v) => `<th><button class="link-btn plain" data-voiceq="${v}|">${VOICE_ICON[v]} ${VOICE[v]}</button></th>`).join('')}</tr></thead>
       <tbody>${vrows.slice(0, 8).map(vrow).join('')}</tbody>${vrows.length > 8 ? `<tbody class="vmore" ${state.vMore ? '' : 'hidden'}>${vrows.slice(8).map(vrow).join('')}</tbody>` : ''}</table></div>
       ${vrows.length > 8 ? `<button class="link-btn" id="vMore">${state.vMore ? 'Show less' : `Show all ${vrows.length} parts`}</button>` : ''}`
@@ -688,47 +830,51 @@ function renderSimple() {
 
   const unreadN = canon.filter(unread).length;
   const talkN = canon.filter((i) => i.team_count).length;
-  const qrow = (it) => `<div class="li" data-open="${it.id}"><div style="min-width:0"><div class="li-t">${esc(headline(it))}</div><div class="li-s">${CAT_ONE[catOf(it)]}${it.build ? ' · v' + esc(it.build) : ''} · ${STATUS[it.status]}</div></div>${asked(it) > 1 ? `<span class="count" title="People who asked for this">×${asked(it)}</span>` : it.reactions ? `<span class="li-s">${fmt(it.reactions)} reactions</span>` : ''}</div>`;
+  const qrow = (it) => `<div class="li" data-open="${it.id}"><div style="min-width:0"><div class="li-t">${esc(headline(it))}</div><div class="li-s">${CAT_ONE[catOf(it)]}${it.build ? ' · v' + esc(it.build) : ''}</div></div>${asked(it) > 1 ? `<span class="count" title="People who asked for this">×${asked(it)}</span>` : it.reactions ? `<span class="li-s">${fmt(it.reactions)} reactions</span>` : ''}</div>`;
+
+  const lovedHere = (sel ? pool : likedAll).filter((i) => i.liked).sort((a, b) => b.created_at.localeCompare(a.created_at));
+  const praise = liveTopics().filter((t) => t.kind === 'praise' && tCount(t, sel) >= MIN_SEEN).sort((a, b) => tCount(b, sel) - tCount(a, sel)).slice(0, 6);
+  const loveCard = praise.length || lovedHere.length ? `<div class="card lovecard"><div class="card-h">${ico('heart', 'var(--s2)')}<h2>What players love</h2><span class="muted small">${sel ? 'in this playtest' : 'lately'} · in their own words</span><div class="spacer"></div>${lovedHere.length > 3 ? `<button class="link-btn" data-go="liked">Read all ${fmt(lovedHere.length)}</button>` : ''}</div>
+    ${praise.length ? `<div class="lovechips">${praise.map((t) => `<button class="lovechip" data-topic="${t.id}"><span>${esc(t.name)}</span><b>${fmt(tCount(t, sel))}</b></button>`).join('')}</div>` : ''}
+    ${lovedHere.length ? `<div class="likes">${lovedHere.slice(0, 3).map((it) => `<figure class="like" data-open="${it.id}"><blockquote>“${esc(it.liked)}”</blockquote><figcaption>${it.build ? 'v' + esc(it.build) + ' · ' : ''}${ago(it.created_at)}</figcaption></figure>`).join('')}</div>` : ''}</div>` : '';
 
   $('#app').innerHTML = `<div class="page">
-    ${state.welcomed ? '' : `<div class="welcome"><div style="flex:1"><b>Welcome 👋 Here's how this page works</b><ol>
-      <li><b>This page</b> is the big picture. Click anything to see the feedback behind it.</li>
-      <li><b>Start reviewing</b> shows new feedback one at a time. Pick a status and the next one opens.</li>
-      <li><b>Advanced</b> (top left) has every feedback with filters, the weekly review and more charts.</li></ol></div>
-      <button class="btn" id="dismissWelcome">Got it</button></div>`}
-    <div class="topbar-row"><span>Showing</span>
-      <select class="select" id="sBuild" aria-label="Game version"><option value="">All versions</option>${builds().map((b) => `<option value="${esc(b)}" ${vb === b ? 'selected' : ''}>${esc(b === NO_VERSION ? b : 'Version ' + b)}</option>`).join('')}</select>
+    <div class="topbar-row">
+      ${inbox ? `<button class="link-btn" data-go="inbox">${fmt(inbox)} to review →</button>` : '<span class="muted small">All reviewed 🙌</span>'}
+      ${openBugs ? `<button class="link-btn muted-link" data-go="bugs">${fmt(openBugs)} open bugs</button>` : ''}
       <div class="spacer"></div>
       ${spamN ? `<button class="link-btn muted-link" data-go="spam" title="Nonsense answers are hidden from the inbox and charts">${fmt(spamN)} hidden as spam</button>` : ''}
-      <button class="icon-btn dl" id="exportSimple" title="Download every feedback as an Excel file (also opens in Google Sheets)">${DL_ICON}<span>Download sheet</span></button></div>
-    <section class="hero">
-      <div style="flex:1;min-width:220px">
-        <h1>${fmt(thisWeek)} feedback this week</h1>
-        <p>${lastWeek ? `${deltaTxt}. ` : ''}${fmt(pool.length)} in total${openBugs ? ` · ${fmt(openBugs)} ${openBugs === 1 ? 'bug' : 'bugs'} still open` : ''}.</p>
+</div>
+    <div class="toprow">
+    <section class="hero ptcard">
+      <span class="pt-kick">${sel ? (ptById(sel)?.live ? 'Happening now' : sel === ptLatest() ? 'Latest playtest' : 'Older playtest') : 'This week'}</span>
+      <h1>${sel ? esc(ptName(sel)) : 'Feedback this week'}</h1>
+      <div class="pt-big"><b>${fmt(sel ? pool.length : thisWeek)}</b><span>player messages${sel && ptById(sel)?.build ? ` · mostly v${esc(ptById(sel).build)}` : ''}</span></div>
+      <div class="pt-stats">
+        ${sel ? `<div><b>${fmt(ptTopicsN)}</b><span>topics they brought up</span></div><div><b>${fmt(ptTopicsFixed)}</b><span>of those already fixed</span></div><div><b>${fmt(ptLoved)}</b><span>told us what they loved</span></div>`
+        : `<div><b>${fmt(pool.length)}</b><span>in total</span></div>${lastWeek ? `<div><b>${delta >= 0 ? '+' : '−'}${fmt(Math.abs(delta))}</b><span>vs last week</span></div>` : ''}`}
       </div>
-      <button class="btn-lg" data-go="week">Read this week’s feedback →</button>
+      <p>${sel ? `The AI groups what players said into topics. A topic turns green when one of our updates fixes it.` : ''}</p>
+      <div class="pt-actions">
+        <button class="btn-go" data-go="week"><span>Read ${sel ? 'this playtest' : 'this week'}</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn-lg ghost" id="exportSimple" title="Download this feedback as an Excel file (also opens in Google Sheets)">${DL_ICON}<span class="dl-t">Sheet</span></button>
+      </div>
     </section>
-    <div class="tiles three">
-      <div class="tile" data-go="inbox"><span class="label">Not reviewed yet</span><span class="value">${fmt(inbox)}</span><span class="sub">${inbox ? 'new feedback nobody marked' : 'all caught up 🙌'}</span>
-        <span class="go"><button class="link-btn" data-go="inbox">Start reviewing →</button></span></div>
-      <div class="tile" data-go="bugs"><span class="label">Open bugs</span><span class="value">${fmt(openBugs)}</span><span class="sub">not fixed yet</span>
-        <span class="go"><button class="link-btn" data-go="bugs">See bugs →</button></span></div>
-      <div class="tile" data-go="talk"><span class="label">Team chats</span><span class="value">${fmt(talkN)}</span><span class="sub">${unreadN ? `<span class="trend-up">${fmt(unreadN)} with new comments</span>` : 'nothing new'}</span>
-        <span class="go"><button class="link-btn" data-go="talk">See conversations →</button></span></div>
+    ${donutCard(sel)}
     </div>
-    ${themesCard()}
+    ${loveCard}
+    ${PT.playtests.length ? ptTopicsCard(sel) : themesCard()}
+    ${pendingCard(sel)}
     ${voiceCard}
     <div class="cards">
-      <div class="card"><div class="card-h"><h2>Most reactions on Discord</h2><span class="muted small">still open</span><div class="spacer"></div><button class="link-btn" data-go="top">See all</button></div>
+      <div class="card"><div class="card-h">${ico('thumb', '#7983f5')}<h2>Most liked on Discord</h2><span class="muted small">posts with the most reactions</span><div class="spacer"></div><button class="link-btn" data-go="top">See all</button></div>
         <div class="list-simple">${top.slice(0, 5).map(qrow).join('') || '<div class="empty">Nothing open.</div>'}</div></div>
-      <div class="card"><div class="card-h"><h2>What players talk about</h2><span class="muted small">last 30 days</span></div>
+      <div class="card"><div class="card-h">${ico('bars', 'var(--s1)')}<h2>Which parts of the game they talk about</h2><span class="muted small">${sel ? 'in this playtest' : 'last 30 days'}</span></div>
         ${cats.length ? hbars(cats.slice(0, 6), { attr: 'data-cat' }) : '<div class="empty">No feedback in the last 30 days.</div>'}</div>
-      <div class="card"><div class="card-h"><h2>Team discussions</h2><span class="muted small">latest comments</span><div class="spacer"></div><button class="link-btn" data-go="talk">See all</button></div>
-        <div class="list-simple" id="discussions"><div class="chat-empty">Loading…</div></div></div>
-      <div class="card"><div class="card-h"><h2>What players like</h2><span class="muted small">keep these in mind</span><div class="spacer"></div>${likedAll.length > 3 ? `<button class="link-btn" data-go="liked">See all ${fmt(likedAll.length)}</button>` : ''}</div>
-        ${likedAll.length ? `<div class="likes one">${likedAll.slice(0, 3).map((it) => `<figure class="like" data-open="${it.id}"><blockquote>“${esc(it.liked)}”</blockquote><figcaption>${it.build ? 'v' + esc(it.build) + ' · ' : ''}${ago(it.created_at)}</figcaption></figure>`).join('')}</div>` : '<div class="empty">Nothing yet. This fills in from the “What did you enjoy most?” answer.</div>'}</div>
     </div>
-    <details class="more" id="moreCharts" ${state.moreOpen ? 'open' : ''}><summary>More charts: feedback per day and progress</summary>
+    <details class="more" id="moreCharts" ${state.moreOpen ? 'open' : ''}><summary>More: team comments, feedback per day and progress</summary>
+      <div class="card"><div class="card-h"><h2>Team comments</h2><span class="muted small">${talkN ? `${fmt(talkN)} feedback with comments${unreadN ? ` · ${fmt(unreadN)} new` : ''}` : 'latest comments'}</span><div class="spacer"></div><button class="link-btn" data-go="talk">See all</button></div>
+        <div class="list-simple" id="discussions"><div class="chat-empty">Loading…</div></div></div>
       <div class="card"><div class="card-h"><h2>Feedback per day</h2><span class="muted small">last 30 days</span></div><div id="cDays"></div></div>
       <div class="card"><div class="card-h"><h2>Where we are</h2><span class="muted small">all feedback by status</span></div>${stackBar(statusParts, 'data-st')}</div>
     </details>
@@ -740,7 +886,17 @@ function renderSimple() {
 let drawDays = () => {};
 
 // ---------- This week's topics (la IA agrupa los últimos 7 días) ----------
-const THEME_KIND = { problem: ['Problems', 'var(--s2)'], request: ['Requests', 'var(--s1)'], praise: ['What they like', 'var(--s3)'] };
+const ICO = {
+  fix: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z',
+  heart: 'M12 20.5C5.5 16 3 12.6 3 9.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 9 2.4c0 3.2-2.5 6.6-9 11.1z',
+  chat: 'M4 5h16v11H9l-5 4z',
+  list: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  pad: 'M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.2 2L15 14H9l-1.8 2A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 10v4M5 12h4M16 11h.01M18 13h.01',
+  thumb: 'M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7',
+  bars: 'M5 20V11M12 20V5M19 20v-6',
+};
+const ico = (k, c) => `<span class="hico" style="--ic:${c}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="${ICO[k]}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+const THEME_KIND = { problem: ['To improve', 'var(--muted)'], request: ['Requests', 'var(--s1)'], praise: ['What they love', 'var(--s3)'] };
 function themesCard() {
   const t = themes && Array.isArray(themes.themes) ? themes : null;
   const foot = `<div class="themes-foot">${t ? `<span>The AI grouped ${fmt(t.total)} feedback from the last 7 days · updated ${ago(t.at)} · click a topic to read them</span>` : '<span>The AI groups the last 7 days twice a day.</span>'}<button class="link-btn" id="themesNow">Update now</button></div>`;
@@ -751,14 +907,317 @@ function themesCard() {
     return `<div><h3><i style="background:${THEME_KIND[k][1]}"></i>${THEME_KIND[k][0]}</h3>${rows.map((x) => `<button class="theme" data-theme="${t.themes.indexOf(x)}" title="${esc(x.name)}: ${x.items.length} feedback"><span class="tn">${esc(x.name)}</span><span class="tb" style="width:${Math.max(4, (x.items.length / max) * 100)}%;background:${THEME_KIND[k][1]}"></span><span class="tc">${fmt(x.items.length)}</span></button>`).join('') || '<div class="muted small" style="padding:7px 0;border-top:1px solid var(--line)">Nothing this week.</div>'}</div>`;
   };
   return `<div class="card themes-card"><div class="card-h"><h2>This week’s topics</h2><span class="muted small">what players brought up the most</span></div>
-    <div class="themes">${['problem', 'request', 'praise'].map(col).join('')}</div>${foot}</div>`;
+    <div class="themes">${['praise', 'problem', 'request'].map(col).join('')}</div>${foot}</div>`;
+}
+
+
+// ---------- Playtests (temas fijos por playtest, qué se repite y qué arreglaron los updates) ----------
+let PT = { playtests: [], topics: [], links: [], updates: [], working: null };
+let topicById = new Map(), itemTopicIds = new Map(), topicWhy = new Map();
+const ptOf = (it) => {
+  if (it._pt !== undefined) return it._pt;
+  let id = 'before';
+  for (const p of PT.playtests) { if (it.created_at >= p.start_at) id = p.id; else break; }
+  return (it._pt = id);
+};
+function rebuildPT() {
+  for (const it of items) { delete it._pt; delete it._fix; }
+  itemTopicIds = new Map(); topicWhy = new Map();
+  topicById = new Map(PT.topics.map((t) => [t.id, { ...t, items: [], byPt: new Map() }]));
+  for (const [iid, tid, why, src] of PT.links) {
+    const t = topicById.get(tid), it = byId.get(iid);
+    if (!t || !it || t.merged_into) continue;
+    topicWhy.set(iid + ':' + tid, { why: why || '', src: src || 'ai' });
+    t.items.push(iid); const p = ptOf(it); t.byPt.set(p, (t.byPt.get(p) || 0) + 1);
+    if (!itemTopicIds.has(iid)) itemTopicIds.set(iid, []);
+    itemTopicIds.get(iid).push(tid);
+  }
+  // Los duplicados heredan los temas del principal.
+  for (const it of items) if (it.duplicate_of && !itemTopicIds.has(it.id) && itemTopicIds.has(it.duplicate_of)) itemTopicIds.set(it.id, itemTopicIds.get(it.duplicate_of));
+  // Nombre con la versión principal del juego en ese playtest.
+  for (const p of PT.playtests) {
+    const cnt = {};
+    for (const it of items) if (it.source === 'game' && it.build && ptOf(it) === p.id) cnt[it.build] = (cnt[it.build] || 0) + 1;
+    p.build = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+    p.live = Date.now() < new Date(p.end_at);
+  }
+}
+const ptLatest = () => PT.playtests.at(-1)?.id || null;
+function ptSel() {
+  if (state.pt === 'all' || !PT.playtests.length) return null;
+  return PT.playtests.some((p) => p.id === state.pt) ? state.pt : ptLatest();
+}
+const ptById = (id) => PT.playtests.find((p) => p.id === id);
+const ptName = (id) => { const p = ptById(id); return p ? p.name : id === 'before' ? 'Before the playtests' : 'All playtests'; };
+const ptOptions = (sel) => `<option value="latest" ${state.pt === 'latest' || !state.pt ? 'selected' : ''}>Latest playtest${PT.playtests.length ? ' (' + esc(ptName(ptLatest())) + ')' : ''}</option>
+  ${[...PT.playtests].reverse().map((p) => `<option value="${p.id}" ${state.pt === p.id ? 'selected' : ''}>${esc(p.name)}${p.build ? ' · v' + esc(p.build) : ''}${p.live ? ' · now' : ''}</option>`).join('')}
+  <option value="all" ${state.pt === 'all' ? 'selected' : ''}>All playtests</option>`;
+const inPt = (it, sel) => sel == null || ptOf(it) === sel;
+const MIN_SEEN = 2; // un tema "salió" en un playtest si lo mencionan al menos 2 feedbacks
+const tCount = (t, pid) => (pid ? t.byPt.get(pid) || 0 : t.items.length);
+const fixedAfter = (t, pid) => t.status === 'fixed' && t.fixed_at ? t.items.filter((i) => { const it = byId.get(i); return it && it.created_at > t.fixed_at && (!pid || ptOf(it) === pid); }).length : 0;
+const isBack = (t, pid) => fixedAfter(t, pid) >= MIN_SEEN;
+const seenIn = (t) => PT.playtests.filter((p) => tCount(t, p.id) >= MIN_SEEN);
+function topicBadge(t, pid) {
+  if (t.status === 'fixed') return isBack(t, pid) ? ['tune', `Fixed${t.fixed_in ? ' in ' + t.fixed_in : ''} · fine-tuning`] : ['good', t.fixed_in ? `Fixed in ${t.fixed_in}` : 'Already in the game'];
+  if (t.status === 'wontfix') return ['muted', 'Not planned'];
+  if (t.status === 'progress') return ['wip', 'Working on it'];
+  const idx = pid ? PT.playtests.findIndex((p) => p.id === pid) : PT.playtests.length;
+  const before = PT.playtests.slice(0, Math.max(0, idx));
+  const earlier = before.filter((p) => tCount(t, p.id) >= MIN_SEEN);
+  if (!earlier.length) return pid ? ['new', 'New'] : ['muted', ''];
+  let streak = 0; for (let i = before.length - 1; i >= 0 && tCount(t, before[i].id) >= MIN_SEEN; i--) streak++;
+  if (!pid) return ['rep', `In ${earlier.length} playtests`];
+  return ['rep', streak === earlier.length ? `${streak + 1} playtests in a row` : `Also in ${earlier.length} earlier`];
+}
+const badgeHtml = (b) => (b[1] ? `<span class="tbadge ${b[0]}">${esc(b[1])}</span>` : '');
+// Cuadritos: uno por playtest, más oscuro cuanto más se mencionó.
+function ptDots(t) {
+  const max = Math.max(1, ...PT.playtests.map((p) => tCount(t, p.id)));
+  return `<span class="ptdots">${PT.playtests.map((p) => { const n = tCount(t, p.id); return `<i style="opacity:${n ? 0.25 + 0.75 * (n / max) : 0.08}" data-tip="${esc(p.name)}: ${n}"></i>`; }).join('')}</span>`;
+}
+const topicItemsIn = (t, pid) => t.items.filter((i) => { const it = byId.get(i); return it && (!pid || ptOf(it) === pid); });
+// Si un update ya arregló lo que dice este feedback: 'fixed' (lo mandaron antes del arreglo) o 'back' (lo mandaron después).
+function fixOf(it) {
+  if (it._fix !== undefined) return it._fix;
+  const ts = (itemTopicIds.get(it.id) || []).map((id) => topicById.get(id)).filter((t) => t && t.kind !== 'praise');
+  const fixed = ts.filter((t) => t.status === 'fixed' && t.fixed_at);
+  let r = null;
+  const before = fixed.filter((t) => it.created_at < t.fixed_at);
+  const after = fixed.filter((t) => it.created_at >= t.fixed_at);
+  if (after.length) r = { kind: 'back', t: after[0] };
+  else if (before.length) r = { kind: before.length === ts.length ? 'fixed' : 'part', t: before[0] };
+  return (it._fix = r);
+}
+const fixLabel = (f) => f.kind === 'back' ? `Sent after the fix${f.t.fixed_in ? ' in ' + f.t.fixed_in : ''}` : f.t.fixed_in ? `${f.kind === 'part' ? 'Partly fixed' : 'Fixed'} in ${f.t.fixed_in}` : `${f.kind === 'part' ? 'Partly' : 'Already'} in the game`;
+const workOf = (it) => (itemTopicIds.get(it.id) || []).map((id) => topicById.get(id)).find((t) => t && t.status === 'progress');
+const fixBadge = (it) => { const f = fixOf(it); if (!f) { const w = workOf(it); if (w) return `<span class="tbadge wip" title="${esc(w.name)}">🔧 We’re working on it</span>`;  const k = (itemTopicIds.get(it.id) || []).map((id) => topicById.get(id)).find((t) => t && t.kind !== 'praise' && (t.locked || t.status === 'wontfix')); if (k) return `<span class="tbadge" title="${esc(k.name)}">${k.status === 'wontfix' ? 'Not planned' : '📋 On our list'}</span>`; } return f ? `<span class="tbadge ${f.kind === 'back' ? 'tune' : 'good'}" title="${esc(f.t.name)}${f.t.fix_note ? ': ' + esc(f.t.fix_note) : ''}">${f.kind === 'back' ? '' : '✓ '}${esc(fixLabel(f))}</span>` : ''; };
+const FIXF = { fixed: 'Fixed by an update', back: 'Still happening after a fix', open: 'Not fixed yet' };
+const liveTopics = () => [...topicById.values()].filter((t) => !t.merged_into);
+
+function ptTopicsCard(sel) {
+  const w = PT.working;
+  const foot = `<div class="themes-foot"><span>${w ? `The AI is reading ${esc(ptName(w.playtest))}${w.of ? ` (${fmt(w.done)} of ${fmt(w.of)})` : ''}… ` : ''}Topics stay the same across playtests, so you can see what keeps coming back · click one to read it</span>
+    <button class="link-btn" id="ptNow">Update now</button><button class="link-btn" data-go="topics">All topics →</button></div>`;
+  const list = liveTopics().filter((t) => tCount(t, sel) >= MIN_SEEN);
+  if (!list.length) return `<div class="card themes-card"><div class="card-h">${ico('chat', 'var(--s1)')}<h2>What came up ${sel ? 'in this playtest' : 'across all playtests'}</h2></div><div class="empty">Not ready yet. The AI reads one playtest at a time in the background; topics show up here within the hour.</div>${foot}</div>`;
+  const max = Math.max(1, ...list.map((x) => tCount(x, sel)));
+  const col = (k) => {
+    const rows = list.filter((x) => x.kind === k).sort((a, b) => tCount(b, sel) - tCount(a, sel)).slice(0, 8);
+    return `<div><h3><i style="background:${THEME_KIND[k][1]}"></i>${THEME_KIND[k][0]}</h3>${rows.map((x) => `<button class="theme pt" data-topic="${x.id}" title="${esc(x.name)}: ${tCount(x, sel)} feedback"><span class="tnw"><span class="tn">${esc(x.name)}</span>${k === 'praise' ? '' : badgeHtml(topicBadge(x, sel))}</span><span class="tb" style="width:${Math.max(4, (tCount(x, sel) / max) * 100)}%;background:${THEME_KIND[k][1]}"></span><span class="tc">${fmt(tCount(x, sel))}</span></button>`).join('') || '<div class="muted small" style="padding:7px 0;border-top:1px solid var(--line)">Nothing here.</div>'}</div>`;
+  };
+  return `<div class="card themes-card"><div class="card-h">${ico('chat', 'var(--s1)')}<h2>What came up ${sel ? 'in this playtest' : 'across all playtests'}</h2><span class="muted small">grouped by topic · <span class="tbadge new">New</span> first time · <span class="tbadge rep">Repeated</span> came up before · <span class="tbadge tune">Fine-tuning after a fix</span></span></div>
+    <div class="themes">${['praise', 'problem', 'request'].map(col).join('')}</div>${foot}</div>`;
+}
+// Lo que salió en playtests anteriores y sigue sin resolverse.
+function pendingTopics() {
+  const last = ptLatest();
+  return liveTopics().filter((t) => t.kind !== 'praise' && (t.status === 'open' || t.status === 'progress' || isBack(t)) && seenIn(t).some((p) => p.id !== last))
+    .sort((a, b) => isBack(b) - isBack(a) || seenIn(b).length - seenIn(a).length || b.items.length - a.items.length);
+}
+function pendingCard(sel) {
+  const last = ptLatest();
+  // Con un playtest elegido: lo de ese playtest que sigue en la lista.
+  const list = sel ? liveTopics().filter((t) => t.kind !== 'praise' && tCount(t, sel) >= MIN_SEEN && (t.status === 'open' || t.status === 'progress' || isBack(t, sel))).sort((a, b) => tCount(b, sel) - tCount(a, sel)) : pendingTopics();
+  const row = (t) => { const s = seenIn(t); const inLast = tCount(t, last) >= MIN_SEEN; return `<div class="li" data-topic="${t.id}"><div style="min-width:0"><div class="li-t">${esc(t.name)}</div>
+    <div class="li-s">${isBack(t) ? `<span class="tbadge tune">Fixed${t.fixed_in ? ' in ' + esc(t.fixed_in) : ''} · fine-tuning</span> ` : ''}${s.length} ${s.length === 1 ? 'playtest' : 'playtests'} · ${inLast ? 'still coming up in the latest' : 'last seen in ' + esc(s.at(-1)?.name || '')}</div></div>${ptDots(t)}</div>`; };
+  return `<div class="card"><div class="card-h">${ico('list', 'var(--s4)')}<h2>Still on our list</h2><span class="muted small">${sel ? `from ${esc(ptName(sel))}` : 'topics from past playtests we’re working through'}</span><div class="spacer"></div>${list.length > 6 ? `<button class="link-btn" data-go="topics">See all ${fmt(list.length)}</button>` : ''}</div>
+    <div class="list-simple">${list.slice(0, 6).map(row).join('') || `<div class="empty">${sel ? 'Nothing pending from this playtest 🙌' : 'Nothing pending from earlier playtests.'}</div>`}</div></div>`;
+}
+
+// Franja de arriba: qué playtest se está mirando, bien visible.
+function renderPtBar() {
+  const el = $('#ptbar');
+  const show = PT.playtests.length && (state.mode === 'simple' || ['all', 'inbox', 'topics', 'insights'].includes(state.tab));
+  if (!show) { el.innerHTML = ''; return; }
+  const sel = ptSel(), p = ptById(sel), latest = sel && sel === ptLatest();
+  const n = real(items.filter((i) => inPt(i, sel) && !i.duplicate_of)).length;
+  const range = p ? (() => { const s = new Date(p.start_at), e = new Date(p.end_at); const f = (d) => d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); return `${f(s)} – ${f(e)}`; })() : '';
+  const tag = !sel ? '<span class="pt-tag all">Every playtest</span>' : p.live ? '<span class="pt-tag">Happening now</span>' : latest ? '<span class="pt-tag">Latest playtest</span>' : '<span class="pt-tag old">Older playtest</span>';
+  el.innerHTML = `<div class="ptbar"><div class="ptbar-in">
+    <div><div class="pt-k">You're looking at</div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="pt-n">${sel ? esc(p.name) : 'All playtests'}</span>${tag}</div>
+      <div class="pt-s">${sel ? `${range}${p.build ? ' · mostly v' + esc(p.build) : ''} · ${fmt(n)} feedback (plus what arrived until the next playtest)` : `${fmt(n)} feedback from every playtest`}</div></div>
+    <div class="spacer"></div>
+    ${sel && !latest ? '<button class="btn" id="ptLatest">Back to the latest</button>' : ''}
+    <label class="small muted" style="display:flex;align-items:center;gap:8px">Change <select class="select" id="sPt" aria-label="Playtest">${ptOptions()}</select></label>
+  </div></div>`;
+}
+
+// Cómo los updates se hicieron cargo del feedback (para mostrar que el equipo escucha).
+function listeningData() {
+  const withTopic = real(items).filter((it) => !it.duplicate_of && (itemTopicIds.get(it.id) || []).some((id) => topicById.get(id)?.kind !== 'praise'));
+  const per = new Map(PT.updates.map((u) => [u.id, { u, fixed: 0, after: 0, topics: liveTopics().filter((t) => t.update_id === u.id) }]));
+  let fixed = 0, back = 0;
+  for (const it of withTopic) {
+    const f = fixOf(it); if (!f) continue;
+    const row = per.get(f.t.update_id);
+    if (f.kind === 'back') { back++; if (row) row.after++; } else { fixed++; if (row) row.fixed++; }
+  }
+  const rows = [...per.values()].filter((r) => r.fixed || r.after).sort((a, b) => a.u.released_at.localeCompare(b.u.released_at));
+  return { total: withTopic.length, fixed, back, rows };
+}
+// Torta: todo el feedback de todos los playtests, por tema, pintado según si un update ya lo arregló.
+const DSTATE = { fixed: ['Fixed', 'var(--s3)'], back: ['Fixed, still fine-tuning', 'var(--s3-soft)'], progress: ['Working on it', 'var(--s1)'], open: ['On our list', 'var(--line-strong)'] };
+const tState = (t) => (t.status === 'fixed' ? (isBack(t) ? 'back' : 'fixed') : 'open');
+const itemState = (it) => { const f = fixOf(it); return f ? (f.kind === 'back' ? 'back' : 'fixed') : 'open'; };
+function arcPath(cx, cy, r0, r1, a0, a1) {
+  const p = (r, a) => `${(cx + r * Math.sin(a)).toFixed(2)} ${(cy - r * Math.cos(a)).toFixed(2)}`;
+  const big = a1 - a0 > Math.PI ? 1 : 0;
+  return `M${p(r1, a0)} A${r1} ${r1} 0 ${big} 1 ${p(r1, a1)} L${p(r0, a1)} A${r0} ${r0} 0 ${big} 0 ${p(r0, a0)} Z`;
+}
+function donutSvg(slices, size, { thick = 0.3, center = '', sub = '' } = {}) {
+  const total = slices.reduce((a, x) => a + x.value, 0) || 1, c = size / 2, r1 = c - 2, r0 = r1 * (1 - thick);
+  let a = 0;
+  const paths = slices.filter((x) => x.value).map((x) => {
+    const a1 = a + (x.value / total) * Math.PI * 2;
+    const d = slices.length === 1 || x.value === total ? `M${c} ${c - r1} A${r1} ${r1} 0 1 1 ${c - 0.01} ${c - r1} L${c - 0.01} ${c - r0} A${r0} ${r0} 0 1 0 ${c} ${c - r0} Z` : arcPath(c, c, r0, r1, a, a1);
+    a = a1;
+    return `<path d="${d}" fill="${x.color}" stroke="var(--surface)" stroke-width="2" ${x.attr || ''} data-tip="${x.tip}"></path>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" class="donut">${paths}
+    ${center ? `<text x="${c}" y="${c + (sub ? 2 : size * 0.06)}" text-anchor="middle" class="dc" style="font-size:${size * 0.2}px">${center}</text>` : ''}
+    ${sub ? `<text x="${c}" y="${c + size * 0.14}" text-anchor="middle" class="ds" style="font-size:${Math.max(10, size * 0.06)}px">${sub}</text>` : ''}</svg>`;
+}
+function donutCard(sel) {
+  // Cuenta TEMAS (problemas y pedidos), no feedbacks sueltos: lo que un update arregla es un tema.
+  // Con un playtest elegido muestra solo sus temas; la pestaña "All playtests" muestra el total.
+  const scope = sel && !state.dAll ? sel : null;
+  const tabs = sel ? `<div class="spacer"></div><div class="seg small-seg dtabs"><button class="${scope ? 'on' : ''}" data-dscope="pt">This playtest</button><button class="${scope ? '' : 'on'}" data-dscope="all">All playtests</button></div>` : '';
+  const topics = liveTopics().filter((t) => t.kind !== 'praise' && t.status !== 'wontfix' && (scope ? tCount(t, scope) : t.items.length) >= MIN_SEEN);
+  if (!topics.length) return sel ? `<div class="card listen dcard"><div class="card-h">${ico('fix', 'var(--s3)')}<h2>Players talk, we fix</h2>${tabs}</div><div class="empty">No problems or requests grouped for this playtest yet.</div></div>` : '';
+  const tState = (t) => (t.status === 'fixed' ? (isBack(t, scope) ? 'back' : 'fixed') : t.status === 'progress' ? 'progress' : 'open');
+  const order = ['fixed', 'back', 'progress', 'open'];
+  const cnt = { fixed: 0, back: 0, progress: 0, open: 0 };
+  for (const t of topics) cnt[tState(t)]++;
+  const done = cnt.fixed + cnt.back;
+  if (!done) {
+    const ring = donutSvg([{ value: 1, color: 'color-mix(in srgb, var(--s3) 35%, var(--surface))', tip: 'Matching updates with feedback' }], 210, { thick: 0.34, center: '🔎', sub: 'matching updates' });
+    return `<div class="card listen dcard"><div class="card-h">${ico('fix', 'var(--s3)')}<h2>Players talk, we fix</h2>${tabs}</div>
+      <div class="dgrid"><div class="dbig">${ring}</div>
+        <div class="dside"><p class="dwait"><b>Lining up our ${fmt(PT.updates.length)} updates with what players told us.</b></p>
+          <p class="muted">Players have raised ${fmt(topics.length)} topics so far. As each update gets matched, the topics it fixed turn green here.</p>
+          ${PT.working ? `<p class="muted small">Now reading ${esc(ptName(PT.working.playtest))}${PT.working.of ? ` (${fmt(PT.working.done)} of ${fmt(PT.working.of)})` : ''}…</p>` : ''}</div></div></div>`;
+  }
+  // Una tajada por tema, del mismo tamaño: verdes primero.
+  const sorted = [...topics].sort((x, y) => order.indexOf(tState(x)) - order.indexOf(tState(y)) || y.items.length - x.items.length);
+  const slices = sorted.map((t) => { const st = tState(t); return { value: 1, color: DSTATE[st][1], attr: `data-topic="${t.id}"`, tip: `${esc(t.name)} · ${DSTATE[st][0]}${st !== 'open' && t.fixed_in ? ' in ' + esc(t.fixed_in) : ''} · ${fmt(t.items.length)} feedback` }; });
+  const LBL = { fixed: ['fixed'], back: ['fixed, still fine-tuning'], progress: ['we’re working on'], open: ['still on our list'] };
+  const minis = scope ? '' : PT.playtests.map((p) => {
+    const ts = topics.filter((t) => tCount(t, p.id) >= MIN_SEEN);
+    if (!ts.length) return '';
+    const c = { fixed: 0, back: 0, progress: 0, open: 0 }; for (const t of ts) c[t.status === 'fixed' ? (isBack(t, p.id) ? 'back' : 'fixed') : t.status === 'progress' ? 'progress' : 'open']++;
+    return `<div class="dmini">${donutSvg(order.map((st) => ({ value: c[st], color: DSTATE[st][1], tip: `${esc(p.name)}: ${fmt(c[st])} ${c[st] === 1 ? 'topic' : 'topics'} ${LBL[st][0]}` })), 84, { thick: 0.32, center: `${c.fixed + c.back}/${ts.length}` })}<span>${esc(p.name.replace('Playtest ', ''))}</span></div>`;
+  }).join('');
+  return `<div class="card listen dcard"><div class="card-h">${ico('fix', 'var(--s3)')}<h2>Players talk, we fix</h2><span class="muted small">${scope ? `what players raised in ${esc(ptName(scope))}` : 'every playtest'} · each slice is one problem or request</span>${tabs}</div>
+    <div class="dgrid"><div class="dbig">${donutSvg(slices, 210, { thick: 0.34, center: `${done}/${topics.length}`, sub: 'topics fixed' })}</div>
+      <div class="dside">${order.filter((st) => cnt[st]).map((st) => `<div class="dleg"><i style="background:${DSTATE[st][1]}"></i><div><b>${fmt(cnt[st])}</b> <span>${cnt[st] === 1 ? 'topic' : 'topics'} ${LBL[st][0]}</span></div></div>`).join('')}
+        ${minis ? `<div class="dminis-h">Topics fixed, per playtest</div><div class="dminis">${minis}</div>` : ''}</div></div>
+    <div class="themes-foot"><button class="link-btn" data-tab-go="updates">See which update fixed what →</button><button class="link-btn muted-link" data-tab-go="topics" data-tview-go="all">Something off? Correct a topic</button></div></div>`;
+}
+
+function listeningCard({ full = false } = {}) {
+  const d = listeningData();
+  // Temas de problemas y pedidos con al menos 3 feedbacks, en el orden en que aparecieron.
+  const topics = liveTopics().filter((t) => t.kind !== 'praise' && t.items.length >= 3);
+  if (!topics.length) return full ? '<div class="card listen"><div class="card-h"><h2>How our updates answered player feedback</h2></div><div class="empty">This fills in once the AI has grouped the feedback into topics and matched them with the updates.</div></div>' : '';
+  const dates = (t) => t.items.map((i) => byId.get(i)?.created_at).filter(Boolean).sort();
+  for (const t of topics) { t._d = dates(t); t._first = t._d[0]; }
+  const fixedN = topics.filter((t) => t.status === 'fixed').length;
+  const backN = topics.filter((t) => isBack(t)).length;
+  // Eje de tiempo por semanas (lunes), desde el primer feedback con tema hasta hoy.
+  const WEEK = 7 * DAY;
+  const monday = (iso) => { const x = new Date(iso); x.setUTCHours(0, 0, 0, 0); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.getTime(); };
+  let start = Math.min(...topics.map((t) => monday(t._first)));
+  const end = monday(new Date().toISOString()) + WEEK;
+  if ((end - start) / WEEK > 26) start = end - 26 * WEEK;
+  const W = Math.max(1, Math.round((end - start) / WEEK));
+  const pos = (iso) => Math.min(100, Math.max(0, ((new Date(iso) - start) / (end - start)) * 100));
+  const fixing = PT.updates.filter((u) => topics.some((t) => t.update_id === u.id) && new Date(u.released_at) >= start);
+  const ordered = topics.sort((a, b) => (b.status === 'fixed') - (a.status === 'fixed') || a._first.localeCompare(b._first));
+  const shown = full ? ordered : ordered.slice(0, 10);
+  const row = (t) => {
+    const cnt = Array(W).fill(0), late = Array(W).fill(0);
+    for (const iso of t._d) { const w = Math.floor((new Date(iso) - start) / WEEK); if (w < 0 || w >= W) continue; cnt[w]++; if (t.status === 'fixed' && t.fixed_at && iso >= t.fixed_at) late[w]++; }
+    const max = Math.max(1, ...cnt);
+    const cells = cnt.map((n, w) => n ? `<i style="opacity:${(0.3 + 0.7 * n / max).toFixed(2)};background:var(--s2)"></i>` : '<i class="z"></i>').join('');
+    const back = isBack(t);
+    const mark = t.status === 'fixed' && t.fixed_at && new Date(t.fixed_at) >= start ? `<span class="smark ${back ? 'sback' : ''}" style="left:${pos(t.fixed_at)}%" title="${esc(t.fixed_in || 'Fixed')}${t.fix_note ? ': ' + esc(t.fix_note) : ''}">✓</span>` : '';
+    const fade = t.status === 'fixed' && t.fixed_at ? `<span class="sfade" style="left:${pos(t.fixed_at)}%"></span>` : '';
+    const state = t.status === 'fixed' ? (back ? `<span class="tbadge bad">⚠ Fixed in ${esc(t.fixed_in || '?')}, still reported</span>` : `<span class="tbadge good">✓ Fixed in ${esc(t.fixed_in || 'an update')}</span>`) : t.status === 'wontfix' ? '<span class="tbadge">Not planned</span>' : t.status === 'progress' ? '<span class="tbadge wip">Working on it</span>' : '<span class="tbadge">On our list</span>';
+    return `<div class="srow" data-topic="${t.id}" data-tip="${esc(t.name)}: ${fmt(t.items.length)} feedback since ${esc(new Date(t._first).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))}${t.fix_note ? '<br>Fix: ' + esc(t.fix_note) : ''}">
+      <span class="sname">${esc(t.name)}</span><span class="strack">${cells}${fade}${mark}</span><span class="sstate">${state}</span></div>`;
+  };
+  const axis = `<div class="srow saxis"><span></span><span class="strack">${fixing.map((u) => `<span class="sup" style="left:${pos(u.released_at)}%">${esc(u.version || '')}</span>`).join('')}</span><span></span></div>`;
+  const months = [];
+  for (let w = 0; w < W; w++) { const dt = new Date(start + w * WEEK); if (w === 0 || dt.getUTCDate() <= 7) months.push(`<span style="left:${(w / W) * 100}%">${dt.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })}</span>`); }
+  return `<div class="card listen">
+    <div class="shead"><h2>Players raised ${fmt(topics.length)} recurring topics. Our updates have tackled ${fmt(fixedN)} of them.</h2>
+      <p>${fmt(d.fixed)} feedback is now answered by an update${backN ? `, and ${fmt(backN)} ${backN === 1 ? 'topic still gets' : 'topics still get'} reports after the fix, so we keep an eye on ${backN === 1 ? 'it' : 'them'}` : ''}. Each row is something players complained about or asked for: the squares show when they talked about it (darker = more feedback), and ✓ is the update that answered it.</p></div>
+    <div class="story">${axis}${shown.map(row).join('')}<div class="srow smonths"><span></span><span class="strack">${months.join('')}</span><span></span></div></div>
+    <div class="themes-foot">${!full && ordered.length > shown.length ? `<button class="link-btn" data-tab-go="updates">See all ${fmt(ordered.length)} topics →</button>` : ''}<span>Click a row to read that feedback.</span></div></div>`;
+}
+
+// Pestaña "Topics & fixes".
+const TVIEW = { pending: 'On our list', back: 'Fine-tuning after a fix', fixed: 'Fixed', all: 'All topics' };
+function renderTopicsTab() {
+  const v = state.tView || 'pending';
+  // Con un playtest elegido arriba, solo los temas que salieron en ese playtest.
+  const sel = ptSel();
+  const all = liveTopics().filter((t) => !sel || tCount(t, sel) >= MIN_SEEN);
+  const lists = {
+    pending: sel ? all.filter((t) => t.kind !== 'praise' && (t.status === 'open' || t.status === 'progress' || isBack(t, sel))) : pendingTopics(),
+    back: all.filter((t) => isBack(t, sel)),
+    fixed: all.filter((t) => t.status === 'fixed' && !isBack(t, sel)),
+    all: all.filter((t) => t.items.length).sort((a, b) => tCount(b, sel) - tCount(a, sel)),
+  };
+  const list = lists[v];
+  const ups = PT.updates;
+  const others = liveTopics().filter((t) => t.items.length).sort((a, b) => a.name.localeCompare(b.name));
+  const row = (t) => `<div class="trow">
+    <div class="tmain"><button class="link-btn plain tname" data-topic="${t.id}">${esc(t.name)}</button>
+      <div class="li-s">${THEME_KIND[t.kind]?.[0] || ''} · ${fmt(t.items.length)} feedback · ${badgeHtml(topicBadge(t, null)) || 'once'}${t.status === 'fixed' && t.fix_note ? ` · <span title="${esc(t.fix_note)}">“${esc(t.fix_note.slice(0, 90))}${t.fix_note.length > 90 ? '…' : ''}”</span>` : ''}${t.fix_auto ? ' <span class="muted">(matched by the AI)</span>' : ''}</div></div>
+    ${ptDots(t)}
+    <select class="select tstat" data-tstat="${t.id}" aria-label="Status">
+      <option value="open" ${t.status === 'open' ? 'selected' : ''}>On our list</option>
+      <option value="progress" ${t.status === 'progress' ? 'selected' : ''}>Working on it</option>
+      ${ups.map((u) => `<option value="fix:${u.id}" ${t.status === 'fixed' && t.update_id === u.id ? 'selected' : ''}>Fixed in ${esc(u.version || shortDate(u.released_at.slice(0, 10)))}</option>`).join('')}
+      ${t.status === 'fixed' && !t.update_id ? `<option value="keep" selected>Fixed${t.fixed_in ? ' in ' + esc(t.fixed_in) : ''}</option>` : ''}
+      <option value="fix:" >Already in the game</option>
+      <option value="wontfix" ${t.status === 'wontfix' ? 'selected' : ''}>Not planned</option>
+    </select>
+    <details class="tedit"><summary>Edit</summary><div class="tedit-in">
+      <label class="small">Name <input class="input" data-tname="${t.id}" value="${esc(t.name)}"></label>
+      <label class="small">Same as… <select class="select" data-tmerge="${t.id}"><option value="">Merge into another topic</option>${others.filter((o) => o.id !== t.id).map((o) => `<option value="${o.id}">${esc(o.name)}</option>`).join('')}</select></label>
+    </div></details>
+  </div>`;
+  $('#advBody').innerHTML = `<div class="wide">
+    <div class="seg small-seg">${Object.entries(TVIEW).map(([k, l]) => `<button class="${v === k ? 'on' : ''}" data-tview="${k}">${l} <span class="n">${fmt(lists[k].length)}</span></button>`).join('')}</div>
+    <p class="muted small" style="margin:10px 0 12px">${sel ? `Only topics from ${esc(ptName(sel))}. Pick “Every playtest” at the top to see them all. ` : ''}${v === 'pending' ? (sel ? 'Problems and requests from this playtest that are not fixed yet.' : 'Problems and requests from earlier playtests that nobody marked as fixed, most repeated first. Each square is a playtest.') : v === 'back' ? 'Marked as fixed, but players kept bringing it up after the update.' : v === 'fixed' ? 'Fixed by an update and not back since.' : 'Every topic the AI found. Rename or merge if two mean the same thing.'} Updates are matched to topics by the AI; change the status by hand if it got it wrong.</p>
+    <div class="tlist">${list.map(row).join('') || '<div class="empty"><b>Nothing here</b></div>'}</div></div>`;
+}
+
+// Pestaña "Game updates".
+function renderUpdatesTab() {
+  const fixedBy = (u) => liveTopics().filter((t) => t.update_id === u.id);
+  $('#advBody').innerHTML = `<div class="wide">
+    ${listeningCard({ full: true })}
+    <div class="card"><div class="card-h"><h2>Add a game update</h2><span class="muted small">paste the patch notes from #beta-updates; the AI marks the topics it fixes</span></div>
+      <div class="upform"><input class="input" id="upVer" placeholder="Version, like v0.6.25"><input class="input" id="upDate" type="datetime-local" aria-label="Released">
+      <textarea class="input" id="upBody" rows="6" placeholder="Paste the update text here"></textarea>
+      <div><button class="btn" id="upAdd">Add update</button></div></div></div>
+    ${PT.updates.map((u) => { const f = fixedBy(u); return `<div class="card"><div class="card-h"><h2>${esc(u.version || 'Update')}</h2><span class="muted small">${new Date(u.released_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} · ${fmt(u.changes.length)} changes</span><div class="spacer"></div><button class="link-btn muted-link" data-updel="${u.id}">Delete</button></div>
+      <div class="small">${f.length ? `<b>Fixes ${f.length} ${f.length === 1 ? 'topic' : 'topics'}:</b> ${f.map((t) => `<button class="chip" data-topic="${t.id}">${esc(t.name)}${isBack(t) ? ' ⚠ back' : ''}</button>`).join(' ')}` : '<span class="muted">No topics matched yet.</span>'}</div>
+      <details class="more" style="margin-top:8px"><summary>Changes</summary><ul class="small uplist">${u.changes.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></details></div>`; }).join('')}
+  </div>`;
 }
 
 // ---------- Advanced mode ----------
-const TABS = [['inbox', 'To review'], ['all', 'All feedback'], ['weekly', 'Weekly review'], ['insights', 'Charts']];
+const TABS = [['all', 'Feedback'], ['topics', 'Topics & fixes'], ['updates', 'Game updates'], ['inbox', 'To review'], ['weekly', 'Weekly review'], ['insights', 'Charts']];
 const TAB_HELP = {
   inbox: 'New feedback nobody has looked at yet. Pick a status and the next one opens.',
-  all: 'Every feedback. Search, or use Filters to narrow it down.',
+  all: 'Feedback from the playtest you pick. Search, or use Filters to narrow it down.',
+  topics: 'What players keep bringing up across playtests, and what the updates already fixed.',
+  updates: 'Patch notes from #beta-updates. Each one marks the topics it fixes, so you can see if they come back.',
   weekly: 'A short list for the weekly meeting.',
   insights: 'Feedback by day, topic, version and game system. Click a bar or cell to see the feedback.',
   liked: 'Everything players said they enjoyed. Useful so changes don’t break what works.',
@@ -773,16 +1232,18 @@ function renderAdvanced() {
   if (state.tab === 'insights') return renderInsights();
   if (state.tab === 'weekly') return renderWeekly();
   if (state.tab === 'liked') return renderLiked();
+  if (state.tab === 'topics') return renderTopicsTab();
+  if (state.tab === 'updates') return renderUpdatesTab();
   renderToolbarAndList();
 }
-const FILTER_LABEL = { ids: 'Topic', src: 'Source', status: 'Status', sys: 'Game system', build: 'Version', voice: 'Answer', played: 'Played' };
+const FILTER_LABEL = { fix: 'Fix', ids: 'Topic', src: 'Source', status: 'Status', sys: 'Game system', build: 'Version', voice: 'Answer', played: 'Played' };
 function filterValue(k) {
   const v = state[k];
-  if (k === 'voice') return VOICE[v]; if (k === 'src') return SRC[v]; if (k === 'status') return STATUS[v]; if (k === 'sys') return SYS[v]; if (k === 'played') return PLAYED[v]; if (k === 'ids') return state.idsLabel;
+  if (k === 'voice') return VOICE[v]; if (k === 'src') return SRC[v]; if (k === 'status') return STATUS[v]; if (k === 'sys') return SYS[v]; if (k === 'played') return PLAYED[v]; if (k === 'ids') return state.idsLabel; if (k === 'fix') return FIXF[v];
   if (k === 'build') return v === NO_VERSION ? v : 'v' + v; return v;
 }
 function toolbar() {
-  const hidden = ['ids', 'voice', 'src', 'status', 'sys', 'build', 'played'].filter((k) => state[k] && !(k === 'status' && state.tab === 'inbox'));
+  const hidden = ['fix', 'ids', 'voice', 'src', 'status', 'sys', 'build', 'played'].filter((k) => state[k] && !(k === 'status' && state.tab === 'inbox'));
   const nHidden = hidden.length + (state.dups && state.tab === 'all' ? 1 : 0);
   const anyFilter = state.q || state.cat || nHidden;
   return `<div class="toolbar">
@@ -801,6 +1262,7 @@ function toolbar() {
     <select class="select" id="fSys" aria-label="Game system"><option value="">All game systems</option>${Object.entries(SYS).map(([k, v]) => `<option value="${k}" ${state.sys === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     <select class="select" id="fVoice" aria-label="Answer"><option value="">Any answer</option>${Object.entries(VOICE).map(([k, v]) => `<option value="${k}" ${state.voice === k ? 'selected' : ''}>${VOICE_ICON[k]} ${v}</option>`).join('')}</select>
     <select class="select" id="fBuild" aria-label="Version"><option value="">All versions</option>${builds().map((x) => `<option value="${esc(x)}" ${state.build === x ? 'selected' : ''}>${esc(x === NO_VERSION ? x : 'Version ' + x)}</option>`).join('')}</select>
+    <select class="select" id="fFix" aria-label="Fixed by an update"><option value="">Fixed or not</option>${Object.entries(FIXF).map(([k, v]) => `<option value="${k}" ${state.fix === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     <select class="select" id="fPlayed" aria-label="Played"><option value="">Any time played</option>${Object.entries(PLAYED).map(([k, v]) => `<option value="${k}" ${state.played === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     ${state.tab === 'all' ? `<label class="toggle"><input type="checkbox" id="fDups" ${state.dups ? 'checked' : ''}> Show duplicates</label>` : ''}
   </div>` : ''}
@@ -851,6 +1313,12 @@ function fitWork() {
   if (innerWidth <= 900) { w.style.height = ''; return; }
   w.style.height = Math.max(420, innerHeight - w.getBoundingClientRect().top - window.scrollY) + 'px';
 }
+// Por qué un feedback cayó en un tema: las palabras que la IA citó (o que lo puso el equipo).
+function whyLine(it, tid) {
+  const w = topicWhy.get(it.id + ':' + tid) || (it.duplicate_of ? topicWhy.get(it.duplicate_of + ':' + tid) : null);
+  if (!w) return '';
+  return `<div class="why">${w.src === 'team' ? 'Added by the team' : w.why ? `Why: “${esc(w.why)}”` : 'Why: no quote (sorted before quotes were added)'}<button class="link-btn muted-link" data-untopic="${tid}" data-item="${it.id}" title="This feedback is not about this topic">Not this topic ✕</button></div>`;
+}
 function rowHtml(it) {
   const n = asked(it);
   return `<div class="row ${state.sel === it.id ? 'sel' : ''}" data-id="${it.id}">
@@ -858,9 +1326,10 @@ function rowHtml(it) {
     <div style="min-width:0">
       <div class="t">${esc(headline(it))}</div>
       ${preview(it) ? `<div class="p">${esc(preview(it))}</div>` : ''}
+      ${state.topicId ? whyLine(it, state.topicId) : ''}
       <div class="m">${srcDot(it.source)}<span class="${it.category ? '' : 'suggested'}" title="${it.category ? '' : 'Suggested topic, not confirmed'}">${CAT_ONE[catOf(it)]}</span>${it.build ? `<span>v${esc(it.build)}</span>` : ''}${playSpan(it)}<span>${ago(it.created_at)}</span></div>
     </div>
-    <div class="r">${statusPill(it.status)}${it.team_count ? `<span class="talk ${unread(it) ? 'unread' : ''}" title="${unread(it) ? 'New team comments' : 'Team comments'}">${TALK_ICON}${it.team_count}</span>` : ''}${n > 1 ? `<span class="count" title="People who asked for the same thing">×${n}</span>` : ''}${it.priority === 1 ? '<span class="small" style="color:var(--accent);font-weight:600">High priority</span>' : ''}</div>
+    <div class="r">${fixBadge(it)}${statusPill(it.status)}${it.team_count ? `<span class="talk ${unread(it) ? 'unread' : ''}" title="${unread(it) ? 'New team comments' : 'Team comments'}">${TALK_ICON}${it.team_count}</span>` : ''}${n > 1 ? `<span class="count" title="People who asked for the same thing">×${n}</span>` : ''}${it.priority === 1 ? '<span class="small" style="color:var(--accent);font-weight:600">High priority</span>' : ''}</div>
   </div>`;
 }
 function renderBulk() {
@@ -913,11 +1382,11 @@ function renderLiked() {
 
 // ---------- Insights (advanced charts) ----------
 function renderInsights() {
-  const b = state.iBuild, s = state.iSrc;
-  const pool = real(items).filter((i) => (!b || buildOf(i) === b) && (!s || i.source === s));
+  const b = state.iBuild, s = state.iSrc, sel = ptSel();
+  const pool = real(items).filter((i) => inPt(i, sel) && (!b || buildOf(i) === b) && (!s || i.source === s));
   const canon = pool.filter((i) => !i.duplicate_of);
   const srcSeries = Object.keys(SRC).filter((k) => !s || k === s).map((k) => ({ key: k, label: SRC[k], color: SRC_COLOR[k] }));
-  const blist = builds().filter((x) => !b || x === b);
+  const blist = builds().filter((x) => (!b || x === b) && (!sel || canon.some((i) => buildOf(i) === x)));
   const cats = Object.keys(CAT).filter((c) => c !== 'spam');
   const cell = (bb, c) => canon.filter((i) => buildOf(i) === bb && catOf(i) === c).length;
   const maxCell = Math.max(1, ...blist.flatMap((bb) => cats.map((c) => cell(bb, c))));
@@ -929,7 +1398,9 @@ function renderInsights() {
     const list = canon.filter((i) => buildOf(i) === bb);
     return { bb, parts: STATUSES.map((st) => ({ key: st, label: STATUS[st], value: list.filter((i) => i.status === st).length, color: `var(--st-${st})` })), total: list.length };
   });
-  const ld = lastDays(pool, 60); pool.forEach((it) => ld.add(it, it.source));
+  // Con un playtest elegido, el gráfico por día cubre solo sus días (hasta el último feedback que cuenta para él).
+  const ts = sel && pool.length ? pool.map((i) => +new Date(i.created_at)) : null;
+  const ld = ts ? lastDays(pool, Math.min(60, Math.max(5, Math.round((Math.max(...ts) - Math.min(...ts)) / DAY) + 2)), Math.max(...ts)) : lastDays(pool, 60); pool.forEach((it) => ld.add(it, it.source));
 
   $('#advBody').innerHTML = `<div class="toolbar">
       <select class="select" id="iBuild" aria-label="Version"><option value="">All versions</option>${builds().map((x) => `<option ${b === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
@@ -937,7 +1408,7 @@ function renderInsights() {
       <span class="muted small">${fmt(pool.length)} feedback · ${fmt(canon.length)} unique</span>
     </div>
     <div class="wide">
-      <div class="card"><div class="card-h"><h2>Feedback per day, by source</h2><span class="muted small">last 60 days</span></div>
+      <div class="card"><div class="card-h"><h2>Feedback per day, by source</h2><span class="muted small">${sel ? 'this playtest' : 'last 60 days'}</span></div>
         <div class="legend" style="margin-bottom:8px">${srcSeries.map((x) => `<span><i style="background:${x.color}"></i>${x.label}</span>`).join('')}</div>
         <div id="cSrc"></div>
         <details class="view-table"><summary>View as table</summary><div class="scroll-x"><table><tr><th>Day</th>${srcSeries.map((x) => `<th>${x.label}</th>`).join('')}</tr>${ld.days.filter((d) => Object.keys(d.values).length).reverse().map((d) => `<tr><td>${shortDate(d.key)}</td>${srcSeries.map((x) => `<td>${d.values[x.key] || 0}</td>`).join('')}</tr>`).join('')}</table></div></details>
@@ -1007,6 +1478,8 @@ function renderDetail(it, full) {
       ${it.reactions || it.replies ? `<div class="small muted" style="margin-top:10px">${it.reactions ? `${fmt(it.reactions)} reactions` : ''}${it.reactions && it.replies ? ' · ' : ''}${it.replies ? `${fmt(it.replies)} replies` : ''}</div>` : ''}
     </div>
 
+    <div class="mentions">Topics ${(itemTopicIds.get(it.id) || []).map((id) => topicById.get(id)).filter(Boolean).map((t) => `<span class="tchip"><button class="chip" data-topic="${t.id}" title="${esc(topicWhy.get(it.id + ':' + t.id)?.why ? 'Why: “' + topicWhy.get(it.id + ':' + t.id).why + '” · click to see every feedback on this topic' : 'See every feedback on this topic')}">${esc(t.name)}${t.status === 'fixed' ? ` · ${it.created_at < (t.fixed_at || '') ? '✓ fixed in ' : '⚠ after '}${esc(t.fixed_in || 'update')}` : ''}</button><button class="x" data-untopic="${t.id}" data-item="${it.id}" title="Not about this topic" aria-label="Remove topic">×</button></span>`).join(' ')}
+      <select class="select small-sel" data-addtopic="${it.id}" aria-label="Add a topic"><option value="">+ Add topic</option>${liveTopics().filter((t) => !(itemTopicIds.get(it.id) || []).includes(t.id)).sort((a, b) => a.name.localeCompare(b.name)).map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select></div>
     <div class="mentions">Mentions ${(it.systems || []).map((x) => `<span class="mchip"><button class="chip" data-sysq="${x}" title="See all feedback about this">${SYS[x] || esc(x)}</button><button class="mx" data-sysdel="${x}" title="Remove this tag" aria-label="Remove ${SYS[x] || esc(x)}">×</button></span>`).join('')}
       <select id="dSysAdd" class="madd" title="Add a part of the game this feedback talks about"><option value="">+ Add</option>${Object.entries(SYS).filter(([k]) => !(it.systems || []).includes(k)).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
       ${it.systems_by_team ? '<span class="small muted">· set by the team</span>' : ''}</div>
@@ -1257,10 +1730,51 @@ document.addEventListener('click', async (e) => {
     if (k === 'weekly') goAdvanced('weekly');
     if (k === 'talk') goAdvanced('all', { sort: 'talk' });
     if (k === 'spam') goAdvanced('all', { cat: 'spam', build: state.sBuild });
-    if (k === 'week') goAdvanced('all', { sort: 'new', q: '', ids: new Set(items.filter((i) => Date.now() - new Date(i.created_at) < 7 * DAY).map((i) => i.id)), idsLabel: 'last 7 days' });
+    if (k === 'week') { if (ptSel()) goAdvanced('all', { sort: 'new' }); else goAdvanced('all', { sort: 'new', q: '', ids: new Set(items.filter((i) => Date.now() - new Date(i.created_at) < 7 * DAY).map((i) => i.id)), idsLabel: 'last 7 days' }); }
+    if (k === 'topics') { state.tView = 'pending'; goAdvanced('topics'); }
     return;
   }
   const th = t.closest('[data-theme]'); if (th && themes) { const x = themes.themes[+th.dataset.theme]; if (x) goAdvanced('all', { ids: new Set(x.items), idsLabel: x.name }); return; }
+  const tg = t.closest('[data-tab-go]'); if (tg) { goAdvanced(tg.dataset.tabGo); return; }
+  const ud2 = t.closest('[data-upd]');
+  if (ud2) { const uid = +ud2.dataset.upd, u = PT.updates.find((x) => x.id === uid); state.pt = 'all';
+    goAdvanced('all', { ids: new Set(items.filter((it) => fixOf(it)?.t.update_id === uid).map((it) => it.id)), idsLabel: `Fixed in ${u?.version || 'update'}`, sort: 'new' }); return; }
+  const tv = t.closest('[data-tview]'); if (tv) { state.tView = tv.dataset.tview; render(); return; }
+  const ds = t.closest('[data-dscope]'); if (ds) { state.dAll = ds.dataset.dscope === 'all'; render(); return; }
+  const ut = t.closest('[data-untopic]');
+  if (ut) {
+    const iid = ut.dataset.item, tid = +ut.dataset.untopic;
+    try { await call(`/api/items/${encodeURIComponent(iid)}/topics`, { method: 'PATCH', body: JSON.stringify({ remove: [tid] }) });
+      PT.links = PT.links.filter((l) => !(l[0] === iid && l[1] === tid)); if (state.topicId === tid && state.ids) state.ids.delete(iid); rebuildPT(); render(); toast('Removed. The AI won’t put it back.'); } catch (err) { toast('Error: ' + err.message); }
+    return;
+  }
+  const tp = t.closest('[data-topic]');
+  if (tp && !t.closest('select,input,summary')) {
+    const x = topicById.get(+tp.dataset.topic); if (!x) return;
+    // Desde el inicio: solo lo de ese playtest. Desde la lista de temas: todos los playtests.
+    const fromHome = state.mode === 'simple' && tp.classList.contains('pt');
+    if (!fromHome) state.pt = 'all';
+    goAdvanced('all', { ids: new Set(topicItemsIn(x, fromHome ? ptSel() : null)), idsLabel: x.name, topicId: x.id, sort: 'new' }); return;
+  }
+  if (t.id === 'ptLatest') { state.pt = 'latest'; state.ids = null; state.idsLabel = ''; render(); return; }
+  if (t.id === 'ptNow') {
+    t.disabled = true; t.textContent = 'The AI is reading… (up to a minute)';
+    try { PT = await call('/api/playtests/refresh', { method: 'POST', body: '{}' }); rebuildPT(); toast('Topics updated'); } catch (err) { toast("Couldn't update: " + err.message); }
+    render(); return;
+  }
+  if (t.id === 'upAdd') {
+    const body = $('#upBody').value.trim(); if (!body) return toast('Paste the update text first');
+    t.disabled = true; t.textContent = 'Adding… the AI is matching topics';
+    try { const r = await call('/api/updates', { method: 'POST', body: JSON.stringify({ version: $('#upVer').value, released_at: $('#upDate').value ? new Date($('#upDate').value).toISOString() : null, body }) }); toast(`Added · ${r.match?.fixed ?? 0} topics marked fixed`); await loadPT(); }
+    catch (err) { toast('Error: ' + err.message); t.disabled = false; t.textContent = 'Add update'; }
+    render(); return;
+  }
+  const ud = t.closest('[data-updel]');
+  if (ud) {
+    if (!ud.dataset.sure) { ud.dataset.sure = '1'; ud.textContent = 'Sure? Topics it fixed reopen'; return; }
+    try { await call(`/api/updates/${ud.dataset.updel}`, { method: 'DELETE', body: '{}' }); await loadPT(); toast('Update deleted'); } catch (err) { toast('Error: ' + err.message); }
+    render(); return;
+  }
   if (t.id === 'themesNow') {
     t.disabled = true; t.textContent = 'The AI is reading… (up to a minute)';
     try { themes = await call('/api/themes', { method: 'POST', body: '{}' }); toast('Topics updated'); } catch (err) { toast("Couldn't update: " + err.message); }
@@ -1283,7 +1797,7 @@ document.addEventListener('click', async (e) => {
   const row = t.closest('.row'); if (row) { openItem(row.dataset.id); return; }
   if (t.id === 'back') { $('#detail').classList.remove('open'); return; }
   if (t.closest('#exportBtn')) { const list = (state.tab === 'top' ? filtered({ tab: 'all' }).filter((i) => !i.duplicate_of && isOpen(i)) : current.length ? current : filtered()); exportSheet(list, state.tab); return; }
-  if (t.closest('#exportSimple')) { const list = items.filter((i) => !state.sBuild || buildOf(i) === state.sBuild).sort((a, b) => b.created_at.localeCompare(a.created_at)); exportSheet(list, state.sBuild ? 'v' + state.sBuild : 'all'); return; }
+  if (t.closest('#exportSimple')) { const sel = ptSel(); const list = items.filter((i) => inPt(i, sel)).sort((a, b) => b.created_at.localeCompare(a.created_at)); exportSheet(list, sel ? ptName(sel) : 'all'); return; }
   const dm = t.closest('[data-delmsg]');
   if (dm) {
     try { await call(`/api/chat/${dm.dataset.delmsg}`, { method: 'DELETE', body: '{}' }); const el = document.querySelector(`[data-msg="${dm.dataset.delmsg}"]`); el?.remove(); const it = byId.get(chatFor); if (it) { it.team_count = Math.max(0, (it.team_count || 1) - 1); updateRowTalk(it); } toast('Comment deleted'); }
@@ -1294,7 +1808,7 @@ document.addEventListener('click', async (e) => {
   if (t.closest('#fToggle')) { state.fOpen = !state.fOpen; render(); return; }
   const unf = t.closest('[data-unf]'); if (unf) { const k = unf.dataset.unf; state[k] = k === 'dups' ? false : k === 'ids' ? null : ''; render(); return; }
   if (t.closest('[data-showdups]')) { state.dups = true; render(); return; }
-  if (t.id === 'clearF') { Object.assign(state, { q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', ids: null, idsLabel: '', dups: false }); render(); return; }
+  if (t.id === 'clearF') { Object.assign(state, { q: '', src: '', status: '', cat: '', build: '', sys: '', voice: '', played: '', fix: '', ids: null, idsLabel: '', topicId: null, dups: false }); render(); return; }
   const id = state.sel;
   const sb = t.closest('[data-status]');
   if (sb && id) { await patch(id, { status: sb.dataset.status }, `Marked as ${STATUS[sb.dataset.status]}`); refresh(id); return; }
@@ -1327,7 +1841,27 @@ document.addEventListener('click', async (e) => {
 document.addEventListener('change', async (e) => {
   const t = e.target, id = state.sel;
   const set = (k, v) => { state[k] = v; render(); };
-  if (t.id === 'sBuild') return set('sBuild', t.value);
+  if (t.id === 'sPt' || t.id === 'fPt') { state.ids = null; state.idsLabel = ''; return set('pt', t.value); }
+  if (t.dataset.addtopic) {
+    const iid = t.dataset.addtopic, tid = +t.value; if (!tid) return;
+    try { await call(`/api/items/${encodeURIComponent(iid)}/topics`, { method: 'PATCH', body: JSON.stringify({ add: [tid] }) });
+      PT.links.push([iid, tid, '', 'team']); rebuildPT(); render(); toast('Topic added'); } catch (err) { toast('Error: ' + err.message); }
+    return;
+  }
+  if (t.dataset.tstat) {
+    const v = t.value, body = v === 'open' || v === 'wontfix' || v === 'progress' ? { status: v } : v.startsWith('fix:') ? { status: 'fixed', update_id: v.slice(4) ? Number(v.slice(4)) : null } : null;
+    if (!body) return;
+    try { await call(`/api/topics/${t.dataset.tstat}`, { method: 'PATCH', body: JSON.stringify(body) }); await loadPT(); toast('Saved'); } catch (err) { toast('Error: ' + err.message); }
+    return render();
+  }
+  if (t.dataset.tname) {
+    try { await call(`/api/topics/${t.dataset.tname}`, { method: 'PATCH', body: JSON.stringify({ name: t.value }) }); await loadPT(); toast('Renamed'); } catch (err) { toast('Error: ' + err.message); }
+    return render();
+  }
+  if (t.dataset.tmerge && t.value) {
+    try { await call(`/api/topics/${t.dataset.tmerge}`, { method: 'PATCH', body: JSON.stringify({ merge_into: Number(t.value) }) }); await loadPT(); toast('Merged'); } catch (err) { toast('Error: ' + err.message); }
+    return render();
+  }
   if (t.id === 'iBuild') return set('iBuild', t.value);
   if (t.id === 'iSrc') return set('iSrc', t.value);
   if (t.id === 'fSrc') return set('src', t.value);
@@ -1337,6 +1871,7 @@ document.addEventListener('change', async (e) => {
   if (t.id === 'fSys') return set('sys', t.value);
   if (t.id === 'fVoice') return set('voice', t.value);
   if (t.id === 'fPlayed') return set('played', t.value);
+  if (t.id === 'fFix') return set('fix', t.value);
   if (t.id === 'fSort') return set('sort', t.value);
   if (t.id === 'fDups') return set('dups', t.checked);
   if (t.id === 'dSysAdd' && id && t.value) { const it = byId.get(id); await patch(id, { systems: [...(it.systems || []), t.value], systems_by_team: 1 }, 'Tag added'); refresh(id); return; }
@@ -1411,9 +1946,11 @@ addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout((
 
 // ---------- Load ----------
 async function load() {
-  const [info, list, th] = await Promise.all([call('/api/me'), call('/api/items'), call('/api/themes').catch(() => null)]);
+  const [info, list, th, pt] = await Promise.all([call('/api/me'), call('/api/items'), call('/api/themes').catch(() => null), call('/api/playtests').catch(() => null)]);
   themes = th;
   items = list; tokCache.clear(); rebuild();
+  if (pt) PT = pt;
+  rebuildPT();
   me = info.user;
   const av = $('#avatar');
   if (me?.avatar) av.src = me.avatar; else av.style.display = 'none';
@@ -1430,6 +1967,7 @@ async function load() {
   render();
   if (sel && byId.has(sel) && state.mode === 'advanced') openItem(sel, { keep: true });
 }
+async function loadPT() { PT = await call('/api/playtests'); rebuildPT(); }
 load().catch((e) => { $('#app').innerHTML = `<div class="empty"><b>Couldn't load feedback</b>${esc(e.message)}</div>`; });
 setInterval(() => { if (!document.hidden && !document.activeElement?.matches('input,textarea,select')) load().catch(() => {}); }, 600000); // cada 10 min: cada recarga lee toda la tabla
 </script>

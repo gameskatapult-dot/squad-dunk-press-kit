@@ -1,7 +1,8 @@
 import APP_HTML from './app.html';
 import { currentUser, login, callback, logout, page, passwordLogin, hasTeamLogins } from './auth.js';
 import { syncAll, fetchThreadMessages, BUDGET } from './sync.js';
-import { classifyPending, relabelOnce, themesStep, buildThemesNow, getThemes } from './ai.js';
+import { classifyPending, relabelOnce, buildThemesNow, getThemes } from './ai.js';
+import { refreshPlaytests, topicsStep, topicsNow, playtestData, editTopic, addUpdate, deleteUpdate, editPlaytest, ensureTables, applyTeamVerdicts, setItemTopics } from './playtests.js';
 import { guessCategory, SYSTEMS } from './parse.js';
 
 const STATUSES = ['new', 'reviewed', 'planned', 'in_progress', 'fixed', 'wontfix'];
@@ -173,6 +174,27 @@ async function api(req, env, user, path) {
     return json(await getThemes(env));
   }
 
+  // Playtests: temas fijos por playtest, qué se repite y qué arreglaron los updates.
+  if (path === '/api/playtests' && method === 'GET') return json(await playtestData(env));
+  if (path === '/api/playtests/refresh' && method === 'POST') {
+    await ensureTables(env);
+    const last = await env.DB.prepare("SELECT value FROM cursors WHERE key = 'pt_now_at'").first();
+    if (!last || Date.now() - new Date(JSON.parse(last.value)) > 10 * 60 * 1000) { // como mucho cada 10 min (cuida la cuota de IA)
+      await env.DB.prepare("INSERT INTO cursors (key, value) VALUES ('pt_now_at', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(new Date().toISOString())).run();
+      try { const r = await topicsNow(env); if (r?.error) return json(r, 502); } catch (e) { return json({ error: String(e.message || e) }, 502); }
+    }
+    return json(await playtestData(env));
+  }
+  const pm = path.match(/^\/api\/playtests\/([\w-]+)$/);
+  if (pm && method === 'PATCH') return json(await editPlaytest(env, pm[1], await req.json()));
+  const itm = path.match(/^\/api\/items\/([^/]+)\/topics$/);
+  if (itm && method === 'PATCH') return json(await setItemTopics(env, decodeURIComponent(itm[1]), await req.json()));
+  const tm = path.match(/^\/api\/topics\/(\d+)$/);
+  if (tm && method === 'PATCH') { const r = await editTopic(env, Number(tm[1]), await req.json(), user); return json(r, r.error ? 400 : 200); }
+  if (path === '/api/updates' && method === 'POST') { const r = await addUpdate(env, await req.json(), user); return json(r, r.error ? 400 : 200); }
+  const um = path.match(/^\/api\/updates\/(\d+)$/);
+  if (um && method === 'DELETE') return json(await deleteUpdate(env, Number(um[1])));
+
   // Marca como vistos ("Reviewed") todos los nuevos anteriores a una fecha. Queda en el historial de cada uno.
   if (path === '/api/mark-seen' && method === 'POST') {
     const { before } = await req.json();
@@ -197,11 +219,15 @@ async function api(req, env, user, path) {
 async function runSync(env) {
   const report = await syncAll(env);
   try { const r = await relabelOnce(env); if (r) report.relabel = r; } catch (e) { report.relabel = { error: String(e.message || e) }; }
+  try { await ensureTables(env); const r = await refreshPlaytests(env); if (r) report.playtests = r; } catch (e) { report.playtests = { error: String(e.message || e) }; }
+  try { const n = await applyTeamVerdicts(env); if (n) report.team_verdicts = n; } catch (e) { report.team_verdicts = { error: String(e.message || e) }; }
+  // Durante un playtest llega feedback sin parar y la clasificación se comía toda la cuota diaria de IA: los temas nunca avanzaban.
+  // Ahora, una de cada dos pasadas, los temas van PRIMERO (así tienen su parte de la cuota); en las otras, solo si no queda nada por clasificar.
+  const topicsFirst = Math.floor(Date.now() / 300000) % 2 === 0;
+  const step = async () => { try { const r = await topicsStep(env); if (r) report.topics = r; } catch (e) { report.topics = { error: String(e.message || e) }; } };
+  if (topicsFirst) await step();
   try { report.ai = await classifyPending(env, Math.min(15, 46 - (report.calls || BUDGET))); } catch (e) { report.ai = { error: String(e.message || e) }; }
-  // Con todo lo nuevo ya leído por la IA, avanza un paso de los temas de la semana (se rehacen cada 12 horas).
-  if (report.ai && !report.ai.error && report.ai.left === 0) {
-    try { const r = await themesStep(env); if (r) report.themes = r; } catch (e) { report.themes = { error: String(e.message || e) }; }
-  }
+  if (!topicsFirst && report.ai && !report.ai.error && report.ai.left === 0) await step();
   return report;
 }
 

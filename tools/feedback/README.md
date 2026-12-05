@@ -172,3 +172,18 @@ Para quien no quiere entrar con Discord. Las cuentas van en un secreto (nunca en
 npx wrangler secret put TEAM_LOGINS
 ```
 y pegar algo como `callum:una-clave-larga,otra:otra-clave`. Para agregar o quitar a alguien se vuelve a correr el mismo comando con la lista entera. Mientras el secreto no exista, el login muestra solo Discord. Tras 8 claves malas seguidas, ese usuario queda bloqueado 15 minutos.
+
+## Por playtest (dic 2026)
+
+El panel ahora gira en torno al playtest:
+- **Un playtest** es un fin de semana de jueves 12:00 a lunes 12:00 (GMT). Se detectan solos una vez por hora: un fin de semana con al menos 12 feedbacks del juego cuenta como playtest. Todo lo que llega después (Discord incluido) cuenta para ese playtest hasta que empieza el siguiente. Tabla `playtests` (se puede ocultar o renombrar por API: `PATCH /api/playtests/<id>`).
+- El inicio y la lista **muestran por defecto el último playtest** (selector arriba: cualquier playtest o "All playtests").
+- **Temas fijos** (tablas `topics` e `item_topics`): la IA lee cada playtest y reusa los temas que ya existen, así se ve si algo se repite. Cada tema dice "New", "2 playtests in a row", "Also in N earlier", "Fixed in v…" o "Back after fix". Se leen de a una llamada por corrida (playtests viejos primero; el último se vuelve a mirar cada 12 h si llegaron 25+ nuevos). Reemplaza a "This week's topics".
+- **Game updates** (tabla `updates`): los patch notes de #beta-updates. La IA compara cada update con los temas abiertos que salieron antes y marca los que arregla. Si después siguen saliendo (2+ feedbacks), aparecen como "Back after fix". Los de v0.6.8 a v0.6.25 se cargan solos (src/updates-seed.js); los nuevos se pegan en Advanced > Game updates.
+- **Topics & fixes**: lo que sigue abierto de playtests pasados, lo que volvió después de un arreglo y lo arreglado. Se puede cambiar el estado, renombrar o juntar temas a mano.
+- Los comentarios del equipo siguen ahí, pero en el inicio quedaron dentro de "More".
+
+Las tablas se crean solas (no hay migración que correr):
+```
+npx wrangler deploy
+```
