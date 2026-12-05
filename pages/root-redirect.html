@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/normalize.css">
-    <link rel="stylesheet" href="./css/dunk.css?v=20261107-community8">
+    <link rel="stylesheet" href="./css/dunk.css?v=20261205-videos1">
   </head>
   <body class="dunk home">
     <header class="topbar" data-l10n-aria-label="ui.accessibility.primary">
@@ -30,9 +30,10 @@
         </a>
         <nav class="topbar__nav" data-l10n-aria-label="ui.accessibility.navigation" aria-label="Main navigation">
           <a href="#creators" data-l10n="ui.nav.sections.creators">Creators</a>
+          <a href="#videos" data-l10n="ui.nav.sections.videos">Videos</a>
+          <a href="#community" data-l10n="ui.nav.sections.community">Community</a>
           <a href="#press" data-l10n="ui.nav.sections.press">Press</a>
           <a href="./presskit/#start" data-language-link data-l10n="ui.landing.press_kit_cta">Press kit</a>
-          <a href="#community" data-l10n="ui.nav.sections.community">Community</a>
           <a href="./presskit/#contact" data-language-link data-l10n="ui.nav.sections.contact">Contact</a>
         </nav>
         <div class="topbar__actions">
@@ -77,6 +78,24 @@
             <ul class="community__rail" data-community-list></ul>
             <button class="community__arrow community__arrow--prev" type="button" data-community-prev data-l10n-aria-label="ui.community.prev" aria-label="Previous clips"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
             <button class="community__arrow community__arrow--next" type="button" data-community-next data-l10n-aria-label="ui.community.next" aria-label="Next clips"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.6 18.6 10 20l8-8-8-8-1.4 1.4 6.6 6.6z"/></svg></button>
+          </div>
+        </div>
+      </section>
+      <section class="gameplay" id="videos" aria-labelledby="videos-title" data-videos data-src="./community/videos.json" hidden>
+        <div class="container">
+          <span class="community__eyebrow" data-l10n="ui.videos.eyebrow">Videos</span>
+          <h2 id="videos-title" class="title" data-l10n="ui.videos.title">Gameplay from the community</h2>
+          <p class="community__total"><strong data-videos-count></strong> <span data-l10n="ui.videos.videos_label">videos</span> · <strong data-videos-views></strong> <span data-l10n="ui.videos.views_label">views</span> · <strong data-videos-languages></strong> <span data-l10n="ui.videos.languages_label">languages</span></p>
+          <div class="gameplay__chips" data-videos-chips role="group" data-l10n-aria-label="ui.videos.filter" aria-label="Filter by language"></div>
+          <div class="gameplay__grid">
+            <div class="gameplay__main">
+              <div class="trailer__player gameplay__player" data-videos-player></div>
+              <div class="gameplay__meta">
+                <p class="gameplay__title" data-videos-title></p>
+                <p class="gameplay__by"><a data-videos-author target="_blank" rel="noopener" data-analytics-event="Video Credit Click"></a> · <span data-videos-stats></span></p>
+              </div>
+            </div>
+            <ol class="gameplay__list" data-videos-list></ol>
           </div>
         </div>
       </section>
@@ -204,6 +223,6 @@
       </div>
     </footer>
     <script id="presskit-localization" type="application/json" data-src="./localization.json"></script>
-    <script src="./js/presskit-page.js?v=20261205-voices3"></script>
+    <script src="./js/presskit-page.js?v=20261205-videos1"></script>
   </body>
 </html>

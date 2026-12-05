@@ -10,6 +10,8 @@ const DIR = path.dirname(fileURLToPath(import.meta.url))
 const SITE_JSON = process.env.RADAR_SITE_JSON || path.join(DIR, '../../pages/community/community.json')
 // Unlisted team panel (not linked anywhere on the site).
 const PANEL_JSON = path.join(path.dirname(SITE_JSON), 'panel-yhqdojqq/data.json')
+// Long (horizontal) YouTube videos, for the home page's Videos section. Built from the posts marked "video".
+const VIDEOS_JSON = path.join(path.dirname(SITE_JSON), 'videos.json')
 const FILES = { config: 'config.json', db: 'db.json', creators: 'creators.json' }
 const load = (f, fallback) => fs.existsSync(path.join(DIR, f)) ? JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')) : fallback
 const save = (f, data) => fs.writeFileSync(path.join(DIR, f), JSON.stringify(data, null, 1) + '\n')
@@ -372,7 +374,7 @@ async function check (args) {
 
 function setStatus (args) {
   const [ref, status] = args
-  const valid = ['nuevo', 'aprobado', 'descartado', 'revisar', 'en-sitio']
+  const valid = ['nuevo', 'aprobado', 'descartado', 'revisar', 'en-sitio', 'video']
   if (!valid.includes(status)) return console.log('Estados: ' + valid.join(', '))
   const k = Object.keys(db.posts).find(k => k === ref || k.endsWith(':' + ref))
   if (!k) return console.log('No encuentro', ref)
@@ -487,9 +489,9 @@ async function site () {
       // SOCS=CAI answers the cookie-consent prompt (rejecting cookies), which otherwise redirects every request.
       const res = await fetch('https://www.youtube.com/shorts/' + p.id, { headers: { 'user-agent': UA, cookie: 'SOCS=CAI' }, redirect: 'manual' })
       if (res.status !== 200) {
-        p.status = 'descartado'
+        p.status = 'video'
         p.reason = 'video horizontal'
-        console.log(`  - ${p.author}: video horizontal, no va al carrusel`)
+        console.log(`  > ${p.author}: video horizontal, va a la sección Videos`)
         continue
       }
       // The page (unlike the player API) carries the "Includes paid promotion" overlay.
@@ -513,7 +515,40 @@ async function site () {
   list.sort((a, b) => (b.views || 0) - (a.views || 0))
   fs.writeFileSync(SITE_JSON, '[\n' + list.map(i => '  ' + JSON.stringify(i).replace(/,"/g, ', "').replace(/":/g, '": ').replace(/^\{/, '{ ').replace(/\}$/, ' }')).join(',\n') + '\n]\n')
   console.log(`Sitio: ${added} posts agregados, ${changed} visitas actualizadas, ${list.length} en el carrusel.`)
+  writeVideos()
   finish('site', [])
+}
+
+// Guess a video's language from its title and description, for the language filter.
+// Wrong guesses can be fixed by hand in videos.json: a "lang" already there is kept.
+function langOf (p) {
+  const text = [p.title, p.desc].join(' ')
+  if (/[\uac00-\ud7af]/.test(text)) return 'ko'
+  if (/[\u3040-\u30ff]/.test(text)) return 'ja'
+  if (/[\u4e00-\u9fff]/.test(text)) return 'zh'
+  if (/[\u0400-\u04ff]/.test(text)) return 'ru'
+  // Turkish letters without the i flag: with it, "ı" would match every capital I.
+  if (/[ğışŞİĞ]/.test(text) || /\b(bir|oyun|oynadık|bölüm|türkçe)\b/i.test(text)) return 'tr'
+  if (/[ãõç]|\b(jogo|jogando|basquete|amigos|pra|com os|você)\b/i.test(text)) return 'pt'
+  if (/ñ|\b(juego|jugando|baloncesto|amigos|partida)\b/i.test(text)) return 'es'
+  if (/\b(jeu|avec|découverte|joueurs)\b/i.test(text)) return 'fr'
+  if (/\b(spiel|spielen|mit freunden)\b/i.test(text)) return 'de'
+  return 'en'
+}
+
+// The Videos section lists every post marked "video", most watched first.
+// Like the carousel, it keeps whichever view count is higher (the site refreshes it every 6 hours too).
+function writeVideos () {
+  const old = fs.existsSync(VIDEOS_JSON) ? JSON.parse(fs.readFileSync(VIDEOS_JSON, 'utf8')) : []
+  const byId = new Map(old.map(i => [i.id, i]))
+  const list = Object.values(db.posts).filter(p => p.platform === 'youtube' && p.status === 'video').map(p => {
+    const prev = byId.get(p.id) || {}
+    if (prev.views > p.views) { p.views = prev.views; track(p) }
+    return { id: p.id, author: p.author, title: p.title || '', lang: prev.lang || langOf(p), date: p.date || '', views: Math.max(p.views || 0, prev.views || 0) }
+  })
+  list.sort((a, b) => b.views - a.views)
+  fs.writeFileSync(VIDEOS_JSON, '[\n' + list.map(i => '  ' + JSON.stringify(i).replace(/,"/g, ', "').replace(/":/g, '": ').replace(/^\{/, '{ ').replace(/\}$/, ' }')).join(',\n') + '\n]\n')
+  console.log(`Videos: ${list.length} en la sección.`)
 }
 
 // One-time import of what is already on the site, so the first scan doesn't re-find it.
@@ -584,6 +619,7 @@ function writePanel () {
   if (!fs.existsSync(path.dirname(PANEL_JSON))) return
   const site = fs.existsSync(SITE_JSON) ? JSON.parse(fs.readFileSync(SITE_JSON, 'utf8')) : []
   const onSite = new Map(site.map(i => [key(i.platform, i.id), i]))
+  if (fs.existsSync(VIDEOS_JSON)) for (const v of JSON.parse(fs.readFileSync(VIDEOS_JSON, 'utf8'))) onSite.set(key('youtube', v.id), v)
   const posts = Object.values(db.posts).map(p => {
     const item = onSite.get(key(p.platform, p.id))
     return {
@@ -631,10 +667,10 @@ const help = `Radar DUNK
   refresh [--all]                     solo actualizar visitas (las que tocan según antigüedad)
   add <link> [--views N] [--likes N] [--title "..."] agregar un post a mano (TikTok e Instagram van así)
   check <links o archivo.txt>         verificar links encontrados a mano (TikTok, YouTube)
-  set <id> <estado>                   nuevo | aprobado | descartado | revisar | en-sitio
+  set <id> <estado>                   nuevo | aprobado | descartado | revisar | en-sitio | video (horizontal, sección Videos)
   recheck                             volver a aplicar las reglas a lo que está "para revisar"
   creator <@handle> [--jestr|--no-jestr] [--platform p] [--tiktok @x] [--instagram @x] [--no-watch]
-  site                                pasar visitas al carrusel y listar aprobados que faltan
+  site                                pasar visitas al carrusel y a videos.json, agregar aprobados que faltan
   seed                                importar lo que ya está en el sitio (una vez)
   report                              regenerar report.md y posts.csv`
 

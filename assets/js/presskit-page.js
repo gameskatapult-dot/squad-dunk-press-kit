@@ -553,6 +553,200 @@
     new MutationObserver(formatCommunityCounts).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] })
   }
 
+  // Long community videos from videos.json (written by tools/radar/radar.mjs), most watched first,
+  // with the visitor's own language moved to the front. One big player plus an "up next" list;
+  // YouTube's player only loads when a video is asked for. The section stays hidden until it has one.
+  async function setupVideos () {
+    const section = document.querySelector('[data-videos]')
+    const player = section && section.querySelector('[data-videos-player]')
+    const list = section && section.querySelector('[data-videos-list]')
+    const chips = section && section.querySelector('[data-videos-chips]')
+    if (!player || !list) return
+
+    let videos = []
+    try {
+      const response = await fetch(section.dataset.src, { cache: 'no-cache' })
+      if (response.ok) videos = await response.json()
+    } catch (error) {}
+    videos = Array.isArray(videos) ? videos.filter(function (video) { return video && video.id }) : []
+    if (!videos.length) return
+
+    const text = function (path, fallback) {
+      const value = activeTranslation && getPathValue(activeTranslation, path)
+      return typeof value === 'string' ? value : fallback
+    }
+    const handle = function (video) {
+      try { return decodeURIComponent(video.author || '') } catch (error) { return video.author || '' }
+    }
+    const thumb = function (video) { return 'https://i.ytimg.com/vi/' + video.id + '/hq720.jpg' }
+    const fallbackThumb = function (img, video) {
+      img.addEventListener('error', function () { img.src = 'https://i.ytimg.com/vi/' + video.id + '/hqdefault.jpg' }, { once: true })
+    }
+    const languageName = function (code) {
+      try {
+        const name = new Intl.DisplayNames([code], { type: 'language' }).of(code)
+        return name.charAt(0).toLocaleUpperCase(code) + name.slice(1)
+      } catch (error) { return code.toUpperCase() }
+    }
+
+    let filter = ''
+    let current = null
+    let playing = false
+
+    function ordered () {
+      const own = (document.documentElement.lang || 'en').slice(0, 2)
+      return videos
+        .filter(function (video) { return !filter || video.lang === filter })
+        .slice()
+        .sort(function (a, b) { return (b.lang === own) - (a.lang === own) || (b.views || 0) - (a.views || 0) })
+    }
+
+    function showMain (video, autoplay) {
+      current = video
+      player.innerHTML = ''
+      if (autoplay) {
+        const frame = document.createElement('iframe')
+        frame.src = 'https://www.youtube.com/embed/' + video.id + '?autoplay=1&rel=0&playsinline=1'
+        frame.title = video.title || 'YouTube'
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+        frame.allowFullscreen = true
+        frame.referrerPolicy = 'strict-origin-when-cross-origin'
+        player.appendChild(frame)
+        playing = true
+      } else {
+        const start = document.createElement('button')
+        start.type = 'button'
+        start.className = 'trailer__start'
+        start.setAttribute('data-analytics-event', 'Video Play')
+        start.setAttribute('aria-label', (video.title || 'Video') + ' — ' + handle(video))
+        const img = document.createElement('img')
+        img.src = thumb(video)
+        img.alt = ''
+        img.loading = 'lazy'
+        fallbackThumb(img, video)
+        start.appendChild(img)
+        start.insertAdjacentHTML('beforeend', '<span class="gameplay__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span>')
+        start.addEventListener('click', function () { showMain(video, true) })
+        player.appendChild(start)
+        playing = false
+      }
+      section.querySelector('[data-videos-title]').textContent = video.title || ''
+      const author = section.querySelector('[data-videos-author]')
+      author.textContent = handle(video)
+      author.href = 'https://www.youtube.com/watch?v=' + video.id
+      const stats = section.querySelector('[data-videos-stats]')
+      stats.innerHTML = ''
+      const views = document.createElement('span')
+      views.setAttribute('data-community-count', video.views || 0)
+      views.appendChild(document.createElement('span'))
+      stats.appendChild(views)
+      const label = document.createElement('span')
+      label.setAttribute('data-l10n', 'ui.videos.views_label')
+      label.textContent = text('ui.videos.views_label', 'views')
+      stats.appendChild(document.createTextNode(' '))
+      stats.appendChild(label)
+      list.querySelectorAll('li').forEach(function (li) {
+        const on = li.getAttribute('data-id') === video.id
+        li.classList.toggle('is-current', on)
+        li.querySelector('button').setAttribute('aria-current', on ? 'true' : 'false')
+        const badge = li.querySelector('.gameplay__now')
+        if (badge) badge.hidden = !on
+      })
+      formatCommunityCounts()
+    }
+
+    function renderList () {
+      const items = ordered()
+      list.innerHTML = ''
+      items.forEach(function (video) {
+        const li = document.createElement('li')
+        li.setAttribute('data-id', video.id)
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.setAttribute('data-analytics-event', 'Video Play')
+        const box = document.createElement('span')
+        box.className = 'gameplay__thumb'
+        const img = document.createElement('img')
+        img.src = thumb(video)
+        img.alt = ''
+        img.loading = 'lazy'
+        fallbackThumb(img, video)
+        box.appendChild(img)
+        const badge = document.createElement('span')
+        badge.className = 'gameplay__now'
+        badge.setAttribute('data-l10n', 'ui.videos.now_playing')
+        badge.textContent = text('ui.videos.now_playing', 'Now playing')
+        badge.hidden = true
+        box.appendChild(badge)
+        const info = document.createElement('span')
+        const name = document.createElement('span')
+        name.className = 'gameplay__name'
+        name.textContent = video.title || ''
+        const sub = document.createElement('span')
+        sub.className = 'gameplay__sub'
+        sub.textContent = handle(video) + ' · '
+        const views = document.createElement('span')
+        views.setAttribute('data-community-count', video.views || 0)
+        views.appendChild(document.createElement('span'))
+        sub.appendChild(views)
+        info.appendChild(name)
+        info.appendChild(sub)
+        button.appendChild(box)
+        button.appendChild(info)
+        button.addEventListener('click', function () {
+          showMain(video, true)
+          if (window.matchMedia('(max-width: 900px)').matches) player.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        })
+        li.appendChild(button)
+        list.appendChild(li)
+      })
+      list.scrollTop = 0
+      list.scrollLeft = 0
+      showMain(items[0], false)
+    }
+
+    // Language filter: only the languages there are videos in, most common first, each in its own name.
+    const counts = {}
+    videos.forEach(function (video) { if (video.lang) counts[video.lang] = (counts[video.lang] || 0) + 1 })
+    const languages = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] })
+    if (chips && languages.length > 1) {
+      const add = function (code, label, l10n) {
+        const chip = document.createElement('button')
+        chip.type = 'button'
+        chip.textContent = label
+        if (l10n) chip.setAttribute('data-l10n', l10n)
+        chip.setAttribute('aria-pressed', code === filter ? 'true' : 'false')
+        chip.addEventListener('click', function () {
+          filter = code
+          chips.querySelectorAll('button').forEach(function (other) { other.setAttribute('aria-pressed', other === chip ? 'true' : 'false') })
+          renderList()
+        })
+        chips.appendChild(chip)
+      }
+      add('', text('ui.videos.all', 'All'), 'ui.videos.all')
+      languages.forEach(function (code) { add(code, languageName(code)) })
+    }
+
+    // Headline figures, views rounded down like the carousel's ("190K+").
+    const sum = videos.reduce(function (acc, video) { return acc + (video.views || 0) }, 0)
+    const unit = Math.pow(10, Math.max(0, String(Math.round(sum)).length - 2))
+    section.querySelector('[data-videos-count]').textContent = videos.length
+    section.querySelector('[data-videos-languages]').textContent = languages.length
+    const total = section.querySelector('[data-videos-views]')
+    total.setAttribute('data-community-count', Math.floor(sum / unit) * unit)
+    total.setAttribute('data-community-suffix', '+')
+    total.appendChild(document.createElement('span'))
+
+    renderList()
+    section.hidden = false
+    formatCommunityCounts()
+    // A new site language moves its videos to the front, unless one is already playing.
+    window.addEventListener('presskit:languagechange', function () {
+      if (!playing) renderList()
+      formatCommunityCounts()
+    })
+  }
+
   // Articles about DUNK from press.json (written by tools/radar/press.mjs), newest first.
   // Each card links out to the article; headlines stay in the outlet's own language.
   async function setupPress () {
@@ -1303,7 +1497,7 @@
     setupTrailer()
     // These fill in from JSON and push the sections below them down, so a #section arrival is
     // repeated once they are in, unless the visitor has started scrolling by then.
-    const loading = [setupCommunity(), setupPress(), setupVoices()]
+    const loading = [setupCommunity(), setupVideos(), setupPress(), setupVoices()]
     setupHangoutVideos()
     setupDiscordInvite()
     setupSteamWidgets()
