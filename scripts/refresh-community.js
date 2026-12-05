@@ -1,12 +1,18 @@
-// Refreshes view and like counts in pages/community/community.json from the public
-// YouTube and TikTok pages, then re-sorts by views. Instagram hides its counts from
+// Refreshes view and like counts in pages/community/community.json (carousel) and
+// pages/community/videos.json (long YouTube videos) from the public YouTube and TikTok
+// pages, then re-sorts by views. Instagram hides its counts from
 // logged-out visitors, so those entries keep whatever was last entered by hand.
 // A count is only replaced when the page clearly returned one; anything odd keeps the old value.
 
 const fs = require('fs')
 const path = require('path')
 
-const listPath = path.resolve(__dirname, '..', 'pages', 'community', 'community.json')
+const communityDir = path.resolve(__dirname, '..', 'pages', 'community')
+// videos.json only holds YouTube videos, so its entries carry no platform.
+const lists = [
+  { file: path.join(communityDir, 'community.json'), platformOf: (item) => item.platform },
+  { file: path.join(communityDir, 'videos.json'), platformOf: () => 'youtube' }
+]
 const headers = {
   'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36',
   'accept-language': 'en-US,en;q=0.9',
@@ -54,14 +60,15 @@ function serialize (list) {
   return '[\n' + lines.join(',\n') + '\n]\n'
 }
 
-async function main () {
-  const original = fs.readFileSync(listPath, 'utf8')
+async function refreshList ({ file, platformOf }) {
+  if (!fs.existsSync(file)) return { readable: 0, failed: 0 }
+  const original = fs.readFileSync(file, 'utf8')
   const list = JSON.parse(original)
   let updated = 0
   let failed = 0
 
   for (const item of list) {
-    const read = readers[item.platform]
+    const read = readers[platformOf(item)]
     if (!read) continue
     try {
       const counts = await read(item)
@@ -76,19 +83,30 @@ async function main () {
       if (changed) updated++
     } catch (error) {
       failed++
-      console.warn(`! ${item.platform} ${item.id} (${item.author}): ${error.message}`)
+      console.warn(`! ${platformOf(item)} ${item.id} (${item.author}): ${error.message}`)
     }
     await new Promise((resolve) => setTimeout(resolve, 700))
   }
 
   list.sort((a, b) => (b.views || 0) - (a.views || 0))
   const output = serialize(list)
-  if (output !== original) fs.writeFileSync(listPath, output)
+  if (output !== original) fs.writeFileSync(file, output)
 
   const total = list.reduce((sum, item) => sum + (item.views || 0), 0)
-  console.log(`Updated ${updated} posts, ${failed} unreadable. Total views: ${total}.`)
+  console.log(`${path.basename(file)}: updated ${updated} posts, ${failed} unreadable. Total views: ${total}.`)
+  return { readable: list.filter((item) => readers[platformOf(item)]).length, failed }
+}
+
+async function main () {
+  let readable = 0
+  let failed = 0
+  for (const list of lists) {
+    const result = await refreshList(list)
+    readable += result.readable
+    failed += result.failed
+  }
   // Fail the run when nothing could be read at all, so a blocked runner is noticed.
-  if (failed && failed === list.filter((item) => readers[item.platform]).length) process.exit(1)
+  if (failed && failed === readable) process.exit(1)
 }
 
 main()

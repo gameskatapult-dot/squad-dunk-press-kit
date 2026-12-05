@@ -150,6 +150,14 @@ localization:
           views_label: "views on creator videos"
           prompt: "Post your DUNK clips with #DUNKthegame and we might feature them here."
           prev: "Previous clips"
+        videos:
+          eyebrow: "Videos"
+          title: "Gameplay from the community"
+          views_label: "views"
+          languages_label: "languages"
+          all: "All"
+          now_playing: "Now playing"
+          filter: "Filter by language"
         press:
           title: "What the press is saying"
           articles_label: "articles"
@@ -207,6 +215,7 @@ localization:
           menu: Menu
           sections:
             creators: "Creators"
+            videos: "Videos"
             community: "Community"
             press: "Press"
             announcement: "Announcement"
@@ -474,6 +483,14 @@ localization:
           views_label: "visualizaciones en videos de creadores"
           prompt: "Sube tus clips de DUNK con #DUNKthegame y puede que salgan aquí."
           prev: "Clips anteriores"
+        videos:
+          eyebrow: "Videos"
+          title: "Gameplay de la comunidad"
+          views_label: "visualizaciones"
+          languages_label: "idiomas"
+          all: "Todos"
+          now_playing: "Reproduciendo"
+          filter: "Filtrar por idioma"
         press:
           title: "Lo que dice la prensa"
           articles_label: "artículos"
@@ -531,6 +548,7 @@ localization:
           menu: Menú
           sections:
             creators: "Creadores"
+            videos: "Videos"
             community: "Comunidad"
             press: "Prensa"
             announcement: "Anuncio"
@@ -799,6 +817,14 @@ localization:
           views_label: "просмотров роликов авторов"
           prompt: "Публикуйте клипы DUNK с тегом #DUNKthegame — возможно, мы покажем их здесь."
           prev: "Предыдущие клипы"
+        videos:
+          eyebrow: "Видео"
+          title: "Геймплей от сообщества"
+          views_label: "просмотров"
+          languages_label: "языков"
+          all: "Все"
+          now_playing: "Сейчас играет"
+          filter: "Фильтр по языку"
         press:
           title: "Что пишет пресса"
           articles_label: "статей"
@@ -856,6 +882,7 @@ localization:
           menu: Меню
           sections:
             creators: "Авторы"
+            videos: "Видео"
             community: "Сообщество"
             press: "Пресса"
             announcement: "Анонс"
@@ -1094,6 +1121,14 @@ localization:
           views_label: "クリエイター動画の総再生数"
           prompt: "#DUNKthegame を付けてDUNKのクリップを投稿すると、ここで紹介されるかも。"
           prev: "前のクリップ"
+        videos:
+          eyebrow: "動画"
+          title: "コミュニティのプレイ動画"
+          views_label: "回再生"
+          languages_label: "言語"
+          all: "すべて"
+          now_playing: "再生中"
+          filter: "言語で絞り込む"
         press:
           title: "メディア掲載"
           articles_label: "件の記事"
@@ -1151,6 +1186,7 @@ localization:
           menu: メニュー
           sections:
             creators: "クリエイター"
+            videos: "動画"
             community: "コミュニティ"
             press: "プレス"
             announcement: "アナウンス"
@@ -1380,6 +1416,14 @@ localization:
           views_label: "创作者视频总播放量"
           prompt: "带上 #DUNKthegame 发布你的友尽大扣篮片段，说不定会出现在这里。"
           prev: "上一组片段"
+        videos:
+          eyebrow: "视频"
+          title: "来自社区的游戏实况"
+          views_label: "次观看"
+          languages_label: "种语言"
+          all: "全部"
+          now_playing: "正在播放"
+          filter: "按语言筛选"
         press:
           title: "媒体怎么说"
           articles_label: "篇文章"
@@ -1437,6 +1481,7 @@ localization:
           menu: 菜单
           sections:
             creators: "创作者"
+            videos: "视频"
             community: "社区"
             press: "媒体报道"
             announcement: "公告"
@@ -1693,6 +1738,14 @@ localization:
           views_label: "Aufrufe auf Creator-Videos"
           prompt: "Poste deine DUNK-Clips mit #DUNKthegame – vielleicht zeigen wir sie hier."
           prev: "Vorherige Clips"
+        videos:
+          eyebrow: "Videos"
+          title: "Gameplay aus der Community"
+          views_label: "Aufrufe"
+          languages_label: "Sprachen"
+          all: "Alle"
+          now_playing: "Läuft gerade"
+          filter: "Nach Sprache filtern"
         press:
           title: "Was die Presse sagt"
           articles_label: "Artikel"
@@ -1750,6 +1803,7 @@ localization:
           menu: Menü
           sections:
             creators: "Creator"
+            videos: "Videos"
             community: "Community"
             press: "Presse"
             announcement: "Ankündigung"
@@ -2019,6 +2073,14 @@ localization:
           views_label: "vues sur les vidéos de créateurs"
           prompt: "Publiez vos clips de DUNK avec #DUNKthegame : ils pourraient apparaître ici."
           prev: "Clips précédents"
+        videos:
+          eyebrow: "Vidéos"
+          title: "Le gameplay de la communauté"
+          views_label: "vues"
+          languages_label: "langues"
+          all: "Toutes"
+          now_playing: "En cours"
+          filter: "Filtrer par langue"
         press:
           title: "Ce qu'en dit la presse"
           articles_label: "articles"
@@ -2076,6 +2138,7 @@ localization:
           menu: Menu
           sections:
             creators: "Créateurs"
+            videos: "Vidéos"
             community: "Communauté"
             press: "Presse"
             announcement: "Annonce"
@@ -2346,6 +2409,14 @@ localization:
           views_label: "visualizações em vídeos de criadores"
           prompt: "Publique seus clipes de DUNK com #DUNKthegame e eles podem aparecer aqui."
           prev: "Clipes anteriores"
+        videos:
+          eyebrow: "Vídeos"
+          title: "Gameplay da comunidade"
+          views_label: "visualizações"
+          languages_label: "idiomas"
+          all: "Todos"
+          now_playing: "Tocando agora"
+          filter: "Filtrar por idioma"
         press:
           title: "O que a imprensa está dizendo"
           articles_label: "artigos"
@@ -2403,6 +2474,7 @@ localization:
           menu: Menu
           sections:
             creators: "Criadores"
+            videos: "Vídeos"
             community: "Comunidade"
             press: "Imprensa"
             announcement: "Anúncio"
