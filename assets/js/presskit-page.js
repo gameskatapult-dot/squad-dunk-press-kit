@@ -722,7 +722,7 @@
     videos.forEach(function (video) { observer.observe(video) })
   }
 
-  // Fan tweets from tweets.json (written by tools/radar/tweets.mjs) in two rows drifting opposite ways.
+  // Fan tweets from tweets.json (written by tools/radar/tweets.mjs) in rows (three once there are 18+) drifting opposite ways.
   // Each row repeats its quotes until half of it is wider than the screen, then doubles itself, so the
   // -50% loop never shows a gap. The repeats are hidden from screen readers and the keyboard.
   async function setupVoices () {
@@ -773,8 +773,11 @@
       return link
     }
 
-    const half = Math.ceil(items.length / 2)
-    const groups = items.length > 3 ? [items.slice(0, half), items.slice(half)] : [items]
+    // Three rows once there are enough quotes to keep each row varied, two below that.
+    const rowCount = items.length >= 18 ? 3 : items.length > 3 ? 2 : 1
+    const size = Math.ceil(items.length / rowCount)
+    const groups = []
+    for (let start = 0; start < items.length; start += size) groups.push(items.slice(start, start + size))
     section.hidden = false
     groups.forEach(function (group, index) {
       const row = document.createElement('div')
