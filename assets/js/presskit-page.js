@@ -727,10 +727,9 @@
       languages.forEach(function (code) { add(code, languageName(code)) })
     }
 
-    // Headline figures, views rounded down like the carousel's ("190K+").
+    // Headline figures (views and languages), views rounded down like the carousel's ("190K+").
     const sum = videos.reduce(function (acc, video) { return acc + (video.views || 0) }, 0)
     const unit = Math.pow(10, Math.max(0, String(Math.round(sum)).length - 2))
-    section.querySelector('[data-videos-count]').textContent = videos.length
     section.querySelector('[data-videos-languages]').textContent = languages.length
     const total = section.querySelector('[data-videos-views]')
     total.setAttribute('data-community-count', Math.floor(sum / unit) * unit)

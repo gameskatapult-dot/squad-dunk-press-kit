@@ -153,7 +153,6 @@ localization:
         videos:
           eyebrow: "Videos"
           title: "Gameplay from the community"
-          videos_label: "videos"
           views_label: "views"
           languages_label: "languages"
           all: "All"
@@ -487,7 +486,6 @@ localization:
         videos:
           eyebrow: "Videos"
           title: "Gameplay de la comunidad"
-          videos_label: "videos"
           views_label: "visualizaciones"
           languages_label: "idiomas"
           all: "Todos"
@@ -822,7 +820,6 @@ localization:
         videos:
           eyebrow: "Видео"
           title: "Геймплей от сообщества"
-          videos_label: "видео"
           views_label: "просмотров"
           languages_label: "языков"
           all: "Все"
@@ -1127,7 +1124,6 @@ localization:
         videos:
           eyebrow: "動画"
           title: "コミュニティのプレイ動画"
-          videos_label: "本の動画"
           views_label: "回再生"
           languages_label: "言語"
           all: "すべて"
@@ -1423,7 +1419,6 @@ localization:
         videos:
           eyebrow: "视频"
           title: "来自社区的游戏实况"
-          videos_label: "个视频"
           views_label: "次观看"
           languages_label: "种语言"
           all: "全部"
@@ -1746,7 +1741,6 @@ localization:
         videos:
           eyebrow: "Videos"
           title: "Gameplay aus der Community"
-          videos_label: "Videos"
           views_label: "Aufrufe"
           languages_label: "Sprachen"
           all: "Alle"
@@ -2082,7 +2076,6 @@ localization:
         videos:
           eyebrow: "Vidéos"
           title: "Le gameplay de la communauté"
-          videos_label: "vidéos"
           views_label: "vues"
           languages_label: "langues"
           all: "Toutes"
@@ -2419,7 +2412,6 @@ localization:
         videos:
           eyebrow: "Vídeos"
           title: "Gameplay da comunidade"
-          videos_label: "vídeos"
           views_label: "visualizações"
           languages_label: "idiomas"
           all: "Todos"
