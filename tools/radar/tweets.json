@@ -172,97 +172,121 @@
  {
   "id": "2127866800339595481",
   "url": "https://x.com/MooCowM8/status/2127866800339595481",
-  "name": "",
+  "name": "Moo cow",
   "handle": "MooCowM8",
   "date": "2026-12-01",
-  "text": "Pls just drop the game already :p some of the most fun I’ve had gaming in so long!"
+  "text": "Pls just drop the game already :p some of the most fun I’ve had gaming in so long!",
+  "likes": 6,
+  "avatar": "tweets/moocowm8.jpg"
  },
  {
   "id": "2128995751569354894",
   "url": "https://x.com/xbladefame/status/2128995751569354894",
-  "name": "",
+  "name": "imadude",
   "handle": "xbladefame",
   "date": "2026-12-04",
-  "text": "this is a great game"
+  "text": "this is a great game",
+  "likes": 0,
+  "avatar": "tweets/xbladefame.jpg"
  },
  {
   "id": "2127578453381922840",
   "url": "https://x.com/therealnuuunu/status/2127578453381922840",
-  "name": "",
+  "name": "nuuunu",
   "handle": "therealnuuunu",
   "date": "2026-12-01",
-  "text": "whoa this game looks awesome"
+  "text": "whoa this game looks awesome",
+  "likes": 2,
+  "avatar": "tweets/therealnuuunu.jpg"
  },
  {
   "id": "2127572907979329910",
   "url": "https://x.com/TomBigNo/status/2127572907979329910",
-  "name": "",
+  "name": "Tom",
   "handle": "TomBigNo",
   "date": "2026-12-01",
-  "text": "That dunk was awesome! 🏀"
+  "text": "That dunk was awesome! 🏀",
+  "likes": 2,
+  "avatar": "tweets/tombigno.jpg"
  },
  {
   "id": "2127548312488472623",
   "url": "https://x.com/AEE_Productions/status/2127548312488472623",
-  "name": "",
+  "name": "Awesomely Exciting Entertainment",
   "handle": "AEE_Productions",
   "date": "2026-11-30",
-  "text": "BRO YOU HAD ME YELLING 'AAAYYYYEEE'"
+  "text": "BRO YOU HAD ME YELLING 'AAAYYYYEEE'",
+  "likes": 0,
+  "avatar": "tweets/aee_productions.jpg"
  },
  {
   "id": "2128678764351480072",
   "url": "https://x.com/KanekitoGames/status/2128678764351480072",
-  "name": "",
+  "name": "Kanekito Games",
   "handle": "KanekitoGames",
   "date": "2026-12-04",
-  "text": "Wanna try this out so bad, hoping I get picked on the next playtest"
+  "text": "Wanna try this out so bad, hoping I get picked on the next playtest",
+  "likes": 0,
+  "avatar": "tweets/kanekitogames.jpg"
  },
  {
   "id": "2127712361666560312",
   "url": "https://x.com/JaIjayyo/status/2127712361666560312",
-  "name": "",
+  "name": "Ig ҉r",
   "handle": "JaIjayyo",
   "date": "2026-12-01",
-  "text": "release the game please please"
+  "text": "release the game please please",
+  "likes": 0,
+  "avatar": "tweets/jaijayyo.jpg"
  },
  {
   "id": "2115485315234169244",
   "url": "https://x.com/ElPirzX/status/2115485315234169244",
-  "name": "",
+  "name": "Nicholas Price",
   "handle": "ElPirzX",
   "date": "2026-10-28",
-  "text": "This looks dope actually"
+  "text": "This looks dope actually",
+  "likes": 1,
+  "avatar": "tweets/elpirzx.jpg"
  },
  {
   "id": "2115522380181193041",
   "url": "https://x.com/patsuan69/status/2115522380181193041",
-  "name": "",
+  "name": "patsuan",
   "handle": "patsuan69",
   "date": "2026-10-28",
-  "text": "this looks fire"
+  "text": "this looks fire",
+  "likes": 1,
+  "avatar": "tweets/patsuan69.jpg"
  },
  {
   "id": "2128450590300918002",
   "url": "https://x.com/jerrybeans42/status/2128450590300918002",
-  "name": "",
+  "name": "じぇりーびーんず",
   "handle": "jerrybeans42",
   "date": "2026-12-03",
-  "text": "There are many people in Japan eagerly waiting for the release."
+  "text": "There are many people in Japan eagerly waiting for the release.",
+  "likes": 0,
+  "avatar": "tweets/jerrybeans42.jpg"
  },
  {
   "id": "2122325877610709122",
   "url": "https://x.com/1f14sh/status/2122325877610709122",
-  "name": "",
+  "name": "F14sh",
   "handle": "1f14sh",
   "date": "2026-11-16",
-  "text": "Cant wait!!!"
+  "text": "Cant wait!!!",
+  "likes": 1,
+  "avatar": "tweets/1f14sh.jpg"
  },
  {
   "id": "2128924369267408958",
   "url": "https://x.com/ColoringSquared/status/2128924369267408958",
-  "name": "",
+  "name": "Coloring Squared Math",
   "handle": "ColoringSquared",
   "date": "2026-12-04",
-  "text": "That's amazing!"
+  "text": "That's amazing!",
+  "likes": 0,
+  "avatar": "tweets/coloringsquared.jpg"
  }
 ]
