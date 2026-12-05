@@ -219,13 +219,15 @@ async function api(req, env, user, path) {
 async function runSync(env) {
   const report = await syncAll(env);
   try { const r = await relabelOnce(env); if (r) report.relabel = r; } catch (e) { report.relabel = { error: String(e.message || e) }; }
-  try { report.ai = await classifyPending(env, Math.min(15, 46 - (report.calls || BUDGET))); } catch (e) { report.ai = { error: String(e.message || e) }; }
-  // Playtests nuevos (una vez por hora) y, con todo lo nuevo ya leído por la IA, un paso de los temas por playtest.
   try { await ensureTables(env); const r = await refreshPlaytests(env); if (r) report.playtests = r; } catch (e) { report.playtests = { error: String(e.message || e) }; }
   try { const n = await applyTeamVerdicts(env); if (n) report.team_verdicts = n; } catch (e) { report.team_verdicts = { error: String(e.message || e) }; }
-  if (report.ai && !report.ai.error && report.ai.left === 0) {
-    try { const r = await topicsStep(env); if (r) report.topics = r; } catch (e) { report.topics = { error: String(e.message || e) }; }
-  }
+  // Durante un playtest llega feedback sin parar y la clasificación se comía toda la cuota diaria de IA: los temas nunca avanzaban.
+  // Ahora, una de cada dos pasadas, los temas van PRIMERO (así tienen su parte de la cuota); en las otras, solo si no queda nada por clasificar.
+  const topicsFirst = Math.floor(Date.now() / 300000) % 2 === 0;
+  const step = async () => { try { const r = await topicsStep(env); if (r) report.topics = r; } catch (e) { report.topics = { error: String(e.message || e) }; } };
+  if (topicsFirst) await step();
+  try { report.ai = await classifyPending(env, Math.min(15, 46 - (report.calls || BUDGET))); } catch (e) { report.ai = { error: String(e.message || e) }; }
+  if (!topicsFirst && report.ai && !report.ai.error && report.ai.left === 0) await step();
   return report;
 }
 
