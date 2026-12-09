@@ -82,14 +82,14 @@ localization:
         heading: WHAT IS DUNK?
         short:
           title: SHORT DESCRIPTION
-          text: A first-person 1-6 player basketball game where every physics-based pass, block, and
+          text: A first-person 1-8 player basketball game where every physics-based pass, block, and
             DUNK comes down to skill. Hit unique courts across the universe, hang out over
             proximity chat, or finesse your 1st-person skills in solo play. Unlock new
             looks, emotes, and more, to flex on your mates!
         long:
           title: LONG DESCRIPTION
           paragraphs:
-            - A first-person basketball game for 1-6 players in matches of 1v1 to 3v3.
+            - A first-person basketball game for 1-8 players in matches of 1v1 to 4v4.
               Hang out with friends over proximity chat or let your skills do the talking
               as you intercept, tackle, pass, and DUNK.
         key_features_title: Features
@@ -127,7 +127,7 @@ localization:
               courts and make a name for yourself.
 
 
-              Play however you choose online, with matches up to 3v3 available for solo
+              Play however you choose online, with matches up to 4v4 available for solo
               players and teams. Set up a private 5v1 lobby and see just how long your
               friend Alex can hold on! Join our Discord to find players and a community to
               play with.
@@ -182,7 +182,7 @@ localization:
           platform: "Platform"
           platform_value: "PC · Steam"
           players: "Players"
-          players_value: "1⁠–⁠6 · online 1v1 to 3v3"
+          players_value: "1⁠–⁠8 · online 1v1 to 4v4"
           release: "Release"
           release_value: "To be announced"
           price: "Price"
@@ -204,7 +204,7 @@ localization:
             about: About
             press: Press
           eyebrow: Gameplay video
-          tagline: First-person basketball for 1⁠–⁠6 players. From 1v1 to 3v3.
+          tagline: First-person basketball for 1⁠–⁠8 players. From 1v1 to 4v4.
           play: Watch gameplay video
           close: Close video
           fallback: Open on YouTube
@@ -286,8 +286,8 @@ localization:
         features:
           title: Features
           items:
-            - First-person basketball for 1⁠–⁠6 players
-            - Online matches from 1v1 to 3v3
+            - First-person basketball for 1⁠–⁠8 players
+            - Online matches from 1v1 to 4v4
             - Physics-based passing, blocking, tackling and dunking
             - Solo play to hone your skills
             - Proximity chat
@@ -392,17 +392,17 @@ localization:
         heading: ¿QUÉ ES DUNK?
         short:
           title: DESCRIPCIÓN CORTA
-          text: Un juego de básquetbol en primera persona para 1⁠–⁠6 jugadores donde cada pase,
-            bloqueo y DUNK basado en físicas depende de tu habilidad. Recorre canchas
-            únicas por el universo, conversa por chat de proximidad o perfecciona tu juego
-            en solitario. ¡Desbloquea nuevas apariencias, gestos y mucho más para presumir
-            ante tus amigos!
+          text: Un juego de baloncesto en primera persona para 1-8 jugadores en el que cada pase,
+            tapón y mate con físicas depende de tu habilidad. Juega en canchas singulares
+            por el cosmos, charla en el chat de proximidad o entrena en solitario.
+            ¡Desbloquea aspectos, gestos y más para fardar ante la peña!
         long:
           title: DESCRIPCIÓN LARGA
           paragraphs:
-            - Un juego de básquetbol en primera persona para 1⁠–⁠6 jugadores, con partidas
-              de 1v1 a 3v3. Pasa el rato con amigos por chat de proximidad o deja que tu
-              habilidad hable mientras interceptas, derribas, pasas y haces DUNK.
+            - Un juego de baloncesto en primera persona para 1-8 jugadores con partidas
+              desde 1c1 hasta 4c4. Charla con amigos a través del chat de proximidad o
+              deja que tu habilidad hable por sí sola interceptando, cargando, pasando y
+              haciendo mates.
         keyFeaturesTitle: Características principales
         keyFeatures:
           - icon: ""
@@ -411,7 +411,7 @@ localization:
               acción, no desde una cámara distante.
           - icon: ""
             title: SIENTE LA FÍSICA
-            body: DUNK usa mecánicas basadas en físicas para que el básquetbol se sienta más vivo,
+            body: DUNK usa mecánicas basadas en físicas para que el baloncesto se sienta más vivo,
               físico e impredecible. Bloqueos, tiros, robos, rebotes, movimiento y
               contacto forman parte de cada momento.
           - icon: ""
@@ -428,41 +428,42 @@ localization:
               equipo.
         key_features:
           - icon: ""
-            title: A jugar
+            title: La vida puede ser maravillosa
             body: >-
-              Disfruta una experiencia de básquetbol en primera persona fácil de aprender
-              y difícil de dominar, para jugadores de todos los niveles. Aprende a
-              calcular tus tiros, elegir el pase correcto y robar la pelota, o súmate al
-              caos y disfruta pasando el rato con amigos. Pasa de preguntar «¿cómo entró
-              eso?» a «lo hice totalmente a propósito».
+              Disfruta de un juego de baloncesto en primera persona fácil de aprender pero
+              difícil de dominar, para jugones de todos los niveles. Aprende a calcular
+              tus tiros, busca el pase adecuado y roba el balón, o contribuye al caos y
+              disfruta pasando el rato con los amigos. Pasa de preguntarte cómo ha podido
+              entrar el balón a afirmar rotundamente que sabías lo que hacías.
 
 
-              Los equipos y jugadores más fuertes sacarán a relucir sus Bulls interiores y
-              aprenderán a defender y atacar como una unidad. (No te preocupes: esperamos
-              que la mayoría termine entre insultos amistosos y caos general).
+              Los equipos y jugadores potentes canalizaréis el espíritu de los Bulls y
+              aprenderéis a colaborar para defender y atacar en sincronía (tranquis,
+              seguro que la mayoría acabáis poniéndoos a parir y liándola parda).
           - icon: ""
-            title: Las canchas te esperan
+            title: La cancha te espera
             body: >-
-              Desde el clásico patio de colegio hasta la luna, cada cancha tiene
-              características únicas que dominar. Usa las lianas de la jungla y aprovecha
-              la baja gravedad en la luna para sacar ventaja a tus rivales.
+              Lánzate a las canchas, desde el típico patio de colegio hasta la luna, cada
+              una con características particulares para dominar. Usa las lianas de la
+              selva y saca todo el partido a la baja gravedad de la luna para llevarle la
+              delantera a tus rivales.
 
 
-              Algunas canchas incluso podrían esconder secretos que vale la pena
-              investigar: ¿qué estará esperando ese mono en la jungla?
+              Puede que algunas canchas incluso escondan secretos que valgan la pena
+              investigar. Por ejemplo: ¿a qué está esperando el monete de la selva?
           - icon: ""
-            title: Competencia entre amigos
+            title: Rivalidad sana
             body: >-
-              ¿Qué sería de una partida de básquetbol sin un poco de bromas entre amigos?
-              El chat de proximidad, los cosméticos desbloqueables y los gestos te
-              permiten presumir ante tus rivales, siempre que puedas respaldarlo en la
-              cancha y hacerte un nombre.
+              ¿Qué pachanga de baloncesto no tiene piques amistosos? El chat de
+              proximidad, los artículos cosméticos desbloqueables y un abanico de gestos
+              son una manera de vacilar a los rivales, siempre y cuando des la talla en la
+              cancha y demuestres que lo vales.
 
 
-              Juega online a tu manera, con partidas de hasta 3v3 para quienes se conectan
-              solos o en equipo. ¡Arma una sala privada 5v1 y descubre cuánto aguanta tu
-              amigo Alex! Únete a nuestro Discord para encontrar jugadores y una comunidad
-              con la que jugar.
+              Juega como quieras en línea, con partidas de hasta 4c4 disponibles en
+              solitario y por equipos. ¡Monta una sala privada de 5c1 para ver cuánto
+              aguanta la lumbrera de vuestro grupo! Entra en nuestro Discord para
+              encontrar jugadores y una comunidad con la que jugar.
         key_features_title: Características
       ui:
         hero:
@@ -515,7 +516,7 @@ localization:
           platform: "Plataforma"
           platform_value: "PC · Steam"
           players: "Jugadores"
-          players_value: "1⁠–⁠6 · en línea de 1v1 a 3v3"
+          players_value: "1⁠–⁠8 · en línea de 1c1 a 4c4"
           release: "Lanzamiento"
           release_value: "Por anunciar"
           price: "Precio"
@@ -537,7 +538,7 @@ localization:
             about: Acerca de
             press: Prensa
           eyebrow: Vídeo del juego
-          tagline: Básquetbol en primera persona para 1⁠–⁠6 jugadores. De 1v1 a 3v3.
+          tagline: Baloncesto en primera persona para 1⁠–⁠8 jugadores. De 1c1 a 4c4.
           play: Ver vídeo del juego
           close: Cerrar video
           fallback: Abrir en YouTube
@@ -597,7 +598,7 @@ localization:
             - PC — Steam
           tags_items:
             - Deportes
-            - Básquetbol
+            - Baloncesto
             - Cooperativo en línea
             - Físicas
             - JcJ
@@ -619,14 +620,14 @@ localization:
         features:
           title: Características
           items:
-            - Básquetbol en primera persona para 1⁠–⁠6 jugadores
-            - Partidas online de 1v1 a 3v3
+            - Baloncesto en primera persona para 1⁠–⁠8 jugadores
+            - Partidas online de 1c1 a 4c4
             - Pases, bloqueos, derribos y dunks basados en físicas
             - Juego en solitario para perfeccionar tu habilidad
             - Chat de proximidad
-            - Canchas de colegio, jungla y luna con mecánicas propias
+            - Canchas de colegio, selva y luna con mecánicas propias
             - Apariencias, cosméticos y gestos desbloqueables
-            - Salas privadas, incluidas partidas 5v1
+            - Salas privadas, incluidas partidas 5c1
         media:
           title: "Material"
           videos: Videos
@@ -636,24 +637,24 @@ localization:
           original: Original ↗
           video_cards:
             - title: Avance del juego
-              description: Preview de gameplay de básquetbol en primera persona basado en físicas.
+              description: Preview de gameplay de baloncesto en primera persona basado en físicas.
               label: Ver en YouTube
             - title: Tráiler de presentación
               description: Próximamente
               label: Próximamente
           items:
             - title: Arena
-              alt: Un estadio de básquetbol repleto, con la ciudad y globos aerostáticos de fondo.
+              alt: Un estadio de baloncesto repleto, con la ciudad y globos aerostáticos de fondo.
             - title: Partido en el colegio
-              alt: Partido de básquetbol en primera persona en una cancha de colegio al atardecer.
+              alt: Partido de baloncesto en primera persona en una cancha de colegio al atardecer.
             - title: Bandeja
-              alt: Una bandeja en primera persona, con la pelota sobre el aro al atardecer.
-            - title: Cancha de la jungla
-              alt: Otro jugador en la cancha de básquetbol de la jungla.
+              alt: Una bandeja en primera persona, con el balón sobre el aro al atardecer.
+            - title: Cancha de la selva
+              alt: Otro jugador en la cancha de baloncesto de la selva.
             - title: El equipo
               alt: Jugadores reunidos en la cancha exterior del colegio.
             - title: Cancha lunar
-              alt: Una cancha de básquetbol en la luna, con la Tierra en el cielo nocturno.
+              alt: Una cancha de baloncesto en la luna, con la Tierra en el cielo nocturno.
             - title: Tienda
               alt: La tienda, con percheros de ropa, balones y el mostrador.
         branding:
@@ -727,17 +728,16 @@ localization:
         heading: ЧТО ТАКОЕ DUNK?
         short:
           title: КРАТКОЕ ОПИСАНИЕ
-          text: Баскетбол от первого лица для 1⁠–⁠6 игроков, где каждый физически просчитанный пас,
-            блок и DUNK зависит от мастерства. Играйте на необычных площадках по всей
-            вселенной, общайтесь в голосовом чате по близости или оттачивайте навыки в
-            одиночку. Открывайте новые образы, эмоции и многое другое, чтобы покрасоваться
-            перед друзьями!
+          text: Баскетбол от первого лица для 1-8 игроков, где каждый пас, блок и слэм-ДАНК зависит
+            только от мастерства. Играйте на уникальных полях, общайтесь в чате или
+            прокачивайте технику игры в соло-режиме. Разблокируйте новые образы, реакции и
+            не только!
         long:
           title: ПОДРОБНОЕ ОПИСАНИЕ
           paragraphs:
-            - "Баскетбол от первого лица для 1⁠–⁠6 игроков с матчами от 1 на 1 до 3 на 3.
-              Общайтесь с друзьями в чате по близости или доказывайте своё мастерство:
-              перехватывайте, сбивайте соперников, пасуйте и делайте DUNK."
+            - "Баскетбол от первого лица для 1-8 игроков в матчах от 1-на-1 до 4-на-4.
+              Общайтесь с друзьями в чате, когда находитесь рядом, или пусть ваш мяч
+              говорит за вас: перехватывайте его, отбирайте, делайте пасы и слэм-ДАНКи."
         keyFeaturesTitle: Ключевые особенности
         keyFeatures:
           - icon: ""
@@ -763,40 +763,43 @@ localization:
               идентичность.
         key_features:
           - icon: ""
-            title: Покажите класс
+            title: Азартные игроки
             body: >-
-              Баскетбол от первого лица, который легко освоить, но трудно довести до
-              совершенства, подойдёт игрокам любого уровня. Выбирайте момент для броска,
-              находите верный пас и перехватывайте мяч — или просто устраивайте хаос с
-              друзьями. Пройдите путь от «Как это вообще залетело?» до «Именно так я всё и
-              задумал».
+              Вот он — баскетбол от первого лица, где так легко стать игроком, но так
+              сложно стать мастером. Подходит для любого уровня игры. Научитесь видеть
+              идеальный момент для броска, делать точные пасы и перехваты, либо просто
+              добавьте хаоса и повеселитесь с друзьями. Пройдите путь от «Да как я вообще
+              смог забросить?» до «У меня была тактика, и я ее придерживался».
 
 
-              Сильные команды раскроют в себе дух Bulls и научатся атаковать и защищаться
-              сообща. (Но от большинства мы ожидаем дружеских обзывательств и всеобщего
-              хаоса).
+              Сильные команды и игроки раскроют в себе дух тех самых «Буллз» и научатся
+              слаженной игре, защищаясь и атакуя как единое целое. (Ничего страшного: мы в
+              курсе, что большинство из вас превратит игру в словесную перепалку и общий
+              хаос).
           - icon: ""
-            title: Площадки ждут
+            title: Все на поле!
             body: >-
-              От школьного двора до Луны — у каждой площадки свои особенности. Используйте
-              лианы в джунглях и низкую лунную гравитацию, чтобы получить преимущество над
-              соперниками.
+              Выбирайте игровые поля — от классического школьного двора до Луны: у каждого
+              из них — свои уникальные особенности, которые нужно освоить. Свисающие лианы
+              в джунглях и низкая гравитация на Луне — вам в помощь, чтобы обыграть
+              соперников.
 
 
-              На некоторых площадках могут скрываться и другие секреты. Чего, например,
-              ждёт та обезьяна в джунглях?
+              Некоторые площадки могут таить в себе еще кое-какие секреты: например, чего
+              именно ждет эта обезьяна в джунглях?
           - icon: ""
             title: Дружеское соперничество
             body: >-
-              Какой уличный баскетбол обходится без дружеских подколов? Чат по близости,
-              открываемая косметика и эмоции помогут покрасоваться перед соперниками —
-              если вы готовы подтвердить свои слова игрой.
+              Играете в уличный баскетбол? Ловите дружеский подкол! Чат с определением
+              дальности говорящих, множество предметов для изменения внешнего вида и целый
+              ряд реакций: у вас есть чем поддеть ваших соперников, — но будьте готовы
+              доказать свое превосходство на поле и заработать себе имя.
 
 
-              Играйте онлайн по-своему: приходите в одиночку или командой на матчи до 3 на
-              3. Создайте приватную комнату 5 на 1 и проверьте, сколько продержится ваш
-              друг Алекс! Присоединяйтесь к нашему Discord, чтобы найти игроков и
-              сообщество.
+              Выбирайте подходящий формат онлайн игры: доступны матчи составом до 4-на-4,
+              как для соло-игроков, так и для команд. Создайте приватное лобби 5-на-1 и
+              посмотрите, сколько продержится ваш друг Саня! Присоединяйтесь к нашему
+              Discord, чтобы найти игроков и команду для совместной игры.
         key_features_title: Особенности
       ui:
         hero:
@@ -849,7 +852,7 @@ localization:
           platform: "Платформа"
           platform_value: "PC · Steam"
           players: "Игроки"
-          players_value: "1⁠–⁠6 · онлайн от 1v1 до 3v3"
+          players_value: "1⁠–⁠8 · онлайн от 1v1 до 4v4"
           release: "Релиз"
           release_value: "Будет объявлено"
           price: "Цена"
@@ -871,7 +874,7 @@ localization:
             about: Об игре
             press: Пресса
           eyebrow: Видео игрового процесса
-          tagline: Баскетбол от первого лица для 1⁠–⁠6 игроков. От 1 на 1 до 3 на 3.
+          tagline: Баскетбол от первого лица для 1⁠–⁠8 игроков. От 1 на 1 до 4 на 4.
           play: Смотреть игровой процесс
           close: Закрыть видео
           fallback: Открыть на YouTube
@@ -953,8 +956,8 @@ localization:
         features:
           title: Особенности
           items:
-            - Баскетбол от первого лица для 1⁠–⁠6 игроков
-            - Онлайн-матчи от 1 на 1 до 3 на 3
+            - Баскетбол от первого лица для 1⁠–⁠8 игроков
+            - Онлайн-матчи от 1 на 1 до 4 на 4
             - Пасы, блоки, силовые приёмы и данки на основе физики
             - Одиночная игра для оттачивания навыков
             - Чат по близости
@@ -1060,11 +1063,11 @@ localization:
         heading: DUNKとは？
         short:
           title: ショート説明
-          text: 1～6人で遊ぶ一人称視点のバスケットボール。物理演算に基づくパス、ブロック、DUNKのすべてが腕次第。宇宙各地の個性的なコートを巡り、近接チャットで交流したり、ソロプレイで技を磨いたり。新しい見た目やエモートなどをアンロックして、友達に自慢しよう！
+          text: 1～8人で遊べる、一人称のバスケットボールゲーム。パス、ブロック、ダンクは物理法則に基づき、自身のスキルに左右される。世界中のユニークなコートで、近接チャットを使って他のプレイヤーと交流したり、ソロプレイでスキルを磨いたり。さらには新しい見た目やエモートなどをアンロックして、仲間に見せびらかそう！
         long:
           title: ロング説明
           paragraphs:
-            - 1～6人向けの一人称視点バスケットボール。1対1から3対3までの試合を楽しめます。近接チャットで友達と過ごすもよし、インターセプト、タックル、パス、DUNKで腕前を見せるもよし。
+            - 1～8人用の一人称バスケットボールゲーム。1対1から4対4までのプレイが可能だ。近接チャットでフレンドと交流し、インターセプトやタックル、パス、ダンクをキメて、実力にモノを言わせよう。
         keyFeaturesTitle: 主な特徴
         keyFeatures:
           - icon: ""
@@ -1084,23 +1087,23 @@ localization:
             body: 自分の見た目を作り、スクワッドの個性を築き、チーム独自のスタイルを与えましょう。
         key_features:
           - icon: ""
-            title: コートで魅せよう
+            title: 華麗なプレイで荒稼ぎ
             body: |-
-              始めやすく、極めがいのある一人称視点バスケットボール。どんな腕前でも楽しめます。シュートのタイミング、パスの選択、スティールを学ぶもよし、友達と騒いで過ごすもよし。「どうして入ったの？」から「完全に狙い通り」へ成長しよう。
+              本作はやり方を覚えるのは簡単だが、マスターするのは難しい……という、初心者から上級者まで、幅広いプレイヤーが楽しめるゲームだ。例えばシュートのタイミング、パスの仕方、ボールの奪い方のコツを覚えられる。もしくは純粋にフレンドと遊ぶ時間を楽しもう。成長すれば、「あれはどうやって入ったんだろう？」と思っていたような場面で「計画通り」と言えるようになるだろう。
 
-              強いチームは内なるブルズ魂を発揮し、一丸となって攻め、守ることを学びます。（もちろん、大半の皆さんは軽口と大騒ぎに夢中になるはずです）。
+              強いチームやプレイヤーは、心に宿したブルズの精神を引き出し、団結してディフェンスやオフェンスを行えるようになるものだ。（みなさんの大半は罵り合ったり大混乱に陥ったりするだろうと考えていますから、気にしないでくださいね）
           - icon: ""
-            title: コートが待っている
+            title: 多種多様なコート
             body: |-
-              おなじみの校庭から月まで、コートにはそれぞれ独自の特徴があります。ジャングルのつるや月の低重力を使いこなして、相手より優位に立とう。
+              使えるコートは、昔ながらの校庭から月面までさまざま。それぞれが、マスターできる独自の特徴を持っている。ジャングルのツルや月の重力を活用して、対戦相手と差をつけよう。
 
-              コートには、調べる価値のある秘密が隠れているかもしれません。ジャングルにいるあのサルは、一体何を待っているのでしょう？
+              一部のコートには、調べる価値のある隠し要素もあるかもしれない。例えば……ジャングルにいるサルは、何を待っているのだろう？
           - icon: ""
-            title: 仲間との競い合い
+            title: カジュアルな要素
             body: |-
-              気軽なバスケに、ちょっとした軽口はつきもの。近接チャット、アンロックできるコスメ、多彩なエモートで相手にアピールしよう。ただし、コートでも実力を証明することを忘れずに。
+              気軽に遊ぶバスケに、おふざけが一切なければつまらないはずだ。近接チャットや解放可能なコスチューム、多彩なエモートを使って、対戦相手に見せびらかそう……コートで実力を証明して、名を上げる覚悟があるのなら。
 
-              オンラインでは、ソロ参加でもチームでも最大3対3で遊べます。5対1のプライベートロビーを作って、友達のアレックスがどこまで耐えられるか試そう！プレイヤーや仲間を探すなら、Discordに参加してください。
+              オンラインでは、ソロプレイからチームプレイまで、最大4対4で自分に合ったプレイを選択可能。5対1のプライベートロビーを作って、友だちの太郎がどれだけ持ちこたえられるか試してみよう！ Discordでは一緒に遊ぶプレイヤーやコミュニティを探せる。
         key_features_title: 特徴
       ui:
         hero:
@@ -1153,7 +1156,7 @@ localization:
           platform: "プラットフォーム"
           platform_value: "PC · Steam"
           players: "プレイ人数"
-          players_value: "1〜6人 · オンライン 1v1〜3v3"
+          players_value: "1〜8人 · オンライン 1v1〜4v4"
           release: "発売日"
           release_value: "未定"
           price: "価格"
@@ -1175,7 +1178,7 @@ localization:
             about: 概要
             press: プレス
           eyebrow: ゲームプレイ動画
-          tagline: 1～6人で遊ぶ一人称視点バスケットボール。1対1から3対3まで。
+          tagline: 1～8人で遊ぶ一人称視点バスケットボール。1対1から4対4まで。
           play: ゲームプレイ動画を見る
           close: 動画を閉じる
           fallback: YouTubeで開く
@@ -1257,8 +1260,8 @@ localization:
         features:
           title: 特徴
           items:
-            - 1～6人向けの一人称視点バスケットボール
-            - 1対1から3対3のオンライン対戦
+            - 1～8人向けの一人称視点バスケットボール
+            - 1対1から4対4のオンライン対戦
             - 物理演算に基づくパス、ブロック、タックル、ダンク
             - ソロプレイで腕を磨く
             - 近接チャット
@@ -1355,11 +1358,11 @@ localization:
         heading: 友尽大扣篮（DUNK）是什么？
         short:
           title: 简短介绍
-          text: 一款支持1⁠–⁠6人的第一人称篮球游戏，每一次基于物理的传球、盖帽和DUNK都取决于你的技巧。踏上遍布宇宙的独特球场，用近距离聊天和朋友闲聊，或通过单人游玩磨练第一人称球技。解锁新造型、表情等内容，在朋友面前秀一把！
+          text: 《友尽大扣篮》是一款支持1–8人游玩的第一人称篮球游戏，每一次基于物理的传球、盖帽和扣篮，都得靠你的真本事！踏上遍布宇宙的特色球场，用近距离语音和球友边打边聊，或在单人模式中磨炼球技。解锁新造型、表情动作等内容，在朋友面前秀一把！
         long:
           title: 详细介绍
           paragraphs:
-            - 支持1⁠–⁠6人的第一人称篮球游戏，比赛规模从1v1到3v3。通过近距离聊天和朋友相聚，或者用拦截、冲撞、传球和DUNK展现实力。
+            - 一款支持1–8人游玩的第一人称篮球游戏，从1v1单挑到4v4对抗，随你选择。用近距离语音和朋友边打边聊，或直接用球技说话：拦截、冲撞、传球，再来一记大扣篮！
         keyFeaturesTitle: 核心特色
         keyFeatures:
           - icon: ""
@@ -1379,23 +1382,23 @@ localization:
             body: 打造自己的外观，建立队伍身份，让你的队伍拥有独特风格。
         key_features:
           - icon: ""
-            title: 尽情打球
+            title: 球场杀疯了
             body: |-
-              享受易于上手、难于精通的第一人称篮球，适合各种水平的玩家。学习掌握投篮时机、选择合适的传球和抢断，或者加入混乱，单纯享受与朋友相处的时光。从“这都能进？”成长到“完全在我计划之中”。
+              上手容易，精通不易，无论球技如何，都能享受第一人称打篮球的乐趣。练习投篮时机、找准传球路线、伺机抢断，或干脆加入混战，和朋友一起闹个痛快。从“这也能进？”到“没错，我就是这么打算的”，你的球技和底气都会慢慢长起来。
 
-              强大的球队和球员会唤醒内心的公牛队之魂，学会团结一致地进攻和防守。（别担心，我们预计大多数人最终都会沉迷于互相调侃和一片混乱）。
+              真正的高手和强队，会打出心中那支Bulls的风采，学会默契配合，一起进攻、一起防守。（别担心，我们估计大多数人最后还是会互相吐槽，打成一团。）
           - icon: ""
-            title: 球场在等你
+            title: 从校园打到月球
             body: |-
-              从经典校园球场到月球，每块场地都有独特的特点等你掌握。利用丛林里的藤蔓和月球的低重力，在对手面前取得优势。
+              从熟悉的校园球场，一路打到月球！每座球场都有值得摸透的独特之处。借助丛林里垂下的藤蔓，或利用月球的低重力，打对手一个措手不及。
 
-              有些球场或许还藏着值得探索的秘密——比如，丛林里那只猴子到底在等什么？
+              有些球场还藏着值得一探的秘密——比如，丛林里的那只猴子，到底在等什么？
           - icon: ""
-            title: 友谊与竞争
+            title: 友谊第一，友尽第二
             body: |-
-              没有几句朋友间的玩笑，还算什么街头篮球？近距离聊天、可解锁的外观和各种表情，让你能向对手炫耀，只要你准备好在球场上用实力证明自己。
+              打野球，善意的互怼怎么能少？近距离语音、可解锁的外观和丰富的表情动作，让你随时都能在对手面前秀一把。当然，想在球场上打出名气，光会说可不够，还得拿出真本事。
 
-              在线游玩随你选择，单独加入或组队都能参加最高3v3的比赛。创建5v1私人大厅，看看朋友Alex能撑多久！加入我们的Discord，寻找玩家和一起游玩的伙伴。
+              独自上线或组队开打，体验最多4v4的线上比赛。也可以开一间5v1私人房，看看好友嘉豪究竟能撑多久！欢迎加入我们的Discord社区，找球友，一起上场。
         key_features_title: 游戏特色
       ui:
         hero:
@@ -1448,7 +1451,7 @@ localization:
           platform: "平台"
           platform_value: "PC · Steam"
           players: "玩家人数"
-          players_value: "1⁠–⁠6 人 · 在线 1v1 至 3v3"
+          players_value: "1⁠–⁠8 人 · 在线 1v1 至 4v4"
           release: "发售日期"
           release_value: "待公布"
           price: "价格"
@@ -1470,7 +1473,7 @@ localization:
             about: 关于
             press: 媒体
           eyebrow: 游戏实机视频
-          tagline: 支持1⁠–⁠6人的第一人称篮球。从1v1到3v3。
+          tagline: 支持1⁠–⁠8人的第一人称篮球。从1v1到4v4。
           play: 观看实机视频
           close: 关闭视频
           fallback: 在 YouTube 打开
@@ -1552,8 +1555,8 @@ localization:
         features:
           title: 游戏特色
           items:
-            - 支持1⁠–⁠6人的第一人称篮球
-            - 1v1至3v3在线比赛
+            - 支持1⁠–⁠8人的第一人称篮球
+            - 1v1至4v4在线比赛
             - 基于物理的传球、盖帽、冲撞和扣篮
             - 通过单人游玩磨练技巧
             - 近距离聊天
@@ -1650,17 +1653,17 @@ localization:
         heading: WAS IST DUNK?
         short:
           title: KURZBESCHREIBUNG
-          text: Ein First-Person-Basketballspiel für 1⁠–⁠6 Spieler, bei dem jeder physikbasierte Pass,
-            Block und DUNK auf Können ankommt. Entdecke einzigartige Courts im ganzen
-            Universum, quatsche im Proximity-Chat oder feile im Solospiel an deinen
-            Fähigkeiten. Schalte neue Looks, Emotes und mehr frei, um vor deinen Freunden
-            anzugeben!
+          text: Ein Basketballspiel aus der Ego-Perspektive für 1 bis 8 Spieler, bei dem jeder
+            physikbasierte Pass, Block und DUNK vom eigenen Können abhängt. Spiele auf
+            einzigartigen Plätzen im ganzen Universum, unterhalte dich über den
+            Nahbereichschat oder trainiere im Einzelspielermodus.
         long:
           title: LANGE BESCHREIBUNG
           paragraphs:
-            - "First-Person-Basketball für 1⁠–⁠6 Spieler in Matches von 1v1 bis 3v3.
-              Verbring Zeit mit Freunden im Proximity-Chat oder lass dein Können sprechen:
-              abfangen, tackeln, passen und DUNK."
+            - "Ein Basketballspiel aus der Egoperspektive für 1 bis 8 Spieler in
+              Match-Modi von 1 gegen 1 bis 4 gegen 4. Unterhalte dich mit Freunden über
+              den Nahbereichschat oder zeigt zusammen, was ihr draufhabt, während ihr
+              Bälle abfangt, gegnerische Spieler tackelt, Pässe spielt und DUNKt."
         keyFeaturesTitle: Hauptfeatures
         keyFeatures:
           - icon: ""
@@ -1686,38 +1689,48 @@ localization:
               eigenen Stil.
         key_features:
           - icon: ""
-            title: Ab auf den Court
+            title: Eine runde Sache
             body: >-
-              Erlebe First-Person-Basketball, das leicht zugänglich und schwer zu meistern
-              ist – für jedes Spielniveau. Lerne, deine Würfe zu timen, den richtigen Pass
-              zu wählen und den Ball zu stehlen. Oder stürz dich mit deinen Freunden ins
-              Chaos. Aus „Wie ist der denn reingegangen?“ wird „Das war absolut geplant“.
+              Genieße ein Basketball-Erlebnis aus der Ego-Perspektive, das leicht zu
+              erlernen, aber schwer zu meistern ist – für Spieler aller Erfahrungsstufen.
+              Lerne, deine Würfe richtig abzustimmen, den richtigen Pass zu spielen und
+              den Ball zu stehlen, oder trage zum Chaos bei und genieße es einfach, mit
+              Freunden abzuhängen. Entwickle dich weiter – von der Frage „Wie ist der denn
+              bitteschön reingegangen?“ bis zu „Das war genauso geplant.“
 
 
-              Starke Teams lassen ihre inneren Bulls raus und lernen, gemeinsam
-              anzugreifen und zu verteidigen. (Keine Sorge: Bei den meisten rechnen wir
-              eher mit gegenseitigen Sprüchen und allgemeinem Chaos).
+              Starke Teams und Spieler werden ihren inneren „Bull“ wecken und lernen, wie
+              man als Einheit zusammenarbeitet – sowohl in der Verteidigung als auch im
+              Angriff. (Keine Sorge, wir gehen davon aus, dass die meisten von euch sich
+              in Beschimpfungen und allgemeines Chaos stürzen werden.)
           - icon: ""
-            title: Die Courts warten
+            title: Die Spielfelder warten
             body: >-
-              Vom klassischen Schulhof bis zum Mond: Jeder Court hat eigene
-              Besonderheiten. Nutze die Lianen im Dschungel und die geringe Schwerkraft
-              auf dem Mond, um dir einen Vorteil zu verschaffen.
+              Spiele auf verschiedenen Spielfeldern – vom klassischen Schulhof bis hin zum
+              Mond –, von denen jeder seine ganz eigenen Besonderheiten hat, die es zu
+              meistern gilt. Nutzt hängende Lianen im Dschungel und mache dir die geringe
+              Schwerkraft auf dem Mond zunutze, um dir einen Vorteil gegenüber deinen
+              Gegnern zu verschaffen.
 
 
-              Manche Courts verbergen vielleicht weitere Geheimnisse. Worauf wartet zum
-              Beispiel dieser Affe im Dschungel?
+              Manche Spielfelder verbergen vielleicht sogar noch weitere Geheimnisse, die
+              es wert sind, untersucht zu werden – wie zum Beispiel: Worauf wartet dieser
+              Affe eigentlich im Dschungel?
           - icon: ""
-            title: Freundschaftlicher Wettkampf
+            title: Freundschaftlicher Wettbewerb
             body: >-
-              Was wäre eine Runde Basketball ohne freundschaftliche Sticheleien?
-              Proximity-Chat, freischaltbare Kosmetik und verschiedene Emotes lassen dich
-              vor Gegnern angeben – solange du es auf dem Court auch beweisen kannst.
+              Wie würde ein spontanes Basketballspiel ohne ein bisschen freundschaftliches
+              Geplänkel aussehen? Über den Nahbereichschat, freischaltbare
+              Kosmetikgegenstände und eine Reihe von Emotionen kannst du deinen Gegnern
+              zeigen, was du drauf hast – vorausgesetzt, du bist bereit, das auf dem Platz
+              unter Beweis zu stellen und dir einen Namen zu machen.
 
 
-              Spiele online nach deinen Wünschen: allein oder als Team in Matches bis 3v3.
-              Erstelle eine private 5v1-Lobby und finde heraus, wie lange dein Freund Alex
-              durchhält! In unserem Discord findest du Mitspieler und eine Community.
+              Spiele online, ganz wie du willst – es gibt Matches mit bis zu 4 gegen 4
+              Spielern, sowohl für Einzelspieler als auch für Teams. Richte eine private
+              5-gegen-1-Lobby ein und schau mal, wie lange dein Kumpel Alex durchhält!
+              Tritt unserem Discord-Server bei, um Spieler und eine Community zu finden,
+              mit denen du spielen kannst.
         key_features_title: Spielmerkmale
       ui:
         hero:
@@ -1770,7 +1783,7 @@ localization:
           platform: "Plattform"
           platform_value: "PC · Steam"
           players: "Spieler"
-          players_value: "1⁠–⁠6 · online 1v1 bis 3v3"
+          players_value: "1⁠–⁠8 · online 1v1 bis 4v4"
           release: "Release"
           release_value: "Wird noch bekannt gegeben"
           price: "Preis"
@@ -1792,7 +1805,7 @@ localization:
             about: Über das Spiel
             press: Presse
           eyebrow: Spielvideo
-          tagline: First-Person-Basketball für 1⁠–⁠6 Spieler. Von 1v1 bis 3v3.
+          tagline: First-Person-Basketball für 1⁠–⁠8 Spieler. Von 1v1 bis 4v4.
           play: Spielvideo ansehen
           close: Video schließen
           fallback: Auf YouTube öffnen
@@ -1874,8 +1887,8 @@ localization:
         features:
           title: Spielmerkmale
           items:
-            - First-Person-Basketball für 1⁠–⁠6 Spieler
-            - Online-Matches von 1v1 bis 3v3
+            - First-Person-Basketball für 1⁠–⁠8 Spieler
+            - Online-Matches von 1v1 bis 4v4
             - Physikbasierte Pässe, Blocks, Tackles und Dunks
             - Solospiel zum Verbessern deiner Fähigkeiten
             - Proximity-Chat
@@ -1982,17 +1995,17 @@ localization:
         heading: QU'EST-CE QUE DUNK ?
         short:
           title: DESCRIPTION COURTE
-          text: Un jeu de basket à la première personne pour 1 à 6 joueurs où chaque passe, contre
-            et DUNK basé sur la physique dépend de votre talent. Explorez des terrains
-            uniques à travers l’univers, discutez via le chat de proximité ou
-            perfectionnez votre jeu en solo. Débloquez des apparences, des gestes et bien
-            plus pour frimer devant vos amis !
+          text: Un jeu de basket à la première personne, pour jusqu’à 8 joueureuses, où chaque
+            passe, contre ou panier est question d’habileté. Jouez sur des terrains
+            uniques, discutez avec le tchat de proximité ou affinez vos compétences en
+            solo. Débloquez plein de looks et d’émotes pour impressionner vos amis !
         long:
           title: DESCRIPTION LONGUE
           paragraphs:
-            - "Un jeu de basket à la première personne pour 1 à 6 joueurs, dans des matchs
-              de 1v1 à 3v3. Retrouvez vos amis via le chat de proximité ou laissez votre
-              talent parler : interceptez, bousculez, passez et DUNK."
+            - "Un jeu de basket à la première personne pour 1 à 8 joueureuses en 1 contre
+              1 ou 4 contre 4. Passez du temps avec des amis grâce au tchat de proximité
+              ou laissez vos compétences parler pendant que vous interceptez, plaquez,
+              faites des passes et marquez."
         keyFeaturesTitle: Points clés
         keyFeatures:
           - icon: ""
@@ -2018,41 +2031,46 @@ localization:
               votre équipe.
         key_features:
           - icon: ""
-            title: À vous de jouer
+            title: Sortez le grand jeu
             body: >-
-              Profitez d’un basket à la première personne facile à prendre en main et
-              difficile à maîtriser, quel que soit votre niveau. Apprenez à choisir le bon
-              moment pour tirer, la bonne passe et à voler le ballon, ou semez le chaos
-              avec vos amis. Passez de « Comment c’est rentré ? » à « C’était totalement
-              calculé ».
+              Découvrez une expérience en première personne facile à prendre en main, mais
+              dure à maîtriser, pour les joueureuses de tout niveau. Apprenez à calibrer
+              vos lancers, intercepter la bonne passe, et voler le ballon, ou pimentez les
+              choses en invitant vos amis. Passez de « comment j’ai fait pour marquer ? »
+              à « c’était voulu ! ».
 
 
-              Les meilleures équipes feront ressortir les Bulls qui sommeillent en elles
-              et apprendront à attaquer et défendre ensemble. (Pas d’inquiétude : nous
-              nous attendons surtout à des noms d’oiseaux amicaux et à un joyeux chaos).
+              Les équipes les plus douées feront ressortir les Bulls qui sommeillent en
+              elles et apprendront à jouer collectivement, aussi bien en défense qu’en
+              attaque. (Pas d’inquiétude, on s’attend à ce que vous finissiez par vous
+              lâcher d’horribles joyeusetés dans le chaos le plus total.)
           - icon: ""
-            title: Les terrains vous attendent
+            title: Le terrain vous attend
             body: >-
-              De la cour d’école classique à la Lune, chaque terrain possède ses
-              particularités. Utilisez les lianes de la jungle et profitez de la faible
-              gravité lunaire pour prendre l’avantage.
+              Foulez des terrains de basket aussi variés qu’une cour d’école ou la surface
+              de la Lune, chacun avec ses propres caractéristiques à maîtriser.
+              Balancez-vous aux lianes suspendues dans la jungle et profitez de la faible
+              gravité lunaire pour prendre l’avantage sur vos adversaires.
 
 
-              Certains terrains cachent peut-être d’autres secrets à découvrir. Qu’attend
-              donc ce singe dans la jungle ?
+              Certains terrains pourraient même receler d’autres secrets qui méritent
+              d’être découverts... Comme ce singe dans la jungle : qu’attend-il exactement
+              ?
           - icon: ""
-            title: Une compétition amicale
+            title: Affrontements amicaux
             body: >-
-              Que serait une partie de basket entre amis sans quelques taquineries ? Le
-              chat de proximité, les cosmétiques à débloquer et les gestes vous permettent
-              de frimer face à vos adversaires, à condition d’assumer sur le terrain et de
-              vous faire un nom.
+              Que serait une partie de basket entre amis sans quelques petites piques bon
+              enfant ? Grâce au tchat vocal de proximité, aux éléments cosmétiques à
+              débloquer et à une ribambelle d’émotes, vous aurez de quoi frimer devant vos
+              adversaires. Mais encore faudra-t-il assurer sur le terrain et vous faire un
+              nom !
 
 
-              Jouez en ligne comme vous voulez, seul ou en équipe, dans des matchs jusqu’à
-              3v3. Créez un salon privé 5v1 et voyez combien de temps votre ami Alex tient
-              le coup ! Rejoignez notre Discord pour trouver des joueurs et une
-              communauté.
+              Jouez en ligne comme bon vous semble, en solo ou en équipe, avec des matchs
+              allant jusqu’au 4 contre 4. Créez un salon privé pour jouer en 5 contre 1 et
+              voyez combien de temps votre meilleur pote parvient à tenir ! N’hésitez pas
+              à venir vous amuser avec le reste de la communauté en rejoignant notre
+              Discord.
         key_features_title: Fonctionnalités
       ui:
         hero:
@@ -2105,7 +2123,7 @@ localization:
           platform: "Plateforme"
           platform_value: "PC · Steam"
           players: "Joueurs"
-          players_value: "1⁠–⁠6 · en ligne du 1v1 au 3v3"
+          players_value: "1⁠–⁠8 · en ligne du 1v1 au 4v4"
           release: "Sortie"
           release_value: "À annoncer"
           price: "Prix"
@@ -2127,7 +2145,7 @@ localization:
             about: À propos
             press: Presse
           eyebrow: Vidéo de jeu
-          tagline: Du basket à la première personne pour 1 à 6 joueurs. Du 1v1 au 3v3.
+          tagline: Du basket à la première personne pour 1 à 8 joueurs. Du 1v1 au 4v4.
           play: Regarder la vidéo de jeu
           close: Fermer la vidéo
           fallback: Ouvrir sur YouTube
@@ -2209,8 +2227,8 @@ localization:
         features:
           title: Fonctionnalités
           items:
-            - Basket à la première personne pour 1 à 6 joueurs
-            - Matchs en ligne de 1v1 à 3v3
+            - Basket à la première personne pour 1 à 8 joueurs
+            - Matchs en ligne de 1v1 à 4v4
             - Passes, contres, contacts et dunks basés sur la physique
             - Jeu en solo pour perfectionner votre technique
             - Chat de proximité
@@ -2319,17 +2337,17 @@ localization:
         heading: O QUE É DUNK?
         short:
           title: DESCRIÇÃO CURTA
-          text: Um jogo de basquete em primeira pessoa para 1⁠–⁠6 jogadores em que cada passe,
-            bloqueio e DUNK baseado em física depende da sua habilidade. Explore quadras
-            únicas pelo universo, converse pelo chat de proximidade ou aperfeiçoe suas
-            jogadas no modo solo. Desbloqueie novos visuais, gestos e muito mais para se
-            exibir para os amigos!
+          text: Um jogo de basquete em primeira pessoa para 1-8 jogadores onde cada passe, bloqueio
+            e enterrada depende apenas da sua habilidade. Jogue em quadras por todo o
+            universo, use o chat de proximidade e aprimore suas habilidades no modo solo.
+            Desbloqueie novos visuais, gestos e muito mais!
         long:
           title: DESCRIÇÃO LONGA
           paragraphs:
-            - Um jogo de basquete em primeira pessoa para 1⁠–⁠6 jogadores, com partidas de
-              1v1 a 3v3. Passe um tempo com os amigos pelo chat de proximidade ou deixe
-              suas habilidades falarem enquanto intercepta, derruba, passa e faz DUNK.
+            - Um jogo de basquete em primeira pessoa para 1-8 jogadores com partidas desde
+              1 contra 1 até 4 contra 4. Divirta-se com seus amigos utilizando o chat de
+              proximidade ou deixe suas habilidades falarem por você à medida que
+              intercepta, bloqueia, faz passes e enterra.
         keyFeaturesTitle: Principais recursos
         keyFeatures:
           - icon: ""
@@ -2355,40 +2373,43 @@ localization:
               time.
         key_features:
           - icon: ""
-            title: Hora de jogar
+            title: Esbanjando na vida
             body: >-
-              Curta uma experiência de basquete em primeira pessoa fácil de aprender e
-              difícil de dominar, para jogadores de todos os níveis. Aprenda a acertar o
-              tempo dos arremessos, escolher o passe certo e roubar a bola, ou entre no
-              caos e divirta-se com os amigos. Vá de “como isso entrou?” a “era exatamente
-              isso que eu queria fazer”.
+              Vivencie uma experiência de basquete fácil de aprender, porém difícil de
+              dominar, para jogadores de todos os níveis. Aprenda a marcar o tempo dos
+              seus arremessos, escolher os passes corretos e roubar a bola, ou
+              simplesmente deixe o caos reinar e vá se divertir um pouco com seus amigos.
+              Pare de se perguntar como aquela bola entrou para ter certeza de que você
+              definitivamente queria fazer aquilo.
 
 
-              Times e jogadores fortes vão despertar seus Bulls interiores e aprender a
-              atacar e defender como uma unidade. (Não se preocupe: esperamos que a
-              maioria acabe nas provocações e no caos geral).
+              Equipes e jogadores fortes vão canalizar seus touros interiores e aprender a
+              trabalhar juntos para defender e atacar em equipe (Não se preocupe, nós
+              esperamos que a maioria vá apenas deixar o caos reinar e os xingamentos
+              correrem soltos).
           - icon: ""
-            title: As quadras estão esperando
+            title: As quadras estão te esperando
             body: >-
-              Do pátio clássico da escola à Lua, cada quadra tem características próprias
-              para dominar. Use os cipós da selva e aproveite a baixa gravidade lunar para
-              ganhar vantagem sobre seus adversários.
+              Jogue em quadras que vão desde o clássico pátio da escola até a Lua, cada
+              uma com suas próprias características únicas para dominar. Use as videiras
+              da selva e aproveite a gravidade baixa da Lua para derrotar seus oponentes.
 
 
-              Algumas quadras podem esconder outros segredos que merecem ser investigados.
-              Afinal, o que aquele macaco está esperando na selva?
+              Algumas quadras podem esconder ainda mais segredos para investigar. Por
+              exemplo, o que exatamente aquele macaco está esperando na selva?
           - icon: ""
-            title: Competição entre amigos
+            title: Competição amigável
             body: >-
-              Como seria uma partida de basquete sem um pouco de provocação amigável? O
-              chat de proximidade, os cosméticos desbloqueáveis e os gestos permitem se
-              exibir diante dos adversários, desde que você consiga provar seu valor na
-              quadra e fazer seu nome.
+              O que seria de um jogo espontâneo de basquete sem um pouco de provocação?
+              Chat de proximidade, cosméticos desbloqueáveis e uma série de gestos
+              permitem que você impressione seus rivais, mas é melhor se preparar para
+              mostrar que está à altura do que diz e fazer seu nome.
 
 
-              Jogue online do seu jeito, sozinho ou em equipe, com partidas de até 3v3.
-              Monte uma sala privada 5v1 e veja quanto tempo seu amigo Alex aguenta! Entre
-              no nosso Discord para encontrar jogadores e uma comunidade para jogar junto.
+              Jogue online como quiser, com partidas de até 4 contra 4 disponíveis para
+              jogadores solo e equipes. Crie uma sala privada de 5 contra 1 para ver por
+              quanto tempo aquele seu amigo consegue aguentar! Participe do nosso Discord
+              para encontrar outros jogadores e uma comunidade para jogar.
         key_features_title: Recursos
       ui:
         hero:
@@ -2441,7 +2462,7 @@ localization:
           platform: "Plataforma"
           platform_value: "PC · Steam"
           players: "Jogadores"
-          players_value: "1⁠–⁠6 · online de 1v1 a 3v3"
+          players_value: "1⁠–⁠8 · online de 1v1 a 4v4"
           release: "Lançamento"
           release_value: "A anunciar"
           price: "Preço"
@@ -2463,7 +2484,7 @@ localization:
             about: Sobre
             press: Imprensa
           eyebrow: Vídeo do jogo
-          tagline: Basquete em primeira pessoa para 1⁠–⁠6 jogadores. De 1v1 a 3v3.
+          tagline: Basquete em primeira pessoa para 1⁠–⁠8 jogadores. De 1v1 a 4v4.
           play: Assistir ao vídeo do jogo
           close: Fechar vídeo
           fallback: Abrir no YouTube
@@ -2545,8 +2566,8 @@ localization:
         features:
           title: Recursos
           items:
-            - Basquete em primeira pessoa para 1⁠–⁠6 jogadores
-            - Partidas online de 1v1 a 3v3
+            - Basquete em primeira pessoa para 1⁠–⁠8 jogadores
+            - Partidas online de 1v1 a 4v4
             - Passes, bloqueios, contatos e dunks baseados em física
             - Jogo solo para aperfeiçoar suas habilidades
             - Chat de proximidade
@@ -2682,8 +2703,8 @@ platforms:
   - name: PC - Steam
 
 features:
-  - First-person basketball for 1⁠–⁠6 players
-  - Online matches from 1v1 to 3v3
+  - First-person basketball for 1⁠–⁠8 players
+  - Online matches from 1v1 to 4v4
   - Physics-based passing, blocking, tackling and dunking
   - Solo play to hone your skills
   - Proximity chat
