@@ -27354,7 +27354,7 @@
    "published": "2026-12-08T14:53:20-08:00",
    "views": 842,
    "short": true,
-   "status": "revisar",
+   "status": "en-sitio",
    "reason": "DUNK + palabra de juego",
    "source": "búsqueda: DUNK the game",
    "firstSeen": "2026-12-09",
@@ -46409,20 +46409,6 @@
  },
  "runs": [
   {
-   "date": "2026-12-04T20:59:12.065Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-04T20:59:12.143Z",
-   "command": "add",
-   "found": 1,
-   "requests": 0,
-   "kb": 0
-  },
-  {
    "date": "2026-12-04T20:59:12.228Z",
    "command": "set",
    "found": 0,
@@ -46753,6 +46739,20 @@
   },
   {
    "date": "2026-12-09T12:49:15.040Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-09T14:33:53.334Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-09T14:33:55.175Z",
    "command": "site",
    "found": 0,
    "requests": 0,
