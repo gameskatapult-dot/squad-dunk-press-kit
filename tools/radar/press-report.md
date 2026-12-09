@@ -1,6 +1,6 @@
-# Prensa DUNK — 2026-12-08
+# Prensa DUNK — 2026-12-09
 
-42 artículos · 28 en el sitio · 11 idiomas
+43 artículos · 28 en el sitio · 11 idiomas
 
 ## Para revisar
 
@@ -19,6 +19,7 @@
 | 2026-11-12 | The Main Street Mouse | [Dunk the Halls Returns: Mickey, Stitch and Angel Bring the Knicks vs. Spurs to Magic Kingd](https://themainstreetmouse.com/2026/11/11/dunk-the-halls-2026-knicks-spurs-christmas-day-magic-kingdom/) | en | DUNK + basket + juego | revisar | `86b9d5ad06` |
 | 2026-11-12 | note | [[Slam Dunk] What if the Shohoku members were office workers? A former salesman seriously a](https://note.com/taku_challenge/n/nfa111566ae24?hl=en) | ja | DUNK + basket + juego | revisar | `9eeef559e2` |
 | 2026-11-11 | youthsportsbusinessreport | [Dunk the Halls Returns for Third Year as ESPN Animates Spurs-Knicks Christmas Finals Remat](https://youthsportsbusinessreport.com/dunk-the-halls-espn-animated-nba-christmas/) | en | DUNK + basket + juego | revisar | `43fc432868` |
+| 2026-11-03 | Agssports | [Resultados Copa Dunk 2026: se coronaron campeones de 10 categorías](https://www.agssports.com/2026/11/resultados-copa-dunk-2026-campeones/) | es | DUNK + basket + juego | revisar | `39e552bb47` |
 | 2021-08-06 | Slamdunk.ru | [Розыгрыш от Slam Dunk Kicks совместно с Puma](https://www.slamdunk.ru/news/world/rozygrysh-ot-slam-dunk-kicks-sovmestno-s-puma-r63759/) | ru | DUNK + basket + juego | revisar | `d6253d525e` |
 
 ## Nuevos (sin publicar)

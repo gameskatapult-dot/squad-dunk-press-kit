@@ -871,6 +871,21 @@
    "reason": "DUNK + basket + juego",
    "source": "google: DUNK バスケ ゲーム",
    "firstSeen": "2026-11-30"
+  },
+  "agssports.com/2026/11/resultados-copa-dunk-2026-campeones": {
+   "id": "39e552bb47",
+   "url": "https://www.agssports.com/2026/11/resultados-copa-dunk-2026-campeones/",
+   "outlet": "Agssports",
+   "host": "agssports.com",
+   "title": "Resultados Copa Dunk 2026: se coronaron campeones de 10 categorías",
+   "desc": "Campeones, subcampeones, terceros lugares, MVP y cuadro ideal de la edición de otoño, que reunió a 104 equipos del 29 de octubre al 1 de noviembre.",
+   "image": "https://www.agssports.com/wp-content/uploads/2026/11/copa-dunk-2026-destacada-1000x600.jpg",
+   "lang": "es",
+   "date": "2026-11-03",
+   "status": "revisar",
+   "reason": "DUNK + basket + juego",
+   "source": "google: DUNK juego baloncesto",
+   "firstSeen": "2026-12-09"
   }
  },
  "rejected": {
@@ -964,30 +979,10 @@
   "gn:CBMidkFVX3lxTFA5b0Z5aDgxcDFCdWl2OE9HS1NUajJ1dUJxdFRjUjNWRjZVcEZXdUxHQUsyQ1F0MGptYm4yYWEwZ2NWRnVQM1F0aXl1QTZ1T1hqWDQ2RjNHVllvUUs3LUx5S1U4Ukc2emZmbGhHWEtCYm9uYVlTTVE": "2026-12-02",
   "sport1.de/news/us-sport/nba/2026/11/bringt-mich-um-wembanyama-verzichtet-aufs-dunken-und-siegt": "2026-12-03",
   "si.com/nba/suns/onsi/phoenix-suns-trade-grade-why-dejounte-murray-has-slam-dunk-potential": "2026-12-04",
-  "gn:CBMiVEFVX3lxTE5tM2wtVXJNc2VQSHc3Yjg4V1Z0OU1HYzliT0xLUW9VclV0UG12b05KX1Y0WXYtNU1zNXBpdnA1WjBpU2lyRHZ0dWxqeklSQktUYnkzdw": "2026-12-04"
+  "gn:CBMiVEFVX3lxTE5tM2wtVXJNc2VQSHc3Yjg4V1Z0OU1HYzliT0xLUW9VclV0UG12b05KX1Y0WXYtNU1zNXBpdnA1WjBpU2lyRHZ0dWxqeklSQktUYnkzdw": "2026-12-04",
+  "gn:CBMiekFVX3lxTFBPVE5XZEZncmtOVDN6b2JveHpiN09DZmRoT0U1ODVaQ2tqcnhiS1JIQkFOajF0eHlZOG1sM3lKMWppQmZZZE02QXJqZUY2dnRkV1hiUDNfcnllVWtYYzNfaFRPN2lfS2xMc18ycHByNlkxWGdRdkZaZ0ZB": "2026-12-09"
  },
  "runs": [
-  {
-   "date": "2026-11-24T12:06:23.572Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-11-24T12:06:39.154Z",
-   "command": "scan",
-   "found": 0,
-   "requests": 27,
-   "kb": 782
-  },
-  {
-   "date": "2026-11-25T14:54:09.633Z",
-   "command": "scan",
-   "found": 2,
-   "requests": 32,
-   "kb": 2072
-  },
   {
    "date": "2026-11-25T14:54:13.062Z",
    "command": "approve",
@@ -1312,6 +1307,27 @@
   },
   {
    "date": "2026-12-08T14:42:19.200Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-09T12:49:41.754Z",
+   "command": "scan",
+   "found": 1,
+   "requests": 30,
+   "kb": 1859
+  },
+  {
+   "date": "2026-12-09T12:49:44.394Z",
+   "command": "approve",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-09T12:49:44.605Z",
    "command": "site",
    "found": 0,
    "requests": 0,
