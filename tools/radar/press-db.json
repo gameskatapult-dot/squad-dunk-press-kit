@@ -886,6 +886,21 @@
    "reason": "DUNK + basket + juego",
    "source": "google: DUNK juego baloncesto",
    "firstSeen": "2026-12-09"
+  },
+  "prtimes.jp/main/html/rd/p/000000210.000068357.html": {
+   "id": "c41b4c9761",
+   "url": "https://prtimes.jp/main/html/rd/p/000000210.000068357.html",
+   "outlet": "PR TIMES",
+   "host": "prtimes.jp",
+   "title": "『スマッシュダンク』×『黒子のバスケ』復刻コラボ開催中！ログインだけで「黒子テツヤ」無料ゲット！",
+   "desc": "株式会社ファイブクロスのプレスリリース（2026年11月30日 17時00分）『スマッシュダンク』×『黒子のバスケ』復刻コラボ開催中！ログインだけで「黒子テツヤ」無料ゲット！",
+   "image": "https://prcdn.freetls.fastly.net/release_image/68357/210/68357-210-793af095efc60f92d4f03a4f0287c6b3-2796x1290.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+   "lang": "ja",
+   "date": "2026-11-30",
+   "status": "revisar",
+   "reason": "DUNK + basket + juego",
+   "source": "google: DUNK バスケ ゲーム",
+   "firstSeen": "2026-12-11"
   }
  },
  "rejected": {
@@ -980,30 +995,10 @@
   "sport1.de/news/us-sport/nba/2026/11/bringt-mich-um-wembanyama-verzichtet-aufs-dunken-und-siegt": "2026-12-03",
   "si.com/nba/suns/onsi/phoenix-suns-trade-grade-why-dejounte-murray-has-slam-dunk-potential": "2026-12-04",
   "gn:CBMiVEFVX3lxTE5tM2wtVXJNc2VQSHc3Yjg4V1Z0OU1HYzliT0xLUW9VclV0UG12b05KX1Y0WXYtNU1zNXBpdnA1WjBpU2lyRHZ0dWxqeklSQktUYnkzdw": "2026-12-04",
-  "gn:CBMiekFVX3lxTFBPVE5XZEZncmtOVDN6b2JveHpiN09DZmRoT0U1ODVaQ2tqcnhiS1JIQkFOajF0eHlZOG1sM3lKMWppQmZZZE02QXJqZUY2dnRkV1hiUDNfcnllVWtYYzNfaFRPN2lfS2xMc18ycHByNlkxWGdRdkZaZ0ZB": "2026-12-09"
+  "gn:CBMiekFVX3lxTFBPVE5XZEZncmtOVDN6b2JveHpiN09DZmRoT0U1ODVaQ2tqcnhiS1JIQkFOajF0eHlZOG1sM3lKMWppQmZZZE02QXJqZUY2dnRkV1hiUDNfcnllVWtYYzNfaFRPN2lfS2xMc18ycHByNlkxWGdRdkZaZ0ZB": "2026-12-09",
+  "gn:CBMiakFVX3lxTFBFYVhlbG43QUNKX1h6Vmd0MERPR19EQlhzLWVOTER4bjBRcGthUjhsdWRua1NBNGhJS01GVlphME1uMEo1cG54dWVpUi1YVV9FOUVKeFNMdVdVV3dGWDVmakh2Qmp2b1Bxenc": "2026-12-11"
  },
  "runs": [
-  {
-   "date": "2026-11-25T14:54:27.999Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-11-26T11:02:14.572Z",
-   "command": "scan",
-   "found": 0,
-   "requests": 27,
-   "kb": 603
-  },
-  {
-   "date": "2026-11-26T11:02:32.524Z",
-   "command": "scan",
-   "found": 0,
-   "requests": 29,
-   "kb": 1337
-  },
   {
    "date": "2026-11-26T11:02:32.719Z",
    "command": "approve",
@@ -1328,6 +1323,27 @@
   },
   {
    "date": "2026-12-10T12:41:53.751Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-11T13:29:15.449Z",
+   "command": "scan",
+   "found": 1,
+   "requests": 30,
+   "kb": 1965
+  },
+  {
+   "date": "2026-12-11T13:29:23.453Z",
+   "command": "approve",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-11T13:29:23.644Z",
    "command": "site",
    "found": 0,
    "requests": 0,
