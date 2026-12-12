@@ -26500,7 +26500,7 @@
    "published": "2026-12-05T12:09:10-08:00",
    "views": 1477,
    "short": true,
-   "status": "revisar",
+   "status": "en-sitio",
    "reason": "creador que ya habló de DUNK",
    "source": "búsqueda: DUNK basketball game",
    "firstSeen": "2026-12-06",
@@ -27184,7 +27184,7 @@
    "published": "2026-12-06T17:43:25-08:00",
    "views": 1870,
    "short": true,
-   "status": "revisar",
+   "status": "en-sitio",
    "reason": "DUNK + palabra de juego",
    "source": "búsqueda: DUNK the game",
    "firstSeen": "2026-12-07",
@@ -27509,7 +27509,7 @@
    "published": "2026-12-07T09:00:32-08:00",
    "views": 1288,
    "short": true,
-   "status": "revisar",
+   "status": "en-sitio",
    "reason": "dunk + palabra de juego",
    "source": "búsqueda: DUNK the game gameplay",
    "firstSeen": "2026-12-08",
@@ -27541,7 +27541,7 @@
    "published": "2026-12-06T10:42:03-08:00",
    "views": 131,
    "short": true,
-   "status": "revisar",
+   "status": "en-sitio",
    "reason": "creador que ya habló de DUNK",
    "source": "búsqueda: DUNK the game playtest",
    "firstSeen": "2026-12-08",
@@ -27566,7 +27566,7 @@
    "published": "2026-12-07T14:00:25-08:00",
    "views": 29,
    "short": false,
-   "status": "revisar",
+   "status": "video",
    "reason": "dunk + palabra de juego",
    "source": "búsqueda: DUNK the game playtest",
    "firstSeen": "2026-12-08",
@@ -27598,7 +27598,7 @@
    "published": "2026-12-07T11:36:10-08:00",
    "views": 19,
    "short": false,
-   "status": "revisar",
+   "status": "video",
    "reason": "dunk + palabra de juego",
    "source": "búsqueda: DUNK the game playtest",
    "firstSeen": "2026-12-08",
@@ -48695,62 +48695,6 @@
  },
  "runs": [
   {
-   "date": "2026-12-04T20:59:12.551Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-04T20:59:12.628Z",
-   "command": "add",
-   "found": 1,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-04T20:59:12.717Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-04T20:59:12.801Z",
-   "command": "add",
-   "found": 1,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-04T20:59:12.899Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-04T20:59:12.977Z",
-   "command": "add",
-   "found": 1,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-04T20:59:13.069Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-04T20:59:13.146Z",
-   "command": "add",
-   "found": 1,
-   "requests": 0,
-   "kb": 0
-  },
-  {
    "date": "2026-12-04T20:59:13.240Z",
    "command": "set",
    "found": 0,
@@ -49039,6 +48983,62 @@
   },
   {
    "date": "2026-12-11T13:29:23.172Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-12T02:39:08.947Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-12T02:39:09.073Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-12T02:39:09.174Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-12T02:39:09.271Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-12T02:39:09.366Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-12T02:39:09.478Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-12T02:39:15.405Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-12T02:39:20.930Z",
    "command": "site",
    "found": 0,
    "requests": 0,
