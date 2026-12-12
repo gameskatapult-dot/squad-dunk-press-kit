@@ -554,7 +554,7 @@
   }
 
   // Long community videos from videos.json (written by tools/radar/radar.mjs), most watched first,
-  // with the visitor's own language moved to the front. One big player plus an "up next" list;
+  // with the visitor's own language moved to the front (a video marked "pinned" in videos.json goes first of all). One big player plus an "up next" list;
   // YouTube's player only loads when a video is asked for. The section stays hidden until it has one.
   async function setupVideos () {
     const section = document.querySelector('[data-videos]')
@@ -598,7 +598,7 @@
       return videos
         .filter(function (video) { return !filter || video.lang === filter })
         .slice()
-        .sort(function (a, b) { return (b.lang === own) - (a.lang === own) || (b.views || 0) - (a.views || 0) })
+        .sort(function (a, b) { return (!!b.pinned - !!a.pinned) || (b.lang === own) - (a.lang === own) || (b.views || 0) - (a.views || 0) })
     }
 
     function showMain (video, autoplay) {

@@ -520,7 +520,7 @@ async function site () {
 }
 
 // Guess a video's language from its title and description, for the language filter.
-// Wrong guesses can be fixed by hand in videos.json: a "lang" already there is kept.
+// Wrong guesses can be fixed by hand in videos.json: a "lang" already there is kept (and so is "pinned": true, which puts a video first on the site).
 function langOf (p) {
   const text = [p.title, p.desc].join(' ')
   if (/[\uac00-\ud7af]/.test(text)) return 'ko'
@@ -544,7 +544,7 @@ function writeVideos () {
   const list = Object.values(db.posts).filter(p => p.platform === 'youtube' && p.status === 'video').map(p => {
     const prev = byId.get(p.id) || {}
     if (prev.views > p.views) { p.views = prev.views; track(p) }
-    return { id: p.id, author: p.author, title: p.title || '', lang: prev.lang || langOf(p), date: p.date || '', views: Math.max(p.views || 0, prev.views || 0) }
+    return { id: p.id, author: p.author, title: p.title || '', lang: prev.lang || langOf(p), date: p.date || '', views: Math.max(p.views || 0, prev.views || 0), ...(prev.pinned ? { pinned: true } : {}) }
   })
   list.sort((a, b) => b.views - a.views)
   fs.writeFileSync(VIDEOS_JSON, '[\n' + list.map(i => '  ' + JSON.stringify(i).replace(/,"/g, ', "').replace(/":/g, '": ').replace(/^\{/, '{ ').replace(/\}$/, ' }')).join(',\n') + '\n]\n')
