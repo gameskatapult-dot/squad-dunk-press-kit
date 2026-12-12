@@ -1,12 +1,12 @@
 # Radar DUNK — 2026-12-12
 
-469 posts · 14.4 M visitas en total · 276 creadores
+470 posts · 14.5 M visitas en total · 277 creadores
 
 | Origen | Posts | Visitas |
 |---|---:|---:|
 | Jestr | 0 | 0 |
 | orgánico | 0 | 0 |
-| sin marcar | 469 | 14.4 M |
+| sin marcar | 470 | 14.5 M |
 
 ## Para revisar
 
@@ -335,6 +335,7 @@
 | instagram | [@oyundem](https://www.instagram.com/oyundem/reel/DfKOBcCuauj/) | Arkadaşlarınızla beraber sokak basketbolu maçları yapabileceğiniz fizi | 54 mil | +0 | 2026-10-31 | ? | en-sitio |
 | instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfDsnQ0Pe_p/) | Welcome To Dunk City!!! #gaming #indiegame #dunk #memes | 53 mil | +0 | 2026-10-29 | ? · pagado | en-sitio |
 | youtube | [@euroleague](https://www.youtube.com/watch?v=0GqyEqHTups) | TOP 10 PLAYS / HUGE BLOCKS, DUNKS & A HALF-COURT BUZZER! / RS ROUND 13 | 43 mil | +0 | 2026-11-21 | ? | revisar |
+| youtube | [@DotoDoya](https://www.youtube.com/watch?v=1-NDfTPc4-w) | This NEW Basketball Game is EXTREMELY TOXIC... | 40 mil |  | 2026-12-11 | ? | video |
 | youtube | [@ZalalenA](https://www.youtube.com/watch?v=OWqNb47WSw4) | Dennis Rodman’s Spectacular Fast-Break Dunk Over Larry Bird | 36 mil | +0 | 2026-11-24 | ? | revisar |
 | instagram | [@prestonxdc](https://www.instagram.com/prestonxdc/reel/DfDb7nvFJT9/) | Most Fun I've had Playing a Basketball Game #gaming #dunk | 36 mil | +0 | 2026-10-28 | ? · pagado | en-sitio |
 | youtube | [@Shonyx](https://www.youtube.com/watch?v=hMWzemJVqZ4) | i'm NEVER playing basketball AGAIN | 33 mil | +0 | 2026-11-04 | ? | video |
@@ -840,3 +841,4 @@
 - [@the.oblivion98](https://www.instagram.com/the.oblivion98/reel/Dfp8oxgPRoM/) — 362 (último dato 2026-12-04)
 - [@consolescouncil](https://www.instagram.com/consolescouncil/reel/DfdN_9ohzhL/) — 1.152 (último dato 2026-12-05T22:00Z)
 - [@glowyxp](https://www.instagram.com/glowyxp/reel/DgAyil0oJFO/) — 1.452 (último dato 2026-12-05T22:00Z)
+- [@DotoDoya](https://www.youtube.com/watch?v=1-NDfTPc4-w) — 40 mil (último dato 2026-12-12T02:55Z)
