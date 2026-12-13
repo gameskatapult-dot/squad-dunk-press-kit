@@ -539,9 +539,10 @@
       list.appendChild(li)
     })
     // Headline figure: every view added up, rounded down so it never overstates ("240K+").
+    // It reads "views on creator videos", so our own posts (own: true) stay out of it.
     const total = section.querySelector('[data-community-total]')
     if (total) {
-      const sum = items.reduce(function (acc, item) { return acc + (item.views || 0) }, 0)
+      const sum = items.reduce(function (acc, item) { return acc + (item.own ? 0 : item.views || 0) }, 0)
       const unit = Math.pow(10, Math.max(0, String(Math.round(sum)).length - 2))
       total.setAttribute('data-community-count', Math.floor(sum / unit) * unit)
       total.setAttribute('data-community-suffix', '+')

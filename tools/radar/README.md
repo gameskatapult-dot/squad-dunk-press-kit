@@ -39,6 +39,7 @@ Ahí está la mayor parte de las visitas: el 29/10 TikTok e Instagram sumaban ~3
 - **nuevo**: menciona a Katapult, el app de Steam (4591520), #dunkthegame, squaddunk o 友尽大扣篮.
 - **revisar**: dice "DUNK" en mayúsculas junto a palabras de videojuego (game, Steam, demo, co-op, juego, jogo…). Hay que mirarlo.
 - **descartado**: todo lo demás, y lo que coincide con `exclude` (NBA, clavadas reales, otros juegos).
+- **propio**: lo publica una cuenta oficial de DUNK o Katapult.
 - **pagado**: la descripción dice #ad, sponsored, patrocinado, publi, etc.
 
 Si cambias las reglas en `config.json`, corre `recheck` para volver a aplicarlas a lo que está en "revisar".
@@ -70,7 +71,7 @@ Los creadores nuevos que aparecen en las búsquedas quedan sin marcar.
 ## Pasar al sitio
 
 Reglas del carrusel (Matías, 29/10):
-- **Nada propio:** se descartan las cuentas oficiales (`official` en `config.json`) y las re-subidas del trailer oficial.
+- **Lo propio, aparte (Trapo, 13/12):** los posts de las cuentas oficiales (`official` en `config.json`) ya no se descartan: entran con estado **propio** y `own: true`, se siguen y actualizan, y el informe los suma en su propio grupo. No van al carrusel salvo que se aprueben a mano (`set <id> aprobado` + `site`); en el carrusel llevan `own: true` y no suman al total "views on creator videos". Las re-subidas del trailer oficial por otras cuentas se siguen descartando.
 - **Solo vertical:** un video de YouTube entra al carrusel solo si abre como Short. Los horizontales aprobados pasan a estado **video**: van a la sección Videos de la home (`pages/community/videos.json`), siguen contando y se les actualizan las visitas. `site` regenera `videos.json` con todo lo que está en `video`; el idioma (filtro de la sección) se adivina por el título y se puede corregir a mano en `videos.json` (se respeta). Para sacar uno: `set <id> descartado` + `site`.
 - **Un video, una tarjeta:** si el mismo creador lo subió a otra red en un plazo de 3 días, la copia con menos visitas recibe `"duplicateOf": "<id de la más vista>"`. El sitio la oculta, pero suma sus visitas al total. `site` conserva ese campo al reescribir la lista.
 
