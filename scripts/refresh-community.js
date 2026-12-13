@@ -19,12 +19,26 @@ const headers = {
   cookie: 'CONSENT=YES+1'
 }
 
+// One video's card in a results page: from its id up to the next video's id.
+const cardOf = (html, at, id) => html.slice(at, at + 15000).split(new RegExp('"videoId":"(?!' + id.replace(/[-]/g, '\\-') + '")'))[0]
+
 const readers = {
   youtube: async (item) => {
-    const html = await fetchText('https://www.youtube.com/watch?v=' + item.id)
-    // Make sure the counts belong to this video and not to a consent or error page.
-    if (!html.includes('"videoId":"' + item.id + '"')) return null
-    return { views: match(html, /"viewCount":"(\d+)"/), likes: match(html, /"likeCount":"(\d+)"/) }
+    const html = await fetchText('https://www.youtube.com/watch?v=' + item.id).catch(() => '')
+    // Make sure the counts belong to this video and not to a consent, sign-in or error page.
+    const views = html.includes('"videoId":"' + item.id + '"') ? match(html, /"viewCount":"(\d+)"/) : null
+    if (views) return { views, likes: match(html, /"likeCount":"(\d+)"/) }
+    // YouTube answers CI runners with 429 or a sign-in wall on the watch page (Dec 2026), but its
+    // search results still show the count: search for its link and read that video's card.
+    const results = await fetchText('https://www.youtube.com/results?search_query=' + encodeURIComponent('https://youtu.be/' + item.id))
+    const at = results.indexOf('"videoId":"' + item.id + '"')
+    const card = at === -1 ? null : cardOf(results, at, item.id).match(/"viewCountText":\{"simpleText":"([\d,.\s]+) views?"/)
+    if (card) return { views: Number(card[1].replace(/\D/g, '')), likes: null }
+    // Shorts show up in search without a count, but their own /shorts/ page still has it in the description header
+    // (the same number the watch page gives, not the bigger "views" of the channel's Shorts grid).
+    const short = await fetchText('https://www.youtube.com/shorts/' + item.id)
+    const header = short.match(/"videoDescriptionHeaderRenderer".{0,3000}?"views":\{"simpleText":"([\d,.\s]+) views?"/s)
+    return header ? { views: Number(header[1].replace(/\D/g, '')), likes: null } : null
   },
   tiktok: async (item) => {
     const html = await fetchText('https://www.tiktok.com/' + item.author + '/video/' + item.id)
@@ -105,8 +119,12 @@ async function main () {
     readable += result.readable
     failed += result.failed
   }
-  // Fail the run when nothing could be read at all, so a blocked runner is noticed.
-  if (failed && failed === readable) process.exit(1)
+  // Fail the run when most reads fail (e.g. one platform blocks the runner), so stale counts get noticed
+  // instead of the run reporting success. Whatever could be read was already written above.
+  if (failed && failed * 2 >= readable) {
+    console.error(`::error::${failed} of ${readable} posts could not be read; view counts are going stale.`)
+    process.exit(1)
+  }
 }
 
 main()

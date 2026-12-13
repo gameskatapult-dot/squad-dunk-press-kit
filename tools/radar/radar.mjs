@@ -143,6 +143,21 @@ async function ytVideo (id) {
   }
 }
 
+// When YouTube asks the player and watch page to sign in (it does that to cloud and CI machines),
+// the search results page still shows the view count: search for its link and read its card.
+// One video's card in a results page: from its id up to the next video's id.
+const cardOf = (html, at, id) => html.slice(at, at + 15000).split(new RegExp('"videoId":"(?!' + id.replace(/[-]/g, '\\-') + '")'))[0]
+async function ytViews (id) {
+  const html = await get('https://www.youtube.com/results?search_query=' + encodeURIComponent('https://youtu.be/' + id))
+  const at = html.indexOf('"videoId":"' + id + '"')
+  const m = at === -1 ? null : cardOf(html, at, id).match(/"viewCountText":\{"simpleText":"([\d,.\s]+) views?"/)
+  if (m) return Number(m[1].replace(/\D/g, ''))
+  // Shorts appear in search without a count; their /shorts/ page has it in the description header.
+  const short = await get('https://www.youtube.com/shorts/' + id)
+  const h = short.match(/"videoDescriptionHeaderRenderer".{0,3000}?"views":\{"simpleText":"([\d,.\s]+) views?"/s)
+  return h ? Number(h[1].replace(/\D/g, '')) : null
+}
+
 // ---------- Bilibili ----------
 
 let biliCookie
@@ -326,10 +341,12 @@ async function scan (args) {
 
 async function refresh (args) {
   const all = args.includes('--all')
-  const posts = Object.values(db.posts).filter(p => p.status !== 'descartado' && !p.manual && (all || due(p)))
+  // YouTube posts added by hand are refreshed too: their counts are public like any other video.
+  const posts = Object.values(db.posts).filter(p => p.status !== 'descartado' && (!p.manual || p.platform === 'youtube') && (all || due(p)))
   for (const p of posts) {
     try {
-      const fresh = p.platform === 'youtube' ? await ytVideo(p.id) : p.platform === 'tiktok' ? await tiktokVideo(p.url) : null
+      let fresh = p.platform === 'youtube' ? await ytVideo(p.id).catch(() => null) : p.platform === 'tiktok' ? await tiktokVideo(p.url) : null
+      if (!fresh && p.platform === 'youtube') { const views = await ytViews(p.id); if (views) fresh = { views } }
       if (fresh) updateStats(p, fresh)
     } catch (e) { console.error('  no se pudo actualizar', p.platform, p.id, e.message) }
   }

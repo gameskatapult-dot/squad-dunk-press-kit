@@ -31,7 +31,11 @@ jobs:
         with:
           node-version: 20
 
+      # Exits non-zero when most posts can't be read. The counts it did get are still committed below,
+      # and the last step then fails the run so the stale counts show up (and GitHub sends an email).
       - name: Refresh counts
+        id: refresh
+        continue-on-error: true
         run: node scripts/refresh-community.js
 
       - name: Complete hand-added fan tweets (avatars)
@@ -51,3 +55,9 @@ jobs:
           git commit -m "Refresh community view counts"
           git push origin HEAD:main
           gh workflow run pages.yml --ref main
+
+      - name: Fail when most counts could not be read
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "::error::Most view counts could not be read this run (see the Refresh counts step)."
+          exit 1
