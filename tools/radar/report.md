@@ -1,13 +1,13 @@
 # Radar DUNK — 2026-12-13
 
-562 posts · 18.3 M visitas en total · 285 creadores
+562 posts · 18.4 M visitas en total · 285 creadores
 
 | Origen | Posts | Visitas |
 |---|---:|---:|
 | Jestr | 0 | 0 |
 | orgánico | 0 | 0 |
-| sin marcar | 482 | 17.7 M |
-| propio | 80 | 576 mil |
+| sin marcar | 482 | 17.8 M |
+| propio | 80 | 580 mil |
 
 ## Para revisar
 
@@ -315,19 +315,19 @@
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgiIzMxBohC/) | about to be hoopin all weekend long because the DUNK playtest is OPEN | 81 mil |  | 2026-12-04 | propio | en-sitio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgkccslBzX6/) | buckets are fun but there's no getting past a defensive demon | 70 mil |  | 2026-12-05 | propio | en-sitio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgdA-suhL2e/) | counting down the hours till the playtest reopens TOMORROW | 42 mil |  | 2026-12-02 | propio | en-sitio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/H3EhaSQG8_0) | Tag your almost-loved friend | 32 mil |  | — | propio | en-sitio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/xBml9am-DvA) | Tag your almost-loved friend | 33 mil |  | — | propio | en-sitio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DfFdPQNotex/) | Ready to make 'em clap clap? | 27 mil |  | 2026-10-29 | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DfCnAnhon9h/) | Get ready to DUNK, our new physics based basketball game! | 25 mil |  | 2026-10-28 | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgprmR6oSR_/) | The playtest is now CLOSED until the weekend! | 19 mil |  | 2026-12-07 | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/Dg0MELVhmbv/) | crazy work | 14 mil |  | 2026-12-11 | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/_Z8fjzuoQTk) | One day or day one 🏀 | 13 mil |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/H3EhaSQG8_0) | One day or day one 🏀 | 13 mil |  | — | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7702131395535129889) | Ready to make 'em clap clap? | 12 mil |  | 2026-10-29 | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/F3_0F3AFZSE) | Time flies, huh.. | 7.900 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/4XROYOguRGU) | Time flies, huh.. | 7.932 |  | — | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgvCfR7B7jE/) | seriously, how does he do that?? | 7.872 |  | 2026-12-09 | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/Df-JgHdxw2m/) | Oh nah, I'm going back to Dunk | 7.663 |  | 2026-11-20 | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgK8yq1IXqp/) | We all know that 'the last shot' is never the last shot… | 6.193 |  | 2026-11-25 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7708807380162579744) | Tag your almost-loved friend | 6.141 |  | 2026-11-16 | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/Uxl8K4vR_e4) | Head in the game 🏀 | 5.900 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/_Z8fjzuoQTk) | Head in the game 🏀 | 5.900 |  | — | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/Dfm6pgvRIud/) | Legend says he's still in the air… | 4.252 |  | 2026-11-11 | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/Df7me-2RBWW/) | Head in the game | 4.048 |  | 2026-11-19 | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/Df47aEgIWbf/) | One day or day one | 3.445 |  | 2026-11-18 | propio | propio |
@@ -340,56 +340,56 @@
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DfSYX7CxXZH/) | This is what we call an ANKLE BREAKER | 2.385 |  | 2026-11-03 | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DfIDKP2IE7p/) | Anyway… what were we saying? | 2.235 |  | 2026-10-30 | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/Dgm9zARBf6K/) | playtest so good your players are making montages to Kelly Clarkson | 2.186 |  | 2026-12-06 | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/MLkuejFDwMQ) | hoopin all weekend long because the DUNK playtest is OPEN! | 2.186 |  | — | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DfU6UcaxUEE/) | Join our Discord server for some first row seats | 2.185 |  | 2026-11-04 | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DfsDax_RCIC/) | When the saxophone gets loud | 2.160 |  | 2026-11-13 | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/wPKHRZGMDKs) | hoopin all weekend long because the DUNK playtest is OPEN! | 2.100 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/gqHAHWZ3IAo) | Tag the friend who gets distracted easily | 1.700 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/OXIwwNtcb1o) | Legend says he’s still in the air… | 1.600 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/watch?v=DH5oW5rlmwc) | DUNK trailer | 1.600 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/z52SQ4V3GTk) | Tag the friend who gets distracted easily | 1.743 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/gqHAHWZ3IAo) | Legend says he’s still in the air… | 1.695 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/watch?v=DH5oW5rlmwc) | DUNK trailer | 1.658 |  | — | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7712887490633354535) | Playtest is OPEN, request access on Steam | 1.581 |  | 2026-11-27 | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/pkcxviTUqA8) | Playtest is OPEN 🏀 request access on Steam | 1.400 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/xBml9am-DvA) | When the saxophone gets loud 😎 | 1.400 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/HnqntH5O_xc) | Anyway… what were we saying? | 1.400 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/2-5Y8NyQCbQ) | crazy work | 1.300 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/Z6d0tQuTSFs) | The playtest is now CLOSED until the weekend! 🔒 | 1.300 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/BIFRuMVYmlg) | buckets are fun but there's no getting past a defensive demon ⛔️ | 1.300 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/4XROYOguRGU) | Oh nah, I’m going back to Dunk | 1.300 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/z52SQ4V3GTk) | 5 November 2026 | 1.300 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/xZSY8o4x6qQ) | Anyway… what were we saying? | 1.481 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/OXIwwNtcb1o) | When the saxophone gets loud 😎 | 1.461 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/oJ_tffHOnVc) | Playtest is OPEN 🏀 request access on Steam | 1.420 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/PrHnCQCcL9k) | 5 November 2026 | 1.388 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/BIFRuMVYmlg) | The playtest is now CLOSED until the weekend! 🔒 | 1.376 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/pIP9Uf0R-F4) | crazy work | 1.364 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/wPKHRZGMDKs) | buckets are fun but there's no getting past a defensive demon ⛔️ | 1.359 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/Uxl8K4vR_e4) | Oh nah, I’m going back to Dunk | 1.313 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/ZL2OD68jOig) | get ready to DUNK, the playtest is back all weekend! | 1.300 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/HnqntH5O_xc) | This is what we call an ANKLE BREAKER | 1.290 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/hcoo2iGBK5s) | Ready to make ’em clap clap? 🏀 | 1.288 |  | — | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7707694127973977376) | When the saxophone gets loud | 1.254 |  | 2026-11-13 | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgXyUegoSvT/) | What a weekend! The playtest is now closed until Thursday | 1.235 |  | 2026-11-30 | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/pIP9Uf0R-F4) | get ready to DUNK, the playtest is back all weekend! | 1.200 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/MLkuejFDwMQ) | counting down the hours till the playtest reopens TOMORROW 🏀 | 1.200 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/oJ_tffHOnVc) | We all know that ‘the last shot’ is never the last shot…. 🫣 | 1.200 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/2Ai5G3OFfII) | This is what we call an ANKLE BREAKER | 1.200 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/xZSY8o4x6qQ) | Ready to make ’em clap clap? 🏀 | 1.200 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/F3_0F3AFZSE) | We all know that ‘the last shot’ is never the last shot…. 🫣 | 1.231 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/5P2mXHNBMdI) | counting down the hours till the playtest reopens TOMORROW 🏀 | 1.218 |  | — | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgQGAuiI20a/) | Playtest is OPEN, request access on Steam | 1.098 |  | 2026-11-27 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7709930373454515488) | Head in the game | 1.096 |  | 2026-11-19 | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgahnHYI4ln/) | see you on the court on Thursday! | 1.046 |  | 2026-12-01 | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/Dg2eBB2hMGG/) | he meant that, don't question it | 1.014 |  | 2026-12-12 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7713996342871231777) | What a weekend! The playtest is now closed until Thursday | 914 |  | 2026-11-30 | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/PrHnCQCcL9k) | Join on Discord for some first row seats      games | 892 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/2Ai5G3OFfII) | Join on Discord for some first row seats      games | 892 |  | — | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7717730905636326695) | get ready to DUNK as the playtest is back open for another weekend! | 883 |  | 2026-12-10 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7710301267427380513) | Oh nah, I'm going back to Dunk | 879 |  | 2026-11-20 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7709548911395900704) | One day or day one | 866 |  | 2026-11-18 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7712146264695065895) | We all know that 'the last shot' is never the last shot… | 843 |  | 2026-11-25 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7715487162241781025) | about to be hoopin all weekend long because the DUNK playtest is OPEN | 824 |  | 2026-12-04 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7714747501131189537) | counting down the hours till the playtest reopens TOMORROW | 799 |  | 2026-12-02 | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/2-5Y8NyQCbQ) | he meant that, don't question it | 780 |  | — | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7716575047476890913) | The playtest is now CLOSED until the weekend! | 777 |  | 2026-12-07 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7711409199405632800) | Time flies, huh.. | 773 |  | 2026-11-23 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7714389915634502945) | see you on the court on Thursday! | 751 |  | 2026-12-01 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7716184127908613415) | playtest so good your players are making montages to Kelly Clarkson | 712 |  | 2026-12-06 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7715819624083852577) | buckets are fun but there's no getting past a defensive demon | 700 |  | 2026-12-05 | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/5P2mXHNBMdI) | The playtest is now closed and will reopen on Thursday! | 692 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/pkcxviTUqA8) | The playtest is now closed and will reopen on Thursday! | 692 |  | — | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7717346561335823649) | seriously, how does he do that?? | 688 |  | 2026-12-09 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7718088640332647713) | crazy work | 672 |  | 2026-12-11 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7718456896943836449) | he meant that, don't question it | 618 |  | 2026-12-12 | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/ZL2OD68jOig) | seriously, how does he do that?? | 595 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/Z6d0tQuTSFs) | seriously, how does he do that?? | 595 |  | — | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7703994085027171616) | This is what we call an ANKLE BREAKER | 539 |  | 2026-11-03 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7702503569840196897) | Anyway… what were we saying? | 494 |  | 2026-10-30 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7705108273522937121) | Tag the friend who gets distracted easily | 443 |  | 2026-11-06 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7704357134586219809) | Join our Discord server for some first row seats | 388 |  | 2026-11-04 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7704734499346730272) | The playtest is back open | 294 |  | 2026-11-05 | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/hcoo2iGBK5s) | Get ready to DUNK, our new physics based basketball game! | 72 |  | — | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DghpcreIdjY/) | Which DUNK features are on your Christmas list this year? ✍️ Each play | 0 |  | 2026-12-04 | propio | propio |
 
 ## Todos por visitas
@@ -412,9 +412,10 @@
 | instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/Df2NA8xn7N4/) | POV: Tarzan Plays Basketball #gaming #indiegames #gamingmemes #dunk | 197 mil | +3.476 | 2026-11-17 | ? | en-sitio |
 | instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfDdNQEkgZQ/) | HOW DID HE HIT THAT?! #gaming #indiegames #gamingmemes #dunk | 174 mil | +829 | 2026-10-28 | ? · pagado | en-sitio |
 | tiktok | [@garimpandojogos](https://www.tiktok.com/@garimpandojogos/video/7701805584739290374) | NESSE JOGO VOCÊ PODE DAR UM TOCO NO SEU AMIGO ATÉ NA LUA — DUNK! DUNK! | 173 mil | +500 | 2026-10-28 | ? | en-sitio |
-| youtube | [@capjoga](https://www.youtube.com/watch?v=-nzfxktqUR8) | 4 IDIOTAS JOGANDO BASQUETE EM PRIMEIRA PESSOA | 158 mil | +0 | 2026-11-14 | ? | video |
+| youtube | [@capjoga](https://www.youtube.com/watch?v=-nzfxktqUR8) | 4 IDIOTAS JOGANDO BASQUETE EM PRIMEIRA PESSOA | 158 mil | +635 | 2026-11-14 | ? | video |
+| youtube | [@DotoDoya](https://www.youtube.com/watch?v=1-NDfTPc4-w) | This NEW Basketball Game is EXTREMELY TOXIC... | 153 mil | +113 mil | 2026-12-11 | ? | video |
 | instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfhmlzMjcSD/) | League MVP btw... #gaming #indiegames #gamingmemes #dunk | 140 mil | +384 | 2026-11-09 | ? | en-sitio |
-| youtube | [@wackawackamungaming7233](https://www.youtube.com/watch?v=UdisPxM8wxI) | I Became THE Basketball Player | 139 mil | +0 | 2026-11-07 | ? | video |
+| youtube | [@wackawackamungaming7233](https://www.youtube.com/watch?v=UdisPxM8wxI) | I Became THE Basketball Player | 140 mil | +954 | 2026-11-07 | ? | video |
 | instagram | [@don_indies](https://www.instagram.com/don_indies/reel/DfC7w0EOYpK/) | El faul no existe y nadie te va a cobrar nada | 114 mil | +1.764 | 2026-10-28 | ? | en-sitio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgxsbbVBtWs/) | get ready to DUNK as the playtest is back open for another weekend! | 112 mil |  | 2026-12-10 | propio | en-sitio |
 | youtube | [@JumpmanJimmy](https://www.youtube.com/watch?v=JAidL2lkRy0) | 6’7 D1 Troll Sneaks in AAU Tournament 😭✌🏽#basketball #pov #dunk | 86 mil | +0 | 2026-12-02 | ? | revisar |
@@ -428,11 +429,10 @@
 | instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfDsnQ0Pe_p/) | Welcome To Dunk City!!! #gaming #indiegame #dunk #memes | 54 mil | +407 | 2026-10-29 | ? · pagado | en-sitio |
 | youtube | [@euroleague](https://www.youtube.com/watch?v=0GqyEqHTups) | TOP 10 PLAYS / HUGE BLOCKS, DUNKS & A HALF-COURT BUZZER! / RS ROUND 13 | 43 mil | +0 | 2026-11-21 | ? | revisar |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgdA-suhL2e/) | counting down the hours till the playtest reopens TOMORROW | 42 mil |  | 2026-12-02 | propio | en-sitio |
-| youtube | [@DotoDoya](https://www.youtube.com/watch?v=1-NDfTPc4-w) | This NEW Basketball Game is EXTREMELY TOXIC... | 40 mil |  | 2026-12-11 | ? | video |
 | youtube | [@ZalalenA](https://www.youtube.com/watch?v=OWqNb47WSw4) | Dennis Rodman’s Spectacular Fast-Break Dunk Over Larry Bird | 36 mil | +0 | 2026-11-24 | ? | revisar |
 | instagram | [@prestonxdc](https://www.instagram.com/prestonxdc/reel/DfDb7nvFJT9/) | Most Fun I've had Playing a Basketball Game #gaming #dunk | 36 mil | +94 | 2026-10-28 | ? · pagado | en-sitio |
-| youtube | [@Shonyx](https://www.youtube.com/watch?v=hMWzemJVqZ4) | i'm NEVER playing basketball AGAIN | 33 mil | +0 | 2026-11-04 | ? | video |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/H3EhaSQG8_0) | Tag your almost-loved friend | 32 mil |  | — | propio | en-sitio |
+| youtube | [@Shonyx](https://www.youtube.com/watch?v=hMWzemJVqZ4) | i'm NEVER playing basketball AGAIN | 33 mil | +96 | 2026-11-04 | ? | video |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/xBml9am-DvA) | Tag your almost-loved friend | 33 mil |  | — | propio | en-sitio |
 | youtube | [@7evenxyt](https://www.youtube.com/watch?v=IYsZy2HOPLg) | We Found The BEST New Basketball Game... | 32 mil | +0 | 2026-11-22 | ? | video |
 | youtube | [@JXIY_au](https://www.youtube.com/watch?v=Eel7yjKMc3g) | HE KEPT BANKING THREES… THEN DID THIS?! 😭🏀 | 30 mil | +0 | 2026-11-02 | ? | revisar |
 | youtube | [@PrimeVideoSportFR](https://www.youtube.com/watch?v=nkjD6X1v5vc) | 😱🏀 DUNKER, C’EST JAMAIS SANS RISQUE ! | 30 mil | +40 | 2026-12-01 | ? | revisar |
@@ -440,7 +440,7 @@
 | youtube | [@NoSkipsOnlyHits](https://www.youtube.com/watch?v=SnptilIEQoA) | Is the World's Hardest Dunk Finally Possible?! 😳🏀 | 28 mil | +0 | 2026-11-29 | ? | revisar |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DfFdPQNotex/) | Ready to make 'em clap clap? | 27 mil |  | 2026-10-29 | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DfCnAnhon9h/) | Get ready to DUNK, our new physics based basketball game! | 25 mil |  | 2026-10-28 | propio | propio |
-| youtube | [@MrFalllGames](https://www.youtube.com/watch?v=Zz6TEQKZow8) | O MELHOR JOGO DE BASQUETE PRA JOGAR COM OS COLEGAS - DUNK | 22 mil | +0 | 2026-11-15 | ? | video |
+| youtube | [@MrFalllGames](https://www.youtube.com/watch?v=Zz6TEQKZow8) | O MELHOR JOGO DE BASQUETE PRA JOGAR COM OS COLEGAS - DUNK | 22 mil | +100 | 2026-11-15 | ? | video |
 | instagram | [@iam.calypto](https://www.instagram.com/iam.calypto/reel/DfCm6q3O4yk/) | 2 SPIELE die GERADE KOMPLETT durch die DECKE GEHEN | 20 mil | +16 | 2026-10-28 | ? | en-sitio |
 | instagram | [@kroniques](https://www.instagram.com/kroniques/reel/DfC3Z6AhFcs/) | DUNK : le jeu de basket multijoueur en vue FPS où tu peux dunker sur l | 20 mil | +8 | 2026-10-28 | ? · pagado | en-sitio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgprmR6oSR_/) | The playtest is now CLOSED until the weekend! | 19 mil |  | 2026-12-07 | propio | propio |
@@ -453,9 +453,9 @@
 | youtube | [@TheDunkSaga](https://www.youtube.com/watch?v=XUTatz9ZP5Y) | Normal Darius Laning Be Like | 14 mil | +0 | 2026-12-05 | ? | revisar |
 | tiktok | [@attalus28](https://www.tiktok.com/@attalus28/video/7718052220419198222) | DUNK playtest is back for the weekend! Wishlist the game on steam! | 14 mil |  | 2026-12-11 | ? | en-sitio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/Dg0MELVhmbv/) | crazy work | 14 mil |  | 2026-12-11 | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/H3EhaSQG8_0) | One day or day one 🏀 | 13 mil |  | — | propio | propio |
 | youtube | [@ZackScottGames](https://www.youtube.com/watch?v=PLrbQzpEWWg) | Grand Theft Auto VI - Gameplay Walkthrough Part 10 - Slam Dunk! (GTA6) | 13 mil | +308 | 2026-12-07 | ? | revisar |
 | youtube | [@thetweekk](https://www.youtube.com/watch?v=5sKzHdcVT70) | 3 Steam Games You Need to Try With Your Friends! #shorts | 13 mil | +0 | 2026-10-28 | ? · pagado | en-sitio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/_Z8fjzuoQTk) | One day or day one 🏀 | 13 mil |  | — | propio | propio |
 | instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DgfXrXzlLV6/) | Remember To Stay LOCKED IN #gaming #gamingmemes #indiegames #dunk | 13 mil | +842 | 2026-12-03 | ? | en-sitio |
 | youtube | [@FIBA](https://www.youtube.com/watch?v=BVTAVQ5Obh4) | Westbrook's dunk made the coach LOSE IT! 😂 #FIBAWC | 13 mil | +0 | 2026-11-18 | ? | revisar |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7702131395535129889) | Ready to make 'em clap clap? | 12 mil |  | 2026-10-29 | propio | propio |
@@ -471,7 +471,7 @@
 | youtube | [@asa_otome](https://www.youtube.com/watch?v=36vuaPgR8R0) | 新作乙女ゲーム『MIX DUNK -KING OF BASKETBALL-』紹介＆感想【ネタバレ無】みくだん おすすめ Switch oto | 8.073 | +0 | 2026-12-06 | ? | revisar |
 | instagram | [@proximo.save](https://www.instagram.com/proximo.save/reel/DfJ5Nq2DyPF/) | O basquete mais caótico que eu já vi: tudo é física, em primeira pesso | 8.062 | +23 | 2026-10-31 | ? | en-sitio |
 | youtube | [@TheDunkSaga](https://www.youtube.com/watch?v=6sQhhWzKcbU) | Locke tried assassinating Darius | 7.966 | +0 | 2026-12-06 | ? | revisar |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/F3_0F3AFZSE) | Time flies, huh.. | 7.900 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/4XROYOguRGU) | Time flies, huh.. | 7.932 |  | — | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgvCfR7B7jE/) | seriously, how does he do that?? | 7.872 |  | 2026-12-09 | propio | propio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/Df-JgHdxw2m/) | Oh nah, I'm going back to Dunk | 7.663 |  | 2026-11-20 | propio | propio |
 | instagram | [@yunaluvgames](https://www.instagram.com/yunaluvgames/reel/DfC3bWpCKBG/) | I wish I was a little bit taller because in this game I'm a tiny baby  | 7.577 | +13 | 2026-10-28 | ? · pagado | en-sitio |
@@ -487,7 +487,7 @@
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7708807380162579744) | Tag your almost-loved friend | 6.141 |  | 2026-11-16 | propio | propio |
 | youtube | [@Olympics](https://www.youtube.com/watch?v=Z0Z_PxaqEik) | Spectacle on Debut! ⛹️‍♂️🥇 / Men’s Dunk Competition in 3x3 Basketball | 6.134 | +0 | 2026-11-05 | ? | revisar |
 | youtube | [@yeta.exe11](https://www.youtube.com/watch?v=Xbz_u8vShPI) | 1v1s boutta go CRAZY [ A D ] | 5.930 | +0 | 2026-10-28 | ? · pagado | en-sitio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/Uxl8K4vR_e4) | Head in the game 🏀 | 5.900 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/_Z8fjzuoQTk) | Head in the game 🏀 | 5.900 |  | — | propio | propio |
 | youtube | [@TheDunkSaga](https://www.youtube.com/watch?v=h8OZ9ofUlAE) | Everybody is gangsta until Darius Reaches 5 Stacks.. | 5.890 | +0 | 2026-11-16 | ? | revisar |
 | instagram | [@leonzyr](https://www.instagram.com/leonzyr/reel/DfC3itgAPHu/) | En este juego de básquet guiado por físicas nos toca armar equipo de u | 5.700 | +15 | 2026-10-28 | ? | en-sitio |
 | youtube | [@XButtonShow](https://www.youtube.com/watch?v=cFSccbuveAI) | The Best N64 Game Never Made: Monster Dunk | 5.682 | +290 | 2026-12-04 | ? | revisar |
@@ -547,12 +547,12 @@
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DfIDKP2IE7p/) | Anyway… what were we saying? | 2.235 |  | 2026-10-30 | propio | propio |
 | youtube | [@LaazrGaming](https://www.youtube.com/watch?v=8uJVTDYHCPI) | GTA 6 - Slam Dunk (Chapter 2) - Full Walkthrough Gameplay/No Commentar | 2.209 | +0 | 2026-11-20 | ? | revisar |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/Dgm9zARBf6K/) | playtest so good your players are making montages to Kelly Clarkson | 2.186 |  | 2026-12-06 | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/MLkuejFDwMQ) | hoopin all weekend long because the DUNK playtest is OPEN! | 2.186 |  | — | propio | propio |
 | youtube | [@TeamSupersaurus](https://www.youtube.com/watch?v=kq7KM9HAPPM) | Testing a new game mode! | 2.185 | +0 | 2026-11-05 | ? | revisar |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DfU6UcaxUEE/) | Join our Discord server for some first row seats | 2.185 |  | 2026-11-04 | propio | propio |
 | youtube | [@uxproducciones](https://www.youtube.com/watch?v=l3EhJykJ6rY) | 🏀🤯 / ¡HAY TERCER JUEGO! #basketball #highlights #irs #baloncesto #ch | 2.160 | +87 | 2026-11-08 | ? | revisar |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DfsDax_RCIC/) | When the saxophone gets loud | 2.160 |  | 2026-11-13 | propio | propio |
 | youtube | [@Goatedclips58](https://www.youtube.com/watch?v=dNeyp02iTws) | Ranking The Most INSANE Dunks Ever 🤯🏀 #basketball #dunk #shorts | 2.159 | +7 | 2026-11-09 | ? | revisar |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/wPKHRZGMDKs) | hoopin all weekend long because the DUNK playtest is OPEN! | 2.100 |  | — | propio | propio |
 | youtube | [@gamegamegame11](https://www.youtube.com/watch?v=PYVJwnkgbYE) | Basketball… on the MOON 🌕🏀 #dunk #indiegames | 2.087 | +0 | 2026-11-01 | ? | en-sitio |
 | youtube | [@ztmsecond](https://www.youtube.com/watch?v=Ao03xtsI0f8) | Posterized 360 Dunk / DUNK Playtest  FPS Basketball Game | 2.068 | +117 | 2026-11-28 | ? | en-sitio |
 | instagram | [@christiantg92](https://www.instagram.com/christiantg92/reel/DfCtWrIjMwh/) | Every shot, pass and tackle is first person. No camera doing it for yo | 2.062 | +0 | 2026-10-28 | ? · pagado | en-sitio |
@@ -572,24 +572,24 @@
 | instagram | [@mrgamingclipz](https://www.instagram.com/mrgamingclipz/reel/DfCm3_plU4Q/) | Play first-person matches up to 3v3 | 1.777 | +1 | 2026-10-28 | ? | en-sitio |
 | instagram | [@seruin.official](https://www.instagram.com/seruin.official/reel/DfHUWSqv0iC/) | Pernah membayangkan bermain basket langsung dari sudut pandang pemainn | 1.763 | +2 | 2026-10-30 | ? | en-sitio |
 | instagram | [@tvgameover](https://www.instagram.com/tvgameover/reel/DfD3U-0FCKE/) | Basquete em primeira pessoa, enterradas insanas e seis jogadores dispu | 1.760 | +1 | 2026-10-29 | ? | en-sitio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/z52SQ4V3GTk) | Tag the friend who gets distracted easily | 1.743 |  | — | propio | propio |
 | instagram | [@cryxbit](https://www.instagram.com/cryxbit/reel/DfDD8ipBWva/) | WHO LET THEM COOK? | 1.736 | +1 | 2026-10-28 | ? | en-sitio |
 | youtube | [@B1GMBB](https://www.youtube.com/watch?v=_rz77Qomb9Y) | Roko Prkacin Dunk vs Canisius / Penn State Men's Basketball | 1.717 | +0 | 2026-11-03 | ? | revisar |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/gqHAHWZ3IAo) | Tag the friend who gets distracted easily | 1.700 |  | — | propio | propio |
 | youtube | [@ClutchClipsDaily-f6l](https://www.youtube.com/watch?v=HI_PrVmj3gQ) | TOP 5 FUNNIEST BASKETBALL FAILS 😂🏀 / Number 1 Is CRAZY! #shorts | 1.696 | +0 | 2026-12-06 | ? | revisar |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/gqHAHWZ3IAo) | Legend says he’s still in the air… | 1.695 |  | — | propio | propio |
 | tiktok | [@sphinx.d.saiyan](https://www.tiktok.com/@sphinx.d.saiyan/video/7701674150762679583) | Frog From Way Downtown... BANG!!! #gaming #indiegames #gamingmemes #du | 1.684 | +3 | 2026-10-28 | ? · pagado | en-sitio |
 | tiktok | [@sphinx.d.saiyan](https://www.tiktok.com/@sphinx.d.saiyan/video/7701832351403330846) | HOW DID HE HIT THAT?! #gaming #indiegames #gamingmemes #dunk | 1.667 | +3 | 2026-10-28 | ? · pagado | en-sitio |
 | youtube | [@WelmeyGames](https://www.youtube.com/watch?v=1a5DGnHgSqM) | Basketball gets way more chaotic | 1.666 | +0 | 2026-10-28 | ? · pagado | en-sitio |
+| youtube | [@DUNKthegame](https://www.youtube.com/watch?v=DH5oW5rlmwc) | DUNK trailer | 1.658 |  | — | propio | propio |
 | youtube | [@Coach_DPT](https://www.youtube.com/watch?v=299hKQug8uU) | I created Dunk Everything 📲 with the sole intention of getting hooper | 1.637 | +0 | 2026-11-29 | ? | revisar |
 | youtube | [@MoneyBallCoruna](https://www.youtube.com/watch?v=ifwQWf9vqSY) | KOBE SIN BRYANT 😂🏀 | 1.631 | +0 | 2026-11-03 | ? | revisar |
+| youtube | [@Babakalash](https://www.youtube.com/watch?v=QK1hmRFYKjE) | IS THIS THE FUTURE OF BASKETBALL GAMES??!! / DUNK Playtest | 1.629 | +69 | 2026-11-03 | ? | video |
 | youtube | [@ChromusHomus](https://www.youtube.com/watch?v=AfP1SsLF3Ls) | Grand Theft Dunko 6 | 1.610 | +4 | 2026-11-22 | ? | revisar |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/OXIwwNtcb1o) | Legend says he’s still in the air… | 1.600 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/watch?v=DH5oW5rlmwc) | DUNK trailer | 1.600 |  | — | propio | propio |
 | instagram | [@brookg_indiegames](https://www.instagram.com/brookg_indiegames/reel/DfCmQ8Fj9Kh/) | Un caotico co-op dove giochi a basket controllando un solo giocatore. | 1.589 | +3 | 2026-10-28 | ? · pagado | en-sitio |
 | tiktok | [@sphinx.d.saiyan](https://www.tiktok.com/@sphinx.d.saiyan/video/7705060684366662943) | I Am UNGUARDABLE!!!#gaming #indiegames #gamingmemes #dunk | 1.588 | +4 | 2026-11-06 | ? | en-sitio |
 | youtube | [@FPGoodGame](https://www.youtube.com/watch?v=Exkc7x6ahoE) | How To Complete Slam Dunk Mission In GTA 6 Full Guide | 1.585 | +0 | 2026-11-20 | ? | revisar |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7712887490633354535) | Playtest is OPEN, request access on Steam | 1.581 |  | 2026-11-27 | propio | propio |
 | youtube | [@palubrr](https://www.youtube.com/watch?v=eDgSyYzTEBM) | ENCONTREI UM JOGO DE BASQUETE DIFERENTE DE TUDO! 🏀 / DUNK Playtest | 1.579 | +0 | 2026-11-14 | ? | en-sitio |
-| youtube | [@Babakalash](https://www.youtube.com/watch?v=QK1hmRFYKjE) | IS THIS THE FUTURE OF BASKETBALL GAMES??!! / DUNK Playtest | 1.560 | +0 | 2026-11-03 | ? | video |
 | youtube | [@MathewVsSportsMediaandGames](https://www.youtube.com/watch?v=2rDAZJSCS8M) | Tanner Cuff Finishes with BIG DUNK! #gobows #hawaiibasketball #basketb | 1.557 | +3 | 2026-11-08 | ? | revisar |
 | youtube | [@tgsrai.studios](https://www.youtube.com/watch?v=C7JJy-LTMfo) | this MAN did a 720 Dunk in a game! #shorts #dunk #reaction | 1.546 | +0 | 2026-11-11 | ? | revisar |
 | tiktok | [@sointhisgame8](https://www.tiktok.com/@sointhisgame8/video/7702833240205249814) | You can throw the ball right at your rival's FACE 🏀💥 DUNK: 3v3 physi | 1.543 | +39 | 2026-10-31 | ? | en-sitio |
@@ -600,10 +600,12 @@
 | youtube | [@MNCHdoughnuts](https://www.youtube.com/watch?v=g8fFG7M1udA) | Bro told me to pass 💀 | 1.486 | +0 | 2026-11-18 | ? | en-sitio |
 | tiktok | [@lupusgg](https://www.tiktok.com/@lupusgg/video/7701713704454327574) | 🏀Ein Basketball Game aus der Ego Perspektive, das man richtig nice ge | 1.484 | +2 | 2026-10-28 | ? | en-sitio |
 | youtube | [@RimRiseHoops](https://www.youtube.com/watch?v=Y_jB_HBIQ14) | How High? | 1.483 | +0 | 2026-12-05 | ? | revisar |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/xZSY8o4x6qQ) | Anyway… what were we saying? | 1.481 |  | — | propio | propio |
 | youtube | [@HazeGlaze](https://www.youtube.com/watch?v=SfkCrvCmwh4) | THIS FIRST-PERSON BASKETBALL GAME IS CHAOS! #dunk #basketball #indiega | 1.478 | +0 | 2026-12-05 | ? | en-sitio |
 | instagram | [@wyrigo.indiegames](https://www.instagram.com/wyrigo.indiegames/reel/DfDWLt9Spht/) | How To Dunk on Your Friends | 1.473 | +1 | 2026-10-28 | ? | en-sitio |
 | instagram | [@glowyxp](https://www.instagram.com/glowyxp/reel/DgAyil0oJFO/) | This game is GOATED its called DUNK and its on playtest if you want to | 1.469 | +17 | 2026-11-21 | ? | en-sitio |
 | youtube | [@samcampione](https://www.youtube.com/watch?v=ZPhPuguzXVE) | I got Access to the DUNK Playtest... #playtest #dunk | 1.462 | +15 | 2026-12-04 | ? | en-sitio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/OXIwwNtcb1o) | When the saxophone gets loud 😎 | 1.461 |  | — | propio | propio |
 | tiktok | [@brookg_indiegames](https://www.tiktok.com/@brookg_indiegames/video/7701718408227753248) | Un coaitco co-op dove giochi a basket controllando un solo giocatore.  | 1.459 | +0 | 2026-10-28 | ? · pagado | en-sitio |
 | instagram | [@cryxbit](https://www.instagram.com/cryxbit/reel/DfDEr4eByqS/) | WHO LET THEM COOK? | 1.455 | +0 | 2026-10-28 | ? | en-sitio |
 | youtube | [@theathleticgreed](https://www.youtube.com/watch?v=upTQz2YuUzw) | Follow this 4-2-1 rule #dunk #basketball #game | 1.452 | +0 | 2026-11-11 | ? | revisar |
@@ -612,31 +614,32 @@
 | youtube | [@Coach_DPT](https://www.youtube.com/watch?v=HF5nXVW2s4Y) | I created Dunk Everything 📲 with the sole intention of getting hooper | 1.440 | +0 | 2026-11-27 | ? | revisar |
 | instagram | [@nemzy_tv](https://www.instagram.com/nemzy_tv/reel/DglgEy8Mjxi/) | Not gonna lie I’m hella nice 😤 Game/ Dunk ( | 1.437 |  | 2026-12-05 | ? | en-sitio |
 | youtube | [@playgamerooftop](https://www.youtube.com/watch?v=nOyxpRamdFI) | Skyline Slam - free browser game, 1v1 street basketball #Shorts | 1.431 | +0 | 2026-11-27 | ? | revisar |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/oJ_tffHOnVc) | Playtest is OPEN 🏀 request access on Steam | 1.420 |  | — | propio | propio |
 | instagram | [@glowyxp](https://www.instagram.com/glowyxp/reel/DfPlyxpIthu/) | 6 players, first-person basketball, proximity chat | 1.406 | +4 | 2026-11-02 | ? | en-sitio |
 | youtube | [@posthighschoolbasketballas7145](https://www.youtube.com/watch?v=CVUB0b1L8fw) | GAME OVER! Jatwan Penick Clutch Steal Leads to MONSTER Dunk! 😤 | 1.405 | +7 | 2026-12-08 | ? | revisar |
 | youtube | [@MNCHdoughnuts](https://www.youtube.com/watch?v=9J5gOzfP374) | First Try… 👀 #dunk #gamingshorts | 1.403 | +0 | 2026-11-27 | ? | en-sitio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/pkcxviTUqA8) | Playtest is OPEN 🏀 request access on Steam | 1.400 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/xBml9am-DvA) | When the saxophone gets loud 😎 | 1.400 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/HnqntH5O_xc) | Anyway… what were we saying? | 1.400 |  | — | propio | propio |
 | youtube | [@TheDigitalLab2424](https://www.youtube.com/watch?v=j7b0pZN9Pl0) | Ranking the 15 Greatest In-Game Dunks Ever 🔥 #1 Is INSANE #best #dunk | 1.395 | +0 | 2026-11-10 | ? | revisar |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/PrHnCQCcL9k) | 5 November 2026 | 1.388 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/BIFRuMVYmlg) | The playtest is now CLOSED until the weekend! 🔒 | 1.376 |  | — | propio | propio |
 | youtube | [@ClutchClipsDaily-f6l](https://www.youtube.com/watch?v=8BlD-KTxAuA) | ‎😂 TOP 5 FUNNIEST BASKETBALL MOMENTS!! 💀‎ #shorts | 1.374 | +0 | 2026-12-06 | ? | revisar |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/pIP9Uf0R-F4) | crazy work | 1.364 |  | — | propio | propio |
 | youtube | [@MoneyBallCoruna](https://www.youtube.com/watch?v=51-4G44M43E) | ¡¡¡VAYA SUSTO!!! 😨🏀 | 1.363 | +0 | 2026-11-29 | ? | revisar |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/wPKHRZGMDKs) | buckets are fun but there's no getting past a defensive demon ⛔️ | 1.359 |  | — | propio | propio |
 | youtube | [@natthawatphetphutphong7482](https://www.youtube.com/watch?v=bVOFVI8GAgU) | World Hoops Went Up 💥 Dunks + a Buzzer-Beater vs USA #shorts #basketb | 1.357 | +0 | 2026-12-02 | ? | revisar |
 | youtube | [@DunkFinder](https://www.youtube.com/watch?v=KuLh3s8Zrt4) | From steal to two-handed dunk 🏀 / Barcelona basketball | 1.348 | +0 | 2026-11-10 | ? | revisar |
 | youtube | [@SqueezyGirlHD](https://www.youtube.com/watch?v=dcFsiLxq_t8) | 🏀 Jump Dunk 3D Gameplay 🔥 Insane Slam Dunks 😱🔥#BasketballGame #Sla | 1.346 | +0 | 2026-10-26 | ? | revisar |
 | youtube | [@PrestonxDC](https://www.youtube.com/watch?v=SuvjmWfHZYY) | New Basketball Game has Joined the Court | 1.338 | +0 | 2026-10-28 | ? | en-sitio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/Uxl8K4vR_e4) | Oh nah, I’m going back to Dunk | 1.313 |  | — | propio | propio |
 | youtube | [@uxproducciones](https://www.youtube.com/watch?v=-ZV6hBW9rpE) | 🏀🔥 / ¡LAS MEJORES JUGADAS DE LA FINAL! #basketball #highlights #irs  | 1.312 | +0 | 2026-12-03 | ? | revisar |
 | tiktok | [@chewyradar](https://www.tiktok.com/@chewyradar/video/7701719265778371871) | [ad] 3 co-op steam playtests you need to play! 🥶 1. DUNK 2. Buried Wh | 1.311 | +1 | 2026-10-28 | ? · pagado | en-sitio |
 | youtube | [@Darkinvader-z5n](https://www.youtube.com/watch?v=O1UiIsSAQ50) | Backwards! #dunkgame #dunk #gaming #dunkplaytest #playtest | 1.307 | +11 | 2026-12-07 | ? | en-sitio |
 | youtube | [@Loot_Line](https://www.youtube.com/watch?v=GLeCj6cY9YQ) | DUNK Lets You Blame Gravity for Your Terrible Aim 😂 | 1.302 | +0 | 2026-11-14 | ? | en-sitio |
 | youtube | [@Habasch54](https://www.youtube.com/watch?v=JptaMTzENY0) | He DUNKED, Then Got Warned About His DEADLY Shot #shorts | 1.302 | +0 | 2026-11-24 | ? | revisar |
 | youtube | [@HitsuraangKulisaw](https://www.youtube.com/watch?v=ijP_djYTNmc) | The most intense game of the season 😤🏀 #basketball #trending | 1.301 | +0 | 2026-12-06 | ? | revisar |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/2-5Y8NyQCbQ) | crazy work | 1.300 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/Z6d0tQuTSFs) | The playtest is now CLOSED until the weekend! 🔒 | 1.300 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/BIFRuMVYmlg) | buckets are fun but there's no getting past a defensive demon ⛔️ | 1.300 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/4XROYOguRGU) | Oh nah, I’m going back to Dunk | 1.300 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/z52SQ4V3GTk) | 5 November 2026 | 1.300 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/ZL2OD68jOig) | get ready to DUNK, the playtest is back all weekend! | 1.300 |  | — | propio | propio |
 | youtube | [@ClutchRankedDaily](https://www.youtube.com/watch?v=3LeX7IISf1Q) | He Flipped Into A Dunk Gravity Gave Up | 1.293 | +1 | 2026-11-08 | ? | revisar |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/HnqntH5O_xc) | This is what we call an ANKLE BREAKER | 1.290 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/hcoo2iGBK5s) | Ready to make ’em clap clap? 🏀 | 1.288 |  | — | propio | propio |
 | youtube | [@DiparoonieVODs](https://www.youtube.com/watch?v=H89UJugn5rw) | I’m burning to DUNK MORE! 🔥 #gaming #indiegames #offbrand #rivalsofae | 1.283 | +2 | 2026-11-07 | ? | revisar |
 | youtube | [@RtfDuck](https://www.youtube.com/watch?v=4kvUNBi-nvY) | GET DUNKED ON! #gillavr #vr #dunk #gaming #horror | 1.277 | +0 | 2026-11-29 | ? | revisar |
 | youtube | [@RallyRushSports](https://www.youtube.com/watch?v=GWrnvnE5YOI) | Insane Basketball Trick Shot! 🏀🔥 Crowd Went Wild! #Shorts #usa | 1.273 |  | 2026-11-11 | ? | revisar |
@@ -651,6 +654,7 @@
 | youtube | [@GraysonTheeGreat](https://www.youtube.com/watch?v=ZvurUCJhgBY) | Would you give him a high score? #nba2k #gaming #shorts #dunk | 1.236 | +11 | 2026-12-10 | ? | revisar |
 | youtube | [@B1GMBB](https://www.youtube.com/watch?v=NC8S-6ncek4) | Meadow Dunk vs. Montana / Oregon Men's Basketball | 1.235 | +0 | 2026-11-05 | ? | revisar |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgXyUegoSvT/) | What a weekend! The playtest is now closed until Thursday | 1.235 |  | 2026-11-30 | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/F3_0F3AFZSE) | We all know that ‘the last shot’ is never the last shot…. 🫣 | 1.231 |  | — | propio | propio |
 | youtube | [@MoneyBallCoruna](https://www.youtube.com/watch?v=mD_pHJNRp-k) | ¿¡COMO LO HA VISTO!? 😲🏀 | 1.230 | +1 | 2026-11-09 | ? | revisar |
 | youtube | [@OliviaSangster](https://www.youtube.com/watch?v=HWKUmhYRIao) | GTA 6 FULL GAME PLAY CHAPTER 2 - vicki, painkillers, dunk, delights &  | 1.226 | +0 | 2026-11-23 | ? | revisar |
 | youtube | [@ImMiylo](https://www.youtube.com/watch?v=QDHHCizXD6w) | THIS BASKETBALL GAME IS BETTER THAN 2K??? #2k | 1.225 | +0 | 2026-11-16 | ? | revisar |
@@ -658,15 +662,11 @@
 | youtube | [@SportsGamesArena](https://www.youtube.com/watch?v=C9wXRb5TpRY) | Basketball Powerful Slam Dunk! 🏀 #shorts | 1.224 | +0 | 2026-12-06 | ? | revisar |
 | youtube | [@bonifacioalfarero6646](https://www.youtube.com/watch?v=KasOHDWa_NM) | 🏀 Mastering The Perfect Basketball Dunk | 1.224 |  | 2026-12-07 | ? | revisar |
 | youtube | [@RimRiseHoops](https://www.youtube.com/watch?v=L9gZo6zY3QQ) | Two-Foot Power | 1.218 | +8 | 2026-12-08 | ? | revisar |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/5P2mXHNBMdI) | counting down the hours till the playtest reopens TOMORROW 🏀 | 1.218 |  | — | propio | propio |
 | youtube | [@Jaysmoneyguideschannel](https://www.youtube.com/watch?v=v09ABtXSPnw) | Dunk Rush Finale — Clutch x2 at the Buzzer 🏀⏰ | 1.212 | +0 | 2026-12-03 | ? | revisar |
 | youtube | [@Jaysmoneyguideschannel](https://www.youtube.com/watch?v=1KYoBhEvjA4) | Dunk Rush at Level 3 Gets REAL 🏀🔥 | 1.204 | +0 | 2026-11-30 | ? | revisar |
 | youtube | [@RimRiseHoops](https://www.youtube.com/watch?v=xWFkXwAEyjk) | Pick Your Favorite | 1.201 |  | 2026-12-06 | ? | revisar |
 | youtube | [@RimRiseHoops](https://www.youtube.com/watch?v=FrzOvtq2y4o) | New Dunk? | 1.200 | +22 | 2026-12-09 | ? | revisar |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/pIP9Uf0R-F4) | get ready to DUNK, the playtest is back all weekend! | 1.200 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/MLkuejFDwMQ) | counting down the hours till the playtest reopens TOMORROW 🏀 | 1.200 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/oJ_tffHOnVc) | We all know that ‘the last shot’ is never the last shot…. 🫣 | 1.200 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/2Ai5G3OFfII) | This is what we call an ANKLE BREAKER | 1.200 |  | — | propio | propio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/xZSY8o4x6qQ) | Ready to make ’em clap clap? 🏀 | 1.200 |  | — | propio | propio |
 | youtube | [@Pawketball_catbasket](https://www.youtube.com/watch?v=kZ95aMRIHOo) | Cats got game! 🐱🏀ultimate slam dunk match day58 #catbasketball #game | 1.193 | +0 | 2026-11-29 | ? | revisar |
 | tiktok | [@donindies](https://www.tiktok.com/@donindies/video/7701766927919697170) | El faul no existe y nadie te va a cobrar nada. Básquetbol en primera p | 1.190 | +2 | 2026-10-28 | ? | en-sitio |
 | youtube | [@MNCHdoughnuts](https://www.youtube.com/watch?v=YQ0WJjOdz7o) | This Shot Should NOT Have Gone In 💀🏀 | 1.170 | +0 | 2026-11-19 | ? | en-sitio |
@@ -695,16 +695,17 @@
 | youtube | [@Blazeyy1](https://www.youtube.com/watch?v=q5KMuQeU_Bk) | This Crazy Basketball Game Let You Dunk From Outer Space! #videogames  | 1.067 | +0 | 2026-11-04 | ? | revisar |
 | youtube | [@HitsuraangKulisaw](https://www.youtube.com/watch?v=xULYydIktuk) | You won't believe how this game ended 🤯🏀 #basketball #shorts | 1.067 | +0 | 2026-11-26 | ? | revisar |
 | youtube | [@DunkLabHQ](https://www.youtube.com/watch?v=SyEdpl7kftE) | Alperen Sengun Posterized Rayan Rupert | 1.063 | +0 | 2026-11-29 | ? | revisar |
+| youtube | [@Flexy_LiveTV](https://www.youtube.com/watch?v=2SmyMMUBnZo) | Hitting GREENS on the Last Day of DUNK 🏀/ Playtest #2 | 1.060 | +121 | 2026-11-09 | ? | video |
 | youtube | [@GlowyXP-XP](https://www.youtube.com/watch?v=JsYbf9QVDTE) | GOATED BASKETBALL GAME #dunk | 1.058 | +0 | 2026-11-21 | ? | en-sitio |
 | youtube | [@Pawketball_catbasket](https://www.youtube.com/watch?v=TcsRlH3vjMU) | Cats got game! 🐱🏀ultimate slam dunk match day71 #catbasketball #game | 1.058 | +22 | 2026-12-11 | ? | revisar |
 | tiktok | [@arcisironman](https://www.tiktok.com/@arcisironman/video/7701718495150558495) | better than 2k?? 🏀 you can tackle people mid dunk lmao. dunk! playtes | 1.057 | +32 | 2026-10-28 | ? · pagado | en-sitio |
 | youtube | [@DunkLabHQ](https://www.youtube.com/watch?v=T7pvxUmPEcs) | Every new dunk Cam Hazzard learned made him a better dunker | 1.054 | +0 | 2026-11-30 | ? | revisar |
 | tiktok | [@sphinx.d.saiyan](https://www.tiktok.com/@sphinx.d.saiyan/video/7709135545590451486) | POV: Tarzan Plays Basketball #gaming #indiegames #gamingmemes #dunk | 1.052 | +11 | 2026-11-17 | ? | en-sitio |
 | youtube | [@TheSportsWire17](https://www.youtube.com/watch?v=OXfkQnPxo2M) | AJ Dybantsa Gathered From The 3PT Line And POSTERIZED Him — AND-ONE! � | 1.050 | +0 | 2026-11-10 | ? | revisar |
+| youtube | [@HazeGlaze](https://www.youtube.com/watch?v=A3loGDxmV7I) | I PLAYED A FIRST-PERSON BASKETBALL GAME / Dunk | 1.047 | +5 | 2026-12-03 | ? | video |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgahnHYI4ln/) | see you on the court on Thursday! | 1.046 |  | 2026-12-01 | propio | propio |
 | youtube | [@HitsuraangKulisaw](https://www.youtube.com/watch?v=QfFGHzxM-yc) | The Announcer Was Hyped💀🏀 #basketball #dunk #shorts | 1.043 | +0 | 2026-12-01 | ? | revisar |
 | youtube | [@Pawketball_catbasket](https://www.youtube.com/watch?v=R-vI6g7KymI) | Cats got game! 🐱🏀ultimate slam dunk match day67 #catbasketball #game | 1.043 | +0 | 2026-12-04 | ? | revisar |
-| youtube | [@HazeGlaze](https://www.youtube.com/watch?v=A3loGDxmV7I) | I PLAYED A FIRST-PERSON BASKETBALL GAME / Dunk | 1.042 | +0 | 2026-12-03 | ? | video |
 | youtube | [@HitsuraangKulisaw](https://www.youtube.com/watch?v=-VL8RL4EOX0) | He got SANJI's SKYWALK Skill🏀🔥 #basketball #shorts | 1.039 | +0 | 2026-11-29 | ? | revisar |
 | youtube | [@Pawketball_catbasket](https://www.youtube.com/watch?v=5RcQznOEOA4) | Cats got game! 🐱🏀ultimate slam dunk match day47 #catbasketball #game | 1.039 |  | 2026-11-18 | ? | revisar |
 | youtube | [@HitsuraangKulisaw](https://www.youtube.com/watch?v=qv7s1Xb-Nuo) | He Was literay Flying Like Ja💀🏀 #basketball #dunk #shorts | 1.031 | +0 | 2026-11-30 | ? | revisar |
@@ -722,12 +723,11 @@
 | instagram | [@gamesfound](https://www.instagram.com/gamesfound/reel/DfCm92kifsl/) | This Basketball Game Is So Unfair | 984 | +0 | 2026-10-28 | ? · pagado | en-sitio |
 | youtube | [@HitsuraangKulisaw](https://www.youtube.com/watch?v=Xm3q0B_GMdo) | When Your Crush Is Watching 😱🏀 #basketball #dunk #shorts | 975 | +0 | 2026-12-02 | ? | revisar |
 | youtube | [@todaysportsvision](https://www.youtube.com/watch?v=2x2n2QGtwQk) | DUNK More Please 3points is Boring ep27🔥🔥🔥 #dunk #dunkhighlights #p | 946 | +0 | 2026-11-23 | ? | revisar |
-| youtube | [@Flexy_LiveTV](https://www.youtube.com/watch?v=2SmyMMUBnZo) | Hitting GREENS on the Last Day of DUNK 🏀/ Playtest #2 | 939 | +0 | 2026-11-09 | ? | video |
 | youtube | [@HitsuraangKulisaw](https://www.youtube.com/watch?v=gu9Hdg0wOZU) | Nice Now Do It In Game🏀🔥 #basketball #buzzerbeater | 931 | +0 | 2026-12-02 | ? | revisar |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7713996342871231777) | What a weekend! The playtest is now closed until Thursday | 914 |  | 2026-11-30 | propio | propio |
 | youtube | [@HitsuraangKulisaw](https://www.youtube.com/watch?v=XVmJUp4mRdQ) | He Has No Mercy 😱🏀 #basketball #dunk #shorts | 905 | +0 | 2026-11-30 | ? | revisar |
 | youtube | [@SqueezyGirlHD](https://www.youtube.com/watch?v=c5R7uRmA7dc) | 🏀 Jump Dunk 3D 🔥 Crazy Basketball Skills #JumpDunk3D #BasketballGame | 898 | +0 | 2026-11-11 | ? | revisar |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/PrHnCQCcL9k) | Join on Discord for some first row seats      games | 892 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/2Ai5G3OFfII) | Join on Discord for some first row seats      games | 892 |  | — | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7717730905636326695) | get ready to DUNK as the playtest is back open for another weekend! | 883 |  | 2026-12-10 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7710301267427380513) | Oh nah, I'm going back to Dunk | 879 |  | 2026-11-20 | propio | propio |
 | youtube | [@ivayvas13](https://www.youtube.com/watch?v=dY_so9ICNbI) | Peak double in-game!!What a dunk! #rocketleagueclips | 866 | +1 | 2026-11-09 | ? | revisar |
@@ -740,6 +740,7 @@
 | youtube | [@krizzdicegaming](https://www.youtube.com/watch?v=B7t5aQ6qGCE) | Dunk's PTSD Moment #dunk #gamingfunny #ptsd #roleplay #ClipGPT | 812 | +0 | 2026-11-30 | ? | revisar |
 | youtube | [@PlayerTwoIndie](https://www.youtube.com/watch?v=IDVz_pHqkaQ) | Hoop It's new drop: a summoning scroll for your back, a boss bar over  | 811 | +0 | 2026-11-26 | ? | revisar |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7714747501131189537) | counting down the hours till the playtest reopens TOMORROW | 799 |  | 2026-12-02 | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/2-5Y8NyQCbQ) | he meant that, don't question it | 780 |  | — | propio | propio |
 | tiktok | [@prestonxdc](https://www.tiktok.com/@prestonxdc/video/7701732592504114446) | The BEST Basketball Game I've Ever Played #gaming #dunk | 778 | +3 | 2026-10-28 | ? · pagado | en-sitio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7716575047476890913) | The playtest is now CLOSED until the weekend! | 777 |  | 2026-12-07 | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7711409199405632800) | Time flies, huh.. | 773 |  | 2026-11-23 | propio | propio |
@@ -751,16 +752,16 @@
 | youtube | [@B1GMBB](https://www.youtube.com/watch?v=oScGKSAgd9o) | Kaden House Dunk vs Bucknell / Maryland Men's  Basketball | 708 | +0 | 2026-11-03 | ? | revisar |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7715819624083852577) | buckets are fun but there's no getting past a defensive demon | 700 |  | 2026-12-05 | propio | propio |
 | tiktok | [@prestonxdc](https://www.tiktok.com/@prestonxdc/video/7701838895649934605) | Most Fun I've had Playing a Basketball Game #gaming #dunk | 693 | +7 | 2026-10-28 | ? | en-sitio |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/5P2mXHNBMdI) | The playtest is now closed and will reopen on Thursday! | 692 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/pkcxviTUqA8) | The playtest is now closed and will reopen on Thursday! | 692 |  | — | propio | propio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7717346561335823649) | seriously, how does he do that?? | 688 |  | 2026-12-09 | propio | propio |
 | youtube | [@Max_Difficulty](https://www.youtube.com/watch?v=yxEVu4SdLBU) | dunk remembers what just happened | 683 | +0 | 2026-11-29 | ? | revisar |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7718088640332647713) | crazy work | 672 |  | 2026-12-11 | propio | propio |
 | youtube | [@OneSportsPHL](https://www.youtube.com/watch?v=ikGacPWX0gQ) | JM Edoukou STEALS AND SLAMS IT HOME 🔴💥 vs UST in Q2 / UAAP Season 89 | 669 | +0 | 2026-11-10 | ? | revisar |
 | tiktok | [@proximo.save](https://www.tiktok.com/@proximo.save/video/7702851019696295175) | O basquete mais caótico que eu já vi: tudo é física, em primeira pesso | 660 | +0 | 2026-10-31 | ? | en-sitio |
+| youtube | [@Babakalash](https://www.youtube.com/watch?v=5m3CwXhxuJk) | ITS STARTING TO GET COMP! / DUNK Playtest #2 | 658 | +39 | 2026-11-08 | ? | video |
 | youtube | [@smoothestmango](https://www.youtube.com/watch?v=rUIdsqv_rgw) | I Did Everything. Dunk Is Tired. | 651 | +0 | 2026-12-03 | ? | revisar |
 | youtube | [@TheDunkSaga](https://www.youtube.com/watch?v=4NWoh6IHoL4) | Toplane Be Like | 645 | +0 | 2026-11-10 | ? | revisar |
 | instagram | [@viewie25](https://www.instagram.com/viewie25/reel/DfDWSP0J_8Y/) | Dunkin' on these fools | 644 | +3 | 2026-10-28 | ? | en-sitio |
-| youtube | [@Babakalash](https://www.youtube.com/watch?v=5m3CwXhxuJk) | ITS STARTING TO GET COMP! / DUNK Playtest #2 | 640 | +21 | 2026-11-08 | ? | video |
 | youtube | [@bamhoopsgame](https://www.youtube.com/watch?v=dHsYtSSZ2og) | don't jump. (bam hoops) | 630 | +0 | 2026-12-09 | ? | revisar |
 | youtube | [@STLVersus](https://www.youtube.com/watch?v=h84_4qw2QT4) | nov07pm-teaser-dunk | 620 | +0 | 2026-11-07 | ? | revisar |
 | tiktok | [@seruin.official](https://www.tiktok.com/@seruin.official/video/7702398012370291975) | Pernah membayangkan bermain basket langsung dari sudut pandang pemainn | 619 | +0 | 2026-10-30 | ? | en-sitio |
@@ -769,7 +770,7 @@
 | youtube | [@PhoticsTV](https://www.youtube.com/watch?v=yju1g2JJNSc) | 🏀 How To Dunk In Nintendo Switch Sports Resort Basketball! | 605 | +116 | 2026-12-07 | ? | revisar |
 | youtube | [@lbatvpoa](https://www.youtube.com/watch?v=K4_vaEbFsIU) | PLAYOFFS LBA 2026: CELTICS SOULS vs TALENTOS / SERIE BRONZE - JOGO 3 | 602 |  | 2026-12-05 | ? | revisar |
 | youtube | [@SqueezyGirlHD](https://www.youtube.com/watch?v=JfjrFHkpBgc) | 🏀 Jump Dunk 3D 🔥 Impossible Basketball Dunk Challenge! 😱 Epic Jumps | 599 | +1 | 2026-11-08 | ? | revisar |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/ZL2OD68jOig) | seriously, how does he do that?? | 595 |  | — | propio | propio |
+| youtube | [@DUNKthegame](https://www.youtube.com/shorts/Z6d0tQuTSFs) | seriously, how does he do that?? | 595 |  | — | propio | propio |
 | youtube | [@Pawketball_catbasket](https://www.youtube.com/watch?v=5GulHQj0YJs) | #catbasketball #games Cats got game! 🐱🏀ultimate slam dunk match day5 | 591 |  | 2026-11-23 | ? | revisar |
 | tiktok | [@welmeygames](https://www.tiktok.com/@welmeygames/video/7701740220491812110) | FIRST-PERSON BASKETBALL GETS WAY MORE CHAOTIC THAN IT SHOULD DUNK is a | 582 | +1 | 2026-10-28 | ? | en-sitio |
 | youtube | [@SqueezyGirlHD](https://www.youtube.com/watch?v=KoafkVzZynA) | 🏀 Jump Dunk 3D 🔥 / Crazy Dunk Challenge 😱 / Best Basketball Gamepla | 582 | +0 | 2026-11-13 | ? | revisar |
@@ -794,7 +795,7 @@
 | youtube | [@AIMAMTAKumari12](https://www.youtube.com/watch?v=qFGSqZJ61eA) | 🔥 BASKET BATTLE – INSANE DUNK! LIVE GAMEPLAY 🔥🏀 | 411 |  | 2026-11-19 | ? | revisar |
 | youtube | [@F13Interactive](https://www.youtube.com/watch?v=lKan5get224) | How it started vs how it's going / Dunk Squad (coming soon to PC) #Sho | 411 | +0 | 2026-12-09 | ? | revisar |
 | youtube | [@JaminGamesYT](https://www.youtube.com/watch?v=voIy3Lw4zOg) | Fast break. Go get it. | 406 | +0 | 2026-11-24 | ? | revisar |
-| youtube | [@Flexy_LiveTV](https://www.youtube.com/watch?v=cQegrhlxdoY) | HOLY AIRBALL!!!.. / DUNK Playtest | 397 | +3 | 2026-11-06 | ? | video |
+| youtube | [@Flexy_LiveTV](https://www.youtube.com/watch?v=cQegrhlxdoY) | HOLY AIRBALL!!!.. / DUNK Playtest | 399 | +5 | 2026-11-06 | ? | video |
 | youtube | [@Tap4Technologies](https://www.youtube.com/watch?v=iYUkCKZYg3M) | XR Dunk Master AR Basketball Game Play Basketball Anywhere | 391 | +0 | 2026-11-26 | ? | revisar |
 | tiktok | [@viewie_](https://www.tiktok.com/@viewie_/video/7701819465897446670) | dunkin' on these fools #gaming #pcgaming #indiegame | 388 | +0 | 2026-10-28 | ? | en-sitio |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7704357134586219809) | Join our Discord server for some first row seats | 388 |  | 2026-11-04 | propio | propio |
@@ -813,9 +814,9 @@
 | tiktok | [@christiantg92](https://www.tiktok.com/@christiantg92/video/7701718325537131789) | You can set up a 5v1 private match and see how long your friend lasts. | 323 | +1 | 2026-10-28 | ? · pagado | en-sitio |
 | youtube | [@zack2tw](https://www.youtube.com/watch?v=bNnCntLfouA) | Mounce with the BOUNCE!!! (I was on TV!)  #basketball #slamdunk | 306 | +7 | 2026-12-10 | ? | revisar |
 | youtube | [@SqueezyGirlHD](https://www.youtube.com/watch?v=vQUc_43SWYM) | 🏀 Jump Dunk 3D 🔥 Epic Basketball Dunks & Crazy Challenges! 😱🤯 #Jum | 304 | +0 | 2026-10-31 | ? | revisar |
+| youtube | [@noobcube300](https://www.youtube.com/watch?v=XvZP9qym4Uk) | Is DUNK the Best Basketball Game of 2026?! / Playtest #1 | 300 | +19 | 2026-11-15 | ? | video |
 | youtube | [@todaysportsvision](https://www.youtube.com/watch?v=3feqR1yPHbk) | DUNK More Please 3points is Boring ep30  #nbadunk #dunk #posterdunk #a | 297 |  | 2026-11-26 | ? | revisar |
 | tiktok | [@dunkthegame](https://www.tiktok.com/@dunkthegame/video/7704734499346730272) | The playtest is back open | 294 |  | 2026-11-05 | propio | propio |
-| youtube | [@noobcube300](https://www.youtube.com/watch?v=XvZP9qym4Uk) | Is DUNK the Best Basketball Game of 2026?! / Playtest #1 | 290 | +9 | 2026-11-15 | ? | video |
 | youtube | [@LewelVoro](https://www.youtube.com/watch?v=W9yQIQ4cMUU) | 3 On 3 Dunk Madness (Arcade Basketball) / 4K 60FPS HD Longplay | 287 | +0 | 2026-10-31 | ? | revisar |
 | youtube | [@gokstheplays](https://www.youtube.com/watch?v=az627J5Ho-o) | GTA 6 BÖLÜM 7 TÜRKÇE SERİ - DUNK (GRAND THEFT AUTO 6) | 286 | +16 | 2026-11-22 | ? | revisar |
 | youtube | [@dadafunplay](https://www.youtube.com/watch?v=tnTfUFjl7AQ) | Clean steals only / SLING DUNK | 284 | +0 | 2026-11-26 | ? | revisar |
@@ -841,9 +842,9 @@
 | tiktok | [@attalus28](https://www.tiktok.com/@attalus28/video/7717322947421113613) | New game dunk wishlist on steam!!! | 196 |  | 2026-12-09 | ? | nuevo |
 | youtube | [@EDENY06](https://www.youtube.com/watch?v=Artcv9f_OYs) | 🎮 SERT DARBE! Grand Theft Auto VI Bölüm 28 Slam Dunk Türkçe Altyazı P | 195 | +0 | 2026-11-27 | ? | revisar |
 | tiktok | [@tvgameover](https://www.tiktok.com/@tvgameover/video/7701911521403604225) | Basquete em primeira pessoa, enterradas insanas e seis jogadores dispu | 193 | +1 | 2026-10-29 | ? | en-sitio |
+| youtube | [@Yhouth](https://www.youtube.com/watch?v=eI2EA3pim8M) | I Found The Best Playtest of 2026... / Dunk Playtest | 190 | +18 | 2026-12-06 | ? | video |
 | tiktok | [@christiantg92](https://www.tiktok.com/@christiantg92/video/7701734053883546894) | Every shot, pass and tackle is first person. No camera doing it for yo | 185 | +0 | 2026-10-28 | ? · pagado | en-sitio |
 | youtube | [@ceroszin](https://www.youtube.com/watch?v=R_64EKQjeLk) | Conheça DUNK, o jogo de basquete baseado em física!!! | 183 | +0 | 2026-10-29 | ? | en-sitio |
-| youtube | [@Yhouth](https://www.youtube.com/watch?v=eI2EA3pim8M) | I Found The Best Playtest of 2026... / Dunk Playtest | 180 | +8 | 2026-12-06 | ? | video |
 | youtube | [@dadafunplay](https://www.youtube.com/watch?v=xYDgfmluWLc) | Last seconds of the match. Pass or shoot? / SLING DUNK | 174 | +0 | 2026-11-29 | ? | revisar |
 | youtube | [@Pawketball_catbasket](https://www.youtube.com/watch?v=pIn4Enw6DXM) | Cats got game! 🐱🏀ultimate slam dunk match day49 #catbasketball #game | 174 |  | 2026-11-23 | ? | revisar |
 | youtube | [@EmilyveMilo](https://www.youtube.com/watch?v=wLvPOeLyOmM) | İnanılmaz Smaç Küçük yıldızlar sahada 🏀 #çizgifilm | 169 | +47 | 2026-11-28 | ? | revisar |
@@ -861,12 +862,12 @@
 | youtube | [@EDENY06](https://www.youtube.com/watch?v=LeaKL-J9CM4) | 🎮 TAM İSABET Grand Theft Auto VI Bölüm 29 Slam Dunk Türkçe Altyazı PS | 149 | +11 | 2026-12-09 | ? | revisar |
 | youtube | [@ClutchClipsDaily-f6l](https://www.youtube.com/watch?v=eFbrYxssjs8) | TOP 5 FUNNIEST BASKETBALL MOMENTS!🏀😂 #shorts | 147 | +0 | 2026-12-09 | ? | revisar |
 | youtube | [@SqueezyGirlHD](https://www.youtube.com/watch?v=XrRAmitx1nE) | 🏀 Jump Dunk 3D 🔥 Super Crazy Dunks & Impossible Basketball Shots #Ju | 146 | +0 | 2026-11-12 | ? | revisar |
-| youtube | [@notjashands](https://www.youtube.com/watch?v=rSr1eBI0BE4) | is this the most fun basketball game ever? (DUNK playtest) | 138 | +1 | 2026-11-14 | ? | video |
+| youtube | [@notjashands](https://www.youtube.com/watch?v=rSr1eBI0BE4) | is this the most fun basketball game ever? (DUNK playtest) | 142 | +5 | 2026-11-14 | ? | video |
+| youtube | [@noobcube300](https://www.youtube.com/watch?v=vmz5NfcQqA8) | This Basketball Game Gets INSANE! / Playtest #2 | 136 | +6 | 2026-11-30 | ? | video |
 | youtube | [@koolzonegaming](https://www.youtube.com/watch?v=ZY_Mdov75FY) | DUNK MIGHT BE THE FUNNIEST FOOL IN GTA 6 😂 | 136 | +0 | 2026-12-02 | ? | revisar |
 | youtube | [@bonifacioalfarero6646](https://www.youtube.com/watch?v=M9L78Fssmbw) | 🏀 Unreal Under-The-Legs Dunk In The Arena | 134 | +0 | 2026-12-09 | ? | revisar |
-| youtube | [@noobcube300](https://www.youtube.com/watch?v=vmz5NfcQqA8) | This Basketball Game Gets INSANE! / Playtest #2 | 133 | +3 | 2026-11-30 | ? | video |
-| youtube | [@Darkinvader-z5n](https://www.youtube.com/watch?v=DtGbkAJ9m8M) | Double Trouble | 131 |  | 2026-12-06 | ? | en-sitio |
-| youtube | [@Womblenater](https://www.youtube.com/watch?v=7ayAqE_vmk8) | Is it even POSSIBLE to score in this game?? / DUNK | 126 | +0 | 2026-12-03 | ? | video |
+| youtube | [@Darkinvader-z5n](https://www.youtube.com/watch?v=DtGbkAJ9m8M) | Double Trouble | 132 | +1 | 2026-12-06 | ? | en-sitio |
+| youtube | [@Womblenater](https://www.youtube.com/watch?v=7ayAqE_vmk8) | Is it even POSSIBLE to score in this game?? / DUNK | 128 | +2 | 2026-12-03 | ? | video |
 | youtube | [@Coach_DPT](https://www.youtube.com/watch?v=legkqGelNg8) | I created Dunk Everything 📲 with the sole intention of getting hooper | 123 | +0 | 2026-11-26 | ? | revisar |
 | youtube | [@Pawketball_catbasket](https://www.youtube.com/watch?v=cEaMneIm8es) | Cats got game! 🐱🏀ultimate slam dunk match day51 #catbasketball #gami | 120 |  | 2026-11-26 | ? | revisar |
 | youtube | [@FailZone-n5x](https://www.youtube.com/watch?v=8tzsxbzn3Pg) | Try Not To Laugh Basketball Ankle Breakers | 117 | +0 | 2026-11-15 | ? | revisar |
@@ -875,14 +876,13 @@
 | youtube | [@wishlist_radar](https://www.youtube.com/watch?v=crwMbbPppYY) | DUNK: first-person basketball where the physics decide every shot | 110 | +0 | 2026-11-02 | ? | en-sitio |
 | youtube | [@%E6%96%87%E6%A2%93%E5%98%89](https://www.youtube.com/watch?v=KdZz6kGMHdA) | Slam Dunk Online: Best Basketball Games You Can Play Now 🏀 | 105 | +0 | 2026-11-22 | ? | revisar |
 | youtube | [@MushroomBeefStew](https://www.youtube.com/watch?v=FT72yBbKzUs) | 친구들과 즐기는 3D 멀티 농구 게임 | 104 | +0 | 2026-11-14 | ? | video |
+| youtube | [@ztmsecond](https://www.youtube.com/watch?v=oxhuTbFe9g8) | FPS Basketball RANDOM 3vs3 Match / DUNK Playtest | 91 | +6 | 2026-11-28 | ? | video |
 | youtube | [@dadafunplay](https://www.youtube.com/watch?v=7EqTq0dRn0o) | Last one this round: dunk or miss? 🏀 SLING DUNK | 89 |  | 2026-12-03 | ? | revisar |
-| youtube | [@ztmsecond](https://www.youtube.com/watch?v=oxhuTbFe9g8) | FPS Basketball RANDOM 3vs3 Match / DUNK Playtest | 88 | +3 | 2026-11-28 | ? | video |
 | youtube | [@Ma%C3%A7aVolesi](https://www.youtube.com/watch?v=_cuW8ZxUWfg) | GTA 6 PART 6 – Julia, Jason'ı Kurtarabilecek mi? Dunk'ın Sözü ve Moses | 84 | +0 | 2026-11-25 | ? | revisar |
 | youtube | [@ChickenNoodleTV](https://www.youtube.com/watch?v=NgX0sHjFdSM) | On the Moon, You Could Dunk a Basketball 🏀 | 82 | +0 | 2026-11-19 | ? | revisar |
 | youtube | [@dadafunplay](https://www.youtube.com/watch?v=-XI7cd8rWrY) | He jumps for it... dunk or miss? SLING DUNK | 80 | +0 | 2026-12-05 | ? | revisar |
-| youtube | [@DUNKthegame](https://www.youtube.com/shorts/hcoo2iGBK5s) | Get ready to DUNK, our new physics based basketball game! | 72 |  | — | propio | propio |
+| youtube | [@ballhogcs](https://www.youtube.com/watch?v=DNLX-RE0n-s) | This game is so much FUN.... (DUNK) | 72 |  | 2026-12-12 | ? | video |
 | youtube | [@todaysportsvision](https://www.youtube.com/watch?v=VTxkHtr6A6c) | DUNK More Please 3points is Boring ep34 #nbadunk #dunk #posterdunk #al | 70 |  | 2026-12-01 | ? | revisar |
-| youtube | [@ballhogcs](https://www.youtube.com/watch?v=DNLX-RE0n-s) | This game is so much FUN.... (DUNK) | 67 |  | 2026-12-12 | ? | video |
 | youtube | [@GameTimeActionHQ](https://www.youtube.com/watch?v=OelhYzy5_gE) | He dunked so hard the hoop gave up 🏀💥 / Open World Mission #2 | 65 | +0 | 2026-11-21 | ? | revisar |
 | youtube | [@Flexy_LiveTV](https://www.youtube.com/watch?v=LNp8CUMfK-0) | He just TELEPORTED 💀 #DUNK #shorts | 63 | +0 | 2026-11-09 | ? | revisar |
 | youtube | [@Esoteric_Games_PhD](https://www.youtube.com/watch?v=KkAmJ1gMnZc) | How a trick dunk works (4 buttons, 1 rim) #Shorts | 61 | +0 | 2026-11-16 | ? | revisar |
@@ -907,8 +907,8 @@
 | youtube | [@Sr_Vins](https://www.youtube.com/watch?v=fw9Zn3fm3sw) | Chamei meus amigos pro Dunk e fomos HUMILHADOS | 26 | +2 | 2026-11-29 | ? | video |
 | youtube | [@oyun%C3%A7izgisi61](https://www.youtube.com/watch?v=XaykUSKCXS4) | Grand Theft Auto 6 dunk'ın planı köpeği bile rehin aldık! #5 | 25 | +0 | 2026-11-24 | ? | revisar |
 | youtube | [@GameAndSportsZone](https://www.youtube.com/watch?v=WbgBkoVitbo) | Did you see that insane dunk in the game? 😱 | 22 | +0 | 2026-11-04 | ? | revisar |
+| youtube | [@INFNTY.Gaming](https://www.youtube.com/watch?v=VmeTs9lwqj8) | 🔴 DUNK PLAYTEST CANLI! İlk İzlenim / infnty gaming | 21 | +1 | 2026-11-30 | ? | video |
 | youtube | [@ZonaPurplehaze](https://www.youtube.com/watch?v=2TY9Wv4AetQ) | Dunk Playtest | 21 | +1 | 2026-12-07 | ? | video |
-| youtube | [@INFNTY.Gaming](https://www.youtube.com/watch?v=VmeTs9lwqj8) | 🔴 DUNK PLAYTEST CANLI! İlk İzlenim / infnty gaming | 20 | +0 | 2026-11-30 | ? | video |
 | youtube | [@krizzdicegaming](https://www.youtube.com/watch?v=7pMeqxUVP1E) | dunk's sketchy pill plan 💊 #gta6 #krizzdice3 #gamingclips #funny #Cli | 20 | +8 | 2026-12-11 | ? | revisar |
 | youtube | [@Esoteric_Games_PhD](https://www.youtube.com/watch?v=w24oMy8KikI) | Splatterdunk: how to play in 100 seconds #Shorts | 19 | +0 | 2026-11-23 | ? | revisar |
 | youtube | [@artofbasketball-x4n](https://www.youtube.com/watch?v=bffYdktzfAQ) | THE DUNK WAS INSANE, BUT THAT LANDING THOUGH! 😭 #cooperflagg #wronghe | 18 | +0 | 2026-12-01 | ? | revisar |
@@ -1022,7 +1022,7 @@
 - [@the.oblivion98](https://www.instagram.com/the.oblivion98/reel/Dfp8oxgPRoM/) — 362 (último dato 2026-12-04)
 - [@consolescouncil](https://www.instagram.com/consolescouncil/reel/DfdN_9ohzhL/) — 1.155 (último dato 2026-12-13T14:00Z)
 - [@glowyxp](https://www.instagram.com/glowyxp/reel/DgAyil0oJFO/) — 1.469 (último dato 2026-12-13T14:00Z)
-- [@DotoDoya](https://www.youtube.com/watch?v=1-NDfTPc4-w) — 40 mil (último dato 2026-12-12T02:55Z)
+- [@DotoDoya](https://www.youtube.com/watch?v=1-NDfTPc4-w) — 153 mil (último dato 2026-12-13T15:00Z)
 - [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/Dg2eBB2hMGG/) — 1.014 (último dato 2026-12-13T14:00Z)
 - [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/Dg0MELVhmbv/) — 14 mil (último dato 2026-12-13T14:00Z)
 - [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgxsbbVBtWs/) — 112 mil (último dato 2026-12-13T14:00Z)
