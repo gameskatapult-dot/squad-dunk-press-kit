@@ -60,9 +60,12 @@ const creatorFor = (platform, author) => creators.find(c => c.platform === platf
 const creatorKey = h => handleOf(h).replace(/[^a-z0-9]/g, '').replace(/(oficial|official|tv|yt)$/, '')
 const sameCreator = (a, b) => { const [x, y] = [creatorKey(a), creatorKey(b)]; return x === y || (Math.min(x.length, y.length) >= 6 && (x.startsWith(y) || y.startsWith(x))) }
 
+const isOwn = author => [...official].some(o => sameCreator(o, author)) || /katapult/i.test(author || '')
+
 function classify (text, author) {
-  // Our own videos (official accounts, re-uploads of the trailer) never count as creator posts.
-  if ([...official].some(o => sameCreator(o, author)) || /katapult/i.test(author || '')) return { verdict: 'reject', reason: 'cuenta oficial' }
+  // Our own posts (official accounts) are tracked as "propio": counted apart from creators, and off the carousel unless approved.
+  // Re-uploads of the trailer by other accounts are still dropped.
+  if (isOwn(author)) return { verdict: 'own', reason: 'cuenta oficial' }
   if (/\b(official|announcement|oficial)\b[^\n]{0,30}\btrailer\b/i.test(text)) return { verdict: 'reject', reason: 'trailer oficial' }
   if (strongRe.test(text)) return { verdict: 'ok', reason: (text.match(strongRe) || [])[0] }
   if (excludeRe.test(text)) return { verdict: 'reject', reason: 'excluido: ' + (text.match(excludeRe) || [])[0] }
@@ -217,7 +220,8 @@ function record (post, verdict, reason, source) {
   const text = [post.title, post.desc, post.tags].join(' ')
   const entry = {
     ...post,
-    status: verdict === 'ok' ? 'nuevo' : 'revisar',
+    status: verdict === 'own' ? 'propio' : verdict === 'ok' ? 'nuevo' : 'revisar',
+    own: verdict === 'own' || undefined,
     reason,
     source,
     paid: paidRe.test(text) || undefined,
@@ -345,7 +349,7 @@ async function add (args) {
   const k = key(post.platform, post.id)
   delete db.rejected[k]
   if (db.posts[k]) updateStats(db.posts[k], post)
-  else record(post, 'ok', 'agregado a mano', 'manual')
+  else record(post, isOwn(post.author) ? 'own' : 'ok', 'agregado a mano', 'manual')
   if (num('--views')) db.posts[k].views = num('--views')
   if (args.includes('--title')) db.posts[k].title = args[args.indexOf('--title') + 1]
   if (args.includes('--thumb')) db.posts[k].thumbUrl = args[args.indexOf('--thumb') + 1]
@@ -374,7 +378,7 @@ async function check (args) {
 
 function setStatus (args) {
   const [ref, status] = args
-  const valid = ['nuevo', 'aprobado', 'descartado', 'revisar', 'en-sitio', 'video']
+  const valid = ['nuevo', 'aprobado', 'descartado', 'revisar', 'en-sitio', 'video', 'propio']
   if (!valid.includes(status)) return console.log('Estados: ' + valid.join(', '))
   const k = Object.keys(db.posts).find(k => k === ref || k.endsWith(':' + ref))
   if (!k) return console.log('No encuentro', ref)
@@ -388,7 +392,7 @@ function recheck () {
   for (const [k, p] of Object.entries(db.posts)) {
     if (p.status !== 'revisar') continue
     const { verdict, reason } = classify([p.title, p.desc, p.tags].join(' '), p.author)
-    if (verdict === 'reject') { delete db.posts[k]; db.rejected[k] = today(); dropped++ } else { p.status = verdict === 'ok' ? 'nuevo' : 'revisar'; p.reason = reason }
+    if (verdict === 'reject') { delete db.posts[k]; db.rejected[k] = today(); dropped++ } else { p.status = verdict === 'own' ? 'propio' : verdict === 'ok' ? 'nuevo' : 'revisar'; p.own = verdict === 'own' || undefined; p.reason = reason }
   }
   // Creators added only because of a post that is now rejected go too.
   const authors = new Set(Object.values(db.posts).map(p => p.platform + handleOf(p.author)))
@@ -422,6 +426,9 @@ function shortTitle (text) {
 
 // TikTok and Instagram image links expire, so their thumbnails are saved next to community.json.
 async function saveThumb (p) {
+  // A cover already saved next to community.json (e.g. taken from a logged-in browser) is used as is.
+  const name = `${p.platform}-${p.id}.jpg`
+  if (fs.existsSync(path.join(path.dirname(SITE_JSON), name))) return name
   let url = p.thumbUrl
   // Public posts serve their cover here without a login.
   if (p.platform === 'instagram' && !url) url = `https://www.instagram.com/p/${p.id}/media/?size=l`
@@ -435,7 +442,6 @@ async function saveThumb (p) {
   if (!res.ok) throw new Error('miniatura ' + res.status)
   const tmp = path.join(DIR, '.thumb.tmp')
   fs.writeFileSync(tmp, Buffer.from(await res.arrayBuffer()))
-  const name = `${p.platform}-${p.id}.jpg`
   const out = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmp, '-vf', 'scale=540:-2', '-q:v', '4', path.join(path.dirname(SITE_JSON), name)])
   fs.rmSync(tmp, { force: true })
   if (out.status !== 0) throw new Error('ffmpeg: ' + out.stderr)
@@ -452,7 +458,8 @@ function markCrossPost (list, item, post) {
   // Same creator on another network, or the very same title under a different handle.
   // A title match needs a few words on both sides: "Game: DUNK." would match every post.
   const sameTitle = i => Math.min(words(i.title).size, words(item.title).size) >= 4 && overlap(i.title, item.title) >= 0.9
-  const copies = list.filter(i => i.platform !== item.platform && near(i) && (sameCreator(i.author, item.author) || sameTitle(i)))
+  // Our own posts and creators' posts are never copies of each other, even with similar captions.
+  const copies = list.filter(i => i.platform !== item.platform && !!i.own === !!item.own && near(i) && (sameCreator(i.author, item.author) || sameTitle(i)))
   // A creator with several different videos: pair with the one whose title matches best, or none.
   const groups = new Map()
   for (const i of copies) groups.set(i.duplicateOf || i.id, Math.max(groups.get(i.duplicateOf || i.id) || 0, overlap(i.title, item.title)))
@@ -499,6 +506,7 @@ async function site () {
       item.vertical = true
     }
     item.author = p.author
+    if (p.own) item.own = true
     if (p.platform === 'instagram') item.url = p.url
     item.title = shortTitle(p.title || p.desc)
     try {
@@ -583,14 +591,14 @@ function seed () {
 
 const fmt = n => n == null ? '—' : n >= 1e6 ? (n / 1e6).toFixed(1) + ' M' : n >= 1e4 ? Math.round(n / 1e3) + ' mil' : n.toLocaleString('es-CL')
 const log = s => console.log('· ' + s)
-const jestrLabel = p => { const c = creatorFor(p.platform, p.author); return c?.jestr === true ? 'Jestr' : c?.jestr === false ? 'orgánico' : '?' }
+const jestrLabel = p => { if (p.own) return 'propio'; const c = creatorFor(p.platform, p.author); return c?.jestr === true ? 'Jestr' : c?.jestr === false ? 'orgánico' : '?' }
 
 function writeReport () {
   const posts = Object.values(db.posts).filter(p => p.status !== 'descartado')
   const row = p => `| ${p.platform} | [${p.author || '—'}](${p.url}) | ${(p.title || '').replace(/\|/g, '/').slice(0, 70)} | ${fmt(p.views)} | ${growth(p)} | ${p.date || '—'} | ${jestrLabel(p)}${p.paid ? ' · pagado' : ''} | ${p.status} |`
   const head = '| Red | Creador | Título | Visitas | +24h | Fecha | Origen | Estado |\n|---|---|---|---:|---:|---|---|---|'
   const byViews = [...posts].sort((a, b) => b.views - a.views)
-  const groups = { Jestr: [], orgánico: [], '?': [] }
+  const groups = { Jestr: [], orgánico: [], '?': [], propio: [] }
   for (const p of posts) groups[jestrLabel(p)].push(p)
   const sum = l => l.reduce((s, p) => s + (p.views || 0), 0)
   const manual = posts.filter(p => p.manual)
@@ -604,6 +612,7 @@ function writeReport () {
     '',
     '## Para revisar', '', head, ...posts.filter(p => p.status === 'revisar').map(row), '',
     '## Nuevos', '', head, ...posts.filter(p => p.status === 'nuevo').sort((a, b) => b.views - a.views).map(row), '',
+    '## Propios (cuentas oficiales)', '', head, ...posts.filter(p => p.own).sort((a, b) => b.views - a.views).map(row), '',
     '## Todos por visitas', '', head, ...byViews.map(row), '',
     manual.length ? `## Revisar a mano (Instagram y otros sin visitas automáticas)\n\n${manual.map(p => `- [${p.author}](${p.url}) — ${fmt(p.views)} (último dato ${p.history.at(-1)[0]})`).join('\n')}\n` : ''
   ].join('\n')
@@ -636,6 +645,7 @@ function writePanel () {
       paid: !!p.paid,
       paidLabel: p.paidLabel || null,
       origin: jestrLabel(p),
+      own: !!p.own,
       status: p.status,
       reason: p.reason || null,
       onSite: !!item,

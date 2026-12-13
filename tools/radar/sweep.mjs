@@ -16,7 +16,7 @@ const save = (f, data) => fs.writeFileSync(path.join(DIR, f), JSON.stringify(dat
 const config = load('config.json')
 const db = load('db.json')
 const CANDS = 'sweep-candidates.json'
-const live = p => ['aprobado', 'en-sitio'].includes(p.status)
+const live = p => ['aprobado', 'en-sitio', 'propio'].includes(p.status)
 const today = () => new Date().toISOString().slice(0, 10)
 
 // Runs in the browser tab. Results land in window.__radar; seen non-DUNK posts are remembered in the tab's localStorage.
@@ -31,7 +31,9 @@ async function radarSweep (cfg) {
   const seen = new Set(JSON.parse(localStorage.getItem(seenKey) || '[]'))
   const out = { cands: [], counts: [], scanned: 0, checked: 0, errors: 0 }
   const verdict = (text, author, fromCreator) => {
-    if (cfg.official.includes(author.toLowerCase()) || exclude.test(text)) return null
+    if (exclude.test(text)) return null
+    // Official accounts are no longer skipped: they come back as candidates and are stored as "propio".
+    if (cfg.official.includes(author.toLowerCase())) return 'likely'
     if (strong.test(text) || /\bDUNK\b/.test(text)) return 'likely'
     if (ball.test(text) && (fromCreator || game.test(text))) return 'maybe'
     return null
@@ -224,7 +226,8 @@ function accept (keys) {
     const radar = (...a) => spawnSync(process.execPath, [path.join(DIR, 'radar.mjs'), ...a], { stdio: 'inherit' })
     const extra = c.k.startsWith('instagram:') ? ['--views', String(c.views), '--likes', String(c.likes), '--title', c.cap.split(' @')[0].slice(0, 80)] : []
     if (radar('add', c.url, ...extra).status !== 0 || !load('db.json').posts[c.k]) { console.log('No se pudo agregar, queda en la lista:', k); continue }
-    radar('set', c.k, 'aprobado')
+    // Our own posts stay "propio" (tracked, off the carousel); `radar.mjs set <id> aprobado` puts one on it.
+    if (!load('db.json').posts[c.k].own) radar('set', c.k, 'aprobado')
     done.push(k)
   }
   save(CANDS, cands.filter(c => !done.includes(c.k)))
