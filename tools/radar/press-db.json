@@ -901,6 +901,21 @@
    "reason": "DUNK + basket + juego",
    "source": "google: DUNK バスケ ゲーム",
    "firstSeen": "2026-12-11"
+  },
+  "bleacherreport.com/articles/25544436-watch-south-carolinas-alicia-tournebize-join-exclusive-wcbb-club-dunk-vs-wofford": {
+   "id": "b260dd995e",
+   "url": "https://bleacherreport.com/articles/25544436-watch-south-carolinas-alicia-tournebize-join-exclusive-wcbb-club-dunk-vs-wofford",
+   "outlet": "Bleacher Report",
+   "host": "bleacherreport.com",
+   "title": "Watch South Carolina's Alicia Tournebize Join Exclusive WCBB Club with Dunk vs. Wofford",
+   "desc": "South Carolina sophomore Alicia Tournebize joined an exclusive club in women's college basketball history on Saturday.",
+   "image": "https://gsp-image-cdn.wmsports.io/cms/prod/bleacher-report/getty_images/2026-12/2308971335_large_cropped.jpg?w=1120&h=630",
+   "lang": "en",
+   "date": "2026-12-12",
+   "status": "revisar",
+   "reason": "DUNK + basket + juego",
+   "source": "google: DUNK first-person basketball",
+   "firstSeen": "2026-12-13"
   }
  },
  "rejected": {
@@ -996,30 +1011,11 @@
   "si.com/nba/suns/onsi/phoenix-suns-trade-grade-why-dejounte-murray-has-slam-dunk-potential": "2026-12-04",
   "gn:CBMiVEFVX3lxTE5tM2wtVXJNc2VQSHc3Yjg4V1Z0OU1HYzliT0xLUW9VclV0UG12b05KX1Y0WXYtNU1zNXBpdnA1WjBpU2lyRHZ0dWxqeklSQktUYnkzdw": "2026-12-04",
   "gn:CBMiekFVX3lxTFBPVE5XZEZncmtOVDN6b2JveHpiN09DZmRoT0U1ODVaQ2tqcnhiS1JIQkFOajF0eHlZOG1sM3lKMWppQmZZZE02QXJqZUY2dnRkV1hiUDNfcnllVWtYYzNfaFRPN2lfS2xMc18ycHByNlkxWGdRdkZaZ0ZB": "2026-12-09",
-  "gn:CBMiakFVX3lxTFBFYVhlbG43QUNKX1h6Vmd0MERPR19EQlhzLWVOTER4bjBRcGthUjhsdWRua1NBNGhJS01GVlphME1uMEo1cG54dWVpUi1YVV9FOUVKeFNMdVdVV3dGWDVmakh2Qmp2b1Bxenc": "2026-12-11"
+  "gn:CBMiakFVX3lxTFBFYVhlbG43QUNKX1h6Vmd0MERPR19EQlhzLWVOTER4bjBRcGthUjhsdWRua1NBNGhJS01GVlphME1uMEo1cG54dWVpUi1YVV9FOUVKeFNMdVdVV3dGWDVmakh2Qmp2b1Bxenc": "2026-12-11",
+  "gn:CBMimwFBVV95cUxNUWRuWjhkdGcxYVYxeDdaMFRaQlN3cUEwME9sQlBvRGlJRGUtVkZ1N1llemI5LVByQUh6Ul82Z28wdmY1bTVzSnE5TkRpM2FaQzNTdlVrb0JqOG9TOUVtdkpvQWhwQTRNdDFvX1E1RW5QR3FBeG5KcHNVbnN1ZjZIb1lPSFdoNzlEeXZPZXVua2piQ2ZIODVDck4zVQ": "2026-12-13",
+  "gn:CBMiwwFBVV95cUxPcUlGTWFFRURlTW96d1Q3Tk8wVHY0VEh6U25lajlNeWNjbmdyNm9fNWpkVnB5OHAxUm1QSVFHa0NYVjBXdmZMNS1uNWZYRHlrbTlCcGljYzdiMVNNeXd4dnFIUkFsYnZoc2xOZEpwVVo4c0NBZmN5QU1QOUFqbVJDQ2xLcnNFQlBZRUFDazVmUnc2OEVEMTZGTGFiOXA1VnBub0V6TnA5ZGRJWi1NT0hrSWJzRWgxX1JiRnJWYXY1bnZibHM": "2026-12-13"
  },
  "runs": [
-  {
-   "date": "2026-11-27T12:35:30.477Z",
-   "command": "approve",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-11-27T12:35:30.702Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-11-28T14:17:35.298Z",
-   "command": "scan",
-   "found": 0,
-   "requests": 27,
-   "kb": 737
-  },
   {
    "date": "2026-11-28T14:17:35.510Z",
    "command": "approve",
@@ -1344,6 +1340,27 @@
   },
   {
    "date": "2026-12-12T12:36:56.237Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-13T13:49:52.462Z",
+   "command": "scan",
+   "found": 1,
+   "requests": 33,
+   "kb": 4254
+  },
+  {
+   "date": "2026-12-13T13:49:52.680Z",
+   "command": "approve",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-13T13:49:52.919Z",
    "command": "site",
    "found": 0,
    "requests": 0,

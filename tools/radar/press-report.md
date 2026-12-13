@@ -1,11 +1,12 @@
-# Prensa DUNK — 2026-12-12
+# Prensa DUNK — 2026-12-13
 
-44 artículos · 28 en el sitio · 11 idiomas
+45 artículos · 28 en el sitio · 11 idiomas
 
 ## Para revisar
 
 | Fecha | Medio | Título | Idioma | Por qué | Estado | id |
 |---|---|---|---|---|---|---|
+| 2026-12-12 | Bleacher Report | [Watch South Carolina's Alicia Tournebize Join Exclusive WCBB Club with Dunk vs. Wofford](https://bleacherreport.com/articles/25544436-watch-south-carolinas-alicia-tournebize-join-exclusive-wcbb-club-dunk-vs-wofford) | en | DUNK + basket + juego | revisar | `b260dd995e` |
 | 2026-11-30 | GameWith | [本格ストリートバスケ スマホ向け対戦型ゲーム『スマッシュダンク』×「黒子のバスケ」復刻コラボが開催！ログインイベントやコラボ限定ガチャなどが登場！ - ゲームウィズ](https://gamewith.jp/gamedb/6054/articles/66473) | ja | DUNK + basket + juego | revisar | `564b8bef70` |
 | 2026-11-30 | PR TIMES | [『スマッシュダンク』×『黒子のバスケ』復刻コラボ開催中！ログインだけで「黒子テツヤ」無料ゲット！](https://prtimes.jp/main/html/rd/p/000000210.000068357.html) | ja | DUNK + basket + juego | revisar | `c41b4c9761` |
 | 2026-11-26 | Vandal | [GTA 6: Todas las misiones de Dunk](https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos/misiones-de-dunk) | es | DUNK + basket + juego | revisar | `d15248f4ff` |
