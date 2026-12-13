@@ -81,9 +81,11 @@ async function refreshList ({ file, platformOf }) {
   let updated = 0
   let failed = 0
 
-  for (const item of list) {
+  // YouTube cuts the runner off after a burst of requests ("fetch failed"), so the posts that fail get
+  // a second, slower pass after a pause.
+  const retry = []
+  const readOne = async (item, last) => {
     const read = readers[platformOf(item)]
-    if (!read) continue
     try {
       const counts = await read(item)
       if (!counts) throw new Error('no counts on the page')
@@ -96,10 +98,20 @@ async function refreshList ({ file, platformOf }) {
       }
       if (changed) updated++
     } catch (error) {
+      if (!last) return retry.push(item)
       failed++
       console.warn(`! ${platformOf(item)} ${item.id} (${item.author}): ${error.message}`)
     }
+  }
+  for (const item of list) {
+    if (!readers[platformOf(item)]) continue
+    await readOne(item, false)
     await new Promise((resolve) => setTimeout(resolve, 700))
+  }
+  if (retry.length) await new Promise((resolve) => setTimeout(resolve, 30000))
+  for (const item of retry) {
+    await readOne(item, true)
+    await new Promise((resolve) => setTimeout(resolve, 4000))
   }
 
   list.sort((a, b) => (b.views || 0) - (a.views || 0))
@@ -112,19 +124,17 @@ async function refreshList ({ file, platformOf }) {
 }
 
 async function main () {
-  let readable = 0
-  let failed = 0
+  let stale = false
   for (const list of lists) {
-    const result = await refreshList(list)
-    readable += result.readable
-    failed += result.failed
+    const { readable, failed } = await refreshList(list)
+    // Fail the run when half or more of a list can't be read (e.g. YouTube blocks the runner), so stale
+    // counts get noticed instead of the run reporting success. What could be read was already written.
+    if (failed && failed * 2 >= readable) {
+      console.error(`::error::${path.basename(list.file)}: ${failed} of ${readable} posts could not be read; view counts are going stale.`)
+      stale = true
+    }
   }
-  // Fail the run when most reads fail (e.g. one platform blocks the runner), so stale counts get noticed
-  // instead of the run reporting success. Whatever could be read was already written above.
-  if (failed && failed * 2 >= readable) {
-    console.error(`::error::${failed} of ${readable} posts could not be read; view counts are going stale.`)
-    process.exit(1)
-  }
+  if (stale) process.exit(1)
 }
 
 main()
