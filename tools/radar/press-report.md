@@ -1,6 +1,6 @@
-# Prensa DUNK — 2026-12-13
+# Prensa DUNK — 2026-12-14
 
-45 artículos · 28 en el sitio · 11 idiomas
+46 artículos · 28 en el sitio · 11 idiomas
 
 ## Para revisar
 
@@ -23,6 +23,7 @@
 | 2026-11-11 | youthsportsbusinessreport | [Dunk the Halls Returns for Third Year as ESPN Animates Spurs-Knicks Christmas Finals Remat](https://youthsportsbusinessreport.com/dunk-the-halls-espn-animated-nba-christmas/) | en | DUNK + basket + juego | revisar | `43fc432868` |
 | 2026-11-03 | Agssports | [Resultados Copa Dunk 2026: se coronaron campeones de 10 categorías](https://www.agssports.com/2026/11/resultados-copa-dunk-2026-campeones/) | es | DUNK + basket + juego | revisar | `39e552bb47` |
 | 2021-08-06 | Slamdunk.ru | [Розыгрыш от Slam Dunk Kicks совместно с Puma](https://www.slamdunk.ru/news/world/rozygrysh-ot-slam-dunk-kicks-sovmestno-s-puma-r63759/) | ru | DUNK + basket + juego | revisar | `d6253d525e` |
+| 2018-04-24 | 게임와이 | [‘프리스타일2:플라잉덩크’, 홍보모델 모모랜드](https://www.gamey.kr/news/articleView.html?idxno=1618390) | ko | DUNK + basket + juego | revisar | `9187a2e6a3` |
 
 ## Nuevos (sin publicar)
 
