@@ -3,6 +3,7 @@
   "strong": ["katapult games", "katapultgames", "katapult_games", "4591520", "dunkthegame", "dunk the game", "squaddunk", "友尽大扣篮", "友尽 大扣篮", "街頭大灌籃"],
   "gameWords": "\\bgame\\b|\\bgames\\b|gaming|steam|wishlist|\\bdemo\\b|playtest|co-?op|multiplayer|proximity|first[- ]person|trailer|\\bjogo\\b|\\bjuego\\b|videojuego|primera persona|primeira pessoa|\\bspiel\\b|\\bjeu\\b|\\bgioco\\b|игра|游戏|ゲーム|indie|\\bpc\\b|\\boyun\\w*|birinci şahıs",
   "exclude": "\\bnba\\b|lebron|giannis|wemby|curry|dude perfect|high ?school|\\bncaa\\b|\\bwnba\\b|2k2\\d|roblox|nike|jordan|sneaker|slam tank|fortnite|dunk contest|\\bdunks? on\\b|gym ?class|dunk ?verse|dunk ?max|mixtape|game[- ]winning|playstore|android|dunk ?c.ty|mokami|project dunk|swish ?(&|and) ?dunk|swishanddunk|flappy dunk|hoop ?world|usa basketball|capcut|dunk template|hangtime|kuroko|\bovr\b",
+  "otherGames": "project dunk|mokami|dunk ?c.ty|flappy dunk|dunk dunk|swing dunk|sling dunk|free dunk|splatterdunk|dunk master|nba the run|basketball stars|practical basketball|2k2\\d|roblox|\\bvr\\b|dunk contest|slam dunk touchdown",
   "paid": "#ad\\b|\\[ ?a ?d ?\\]|\\bad\\)|\\(ad|sponsor|patrocin|publi\\b|#publi|paid partnership|uwu biz|jestr",
   "official": ["@dunkthegame", "@DUNKthegame", "@dunk.thegame", "@katapultgames", "@katapult_games"],
   "youtube": {
@@ -25,6 +26,9 @@
       "友尽大扣篮",
       "DUNK the game gameplay",
       "DUNK the game playtest",
+      "dunk playtest",
+      "dunk playtest gameplay",
+      "#dunkplaytest",
       "basketball game where you can tackle",
       "basketball on the moon game",
       "6 player basketball game",
