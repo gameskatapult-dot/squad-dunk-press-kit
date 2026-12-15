@@ -33,6 +33,7 @@ const strongRe = new RegExp(config.strong.map(s => s.replace(/[.*+?^${}()|[\]\\]
 const capsRe = /\bDUNK\b/
 const gameRe = new RegExp(config.gameWords, 'i')
 const excludeRe = new RegExp(config.exclude, 'i')
+const otherGamesRe = new RegExp(config.otherGames, 'i')
 const paidRe = new RegExp(config.paid, 'i')
 const official = new Set(config.official.map(h => h.toLowerCase()))
 
@@ -62,12 +63,15 @@ const sameCreator = (a, b) => { const [x, y] = [creatorKey(a), creatorKey(b)]; r
 
 const isOwn = author => [...official].some(o => sameCreator(o, author)) || /katapult/i.test(author || '')
 
-function classify (text, author) {
+function classify (text, author, title = '') {
   // Our own posts (official accounts) are tracked as "propio": counted apart from creators, and off the carousel unless approved.
   // Re-uploads of the trailer by other accounts are still dropped.
   if (isOwn(author)) return { verdict: 'own', reason: 'cuenta oficial' }
   if (/\b(official|announcement|oficial)\b[^\n]{0,30}\btrailer\b/i.test(text)) return { verdict: 'reject', reason: 'trailer oficial' }
   if (strongRe.test(text)) return { verdict: 'ok', reason: (text.match(strongRe) || [])[0] }
+  // A title that names DUNK as a game ("DUNK Playtest", "DUNK™ on Steam", "[DUNK]", "#dunkplaytest") goes to review
+  // even when the tags or hashtags say #nba or 2k: players tag their DUNK clips that way, and the exclude list dropped them.
+  if (title && !otherGamesRe.test(title) && ((capsRe.test(title) && gameRe.test(title)) || /DUNK™|\[dunk\]|#?\bdunk ?(?:playtest|game)\b/i.test(title))) return { verdict: 'review', reason: 'título: DUNK como juego' }
   if (excludeRe.test(text)) return { verdict: 'reject', reason: 'excluido: ' + (text.match(excludeRe) || [])[0] }
   const named = capsRe.test(text) || /(?:called|chamado|se llama|se chama|named) dunk\b|\bdunk!/i.test(text)
   if (named && gameRe.test(text)) return { verdict: 'review', reason: 'DUNK + palabra de juego' }
@@ -286,7 +290,7 @@ async function scan (args) {
     if (!post || known(key(post.platform, post.id))) return
     if (post.date && post.date < config.since) { db.rejected[key(post.platform, post.id)] = today(); return }
     const text = [post.title, post.desc, post.tags].join(' ')
-    const { verdict, reason } = classify(text, post.author)
+    const { verdict, reason } = classify(text, post.author, post.title)
     const entry = record(post, verdict, reason, source)
     if (entry) found.push(entry)
   }
@@ -384,7 +388,7 @@ async function check (args) {
       if (!post) { console.log('  no sé revisar este link solo:', url); continue }
       const k = key(post.platform, post.id)
       if (db.posts[k]) { updateStats(db.posts[k], post); continue }
-      const { verdict, reason } = classify([post.title, post.desc].join(' '), post.author)
+      const { verdict, reason } = classify([post.title, post.desc].join(' '), post.author, post.title)
       const entry = record(post, verdict, reason, 'link')
       if (entry) found.push(entry)
       else console.log(`  descartado (${reason}): ${post.author} — ${post.title.slice(0, 70)}`)
@@ -408,7 +412,7 @@ function recheck () {
   let dropped = 0
   for (const [k, p] of Object.entries(db.posts)) {
     if (p.status !== 'revisar') continue
-    const { verdict, reason } = classify([p.title, p.desc, p.tags].join(' '), p.author)
+    const { verdict, reason } = classify([p.title, p.desc, p.tags].join(' '), p.author, p.title)
     if (verdict === 'reject') { delete db.posts[k]; db.rejected[k] = today(); dropped++ } else { p.status = verdict === 'own' ? 'propio' : verdict === 'ok' ? 'nuevo' : 'revisar'; p.own = verdict === 'own' || undefined; p.reason = reason }
   }
   // Creators added only because of a post that is now rejected go too.
