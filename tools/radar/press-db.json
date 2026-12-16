@@ -931,6 +931,21 @@
    "reason": "DUNK + basket + juego",
    "source": "google: 덩크 농구 게임",
    "firstSeen": "2026-12-14"
+  },
+  "prtimes.jp/main/html/rd/p/000001117.000080401.html": {
+   "id": "b20ea142de",
+   "url": "https://prtimes.jp/main/html/rd/p/000001117.000080401.html",
+   "outlet": "PR TIMES",
+   "host": "prtimes.jp",
+   "title": "オトメイト新作「MIX DUNK -KING OF BASKETBALL-」本日発売！",
+   "desc": "アイディアファクトリー株式会社のプレスリリース（2026年11月26日 11時30分）オトメイト新作「MIX DUNK -KING OF BASKETBALL-」本日発売！",
+   "image": "https://prcdn.freetls.fastly.net/release_image/80401/1117/80401-1117-0e81139126f65dff0f0d501cafd69552-2088x1174.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+   "lang": "ja",
+   "date": "2026-11-26",
+   "status": "revisar",
+   "reason": "DUNK + basket + juego",
+   "source": "google: DUNK バスケ ゲーム",
+   "firstSeen": "2026-12-16"
   }
  },
  "rejected": {
@@ -1029,30 +1044,10 @@
   "gn:CBMiakFVX3lxTFBFYVhlbG43QUNKX1h6Vmd0MERPR19EQlhzLWVOTER4bjBRcGthUjhsdWRua1NBNGhJS01GVlphME1uMEo1cG54dWVpUi1YVV9FOUVKeFNMdVdVV3dGWDVmakh2Qmp2b1Bxenc": "2026-12-11",
   "gn:CBMimwFBVV95cUxNUWRuWjhkdGcxYVYxeDdaMFRaQlN3cUEwME9sQlBvRGlJRGUtVkZ1N1llemI5LVByQUh6Ul82Z28wdmY1bTVzSnE5TkRpM2FaQzNTdlVrb0JqOG9TOUVtdkpvQWhwQTRNdDFvX1E1RW5QR3FBeG5KcHNVbnN1ZjZIb1lPSFdoNzlEeXZPZXVua2piQ2ZIODVDck4zVQ": "2026-12-13",
   "gn:CBMiwwFBVV95cUxPcUlGTWFFRURlTW96d1Q3Tk8wVHY0VEh6U25lajlNeWNjbmdyNm9fNWpkVnB5OHAxUm1QSVFHa0NYVjBXdmZMNS1uNWZYRHlrbTlCcGljYzdiMVNNeXd4dnFIUkFsYnZoc2xOZEpwVVo4c0NBZmN5QU1QOUFqbVJDQ2xLcnNFQlBZRUFDazVmUnc2OEVEMTZGTGFiOXA1VnBub0V6TnA5ZGRJWi1NT0hrSWJzRWgxX1JiRnJWYXY1bnZibHM": "2026-12-13",
-  "gn:CBMiZ0FVX3lxTE02TDdqcEUxNTdkdHQzUDhDT0Fqalp6TXBrZDI0VWNvdkNnS0F4ZU5kN0dPbnUwcVp5MERaVThCcV9CcVgxVlUzRWRRcUdvRW85TTRPMXVmeVBvVDJvV2hQNFRGT2FBZkk": "2026-12-14"
+  "gn:CBMiZ0FVX3lxTE02TDdqcEUxNTdkdHQzUDhDT0Fqalp6TXBrZDI0VWNvdkNnS0F4ZU5kN0dPbnUwcVp5MERaVThCcV9CcVgxVlUzRWRRcUdvRW85TTRPMXVmeVBvVDJvV2hQNFRGT2FBZkk": "2026-12-14",
+  "gn:CBMiakFVX3lxTE5QWjBzV3NlTXNGUGwzVEJxc0JaRU1kM1FDVFBONGY3LXlLOUk5SThaYzF1QXdrY21DNkkxTWFZWXdLZklkLWQ5bFZIVHAtYUltMFpOZ3otZDFweWFqQWRCOXBwWDd2R1BHcGc": "2026-12-16"
  },
  "runs": [
-  {
-   "date": "2026-11-29T13:43:28.401Z",
-   "command": "approve",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-11-29T13:43:28.614Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-11-30T11:35:25.568Z",
-   "command": "scan",
-   "found": 1,
-   "requests": 30,
-   "kb": 1521
-  },
   {
    "date": "2026-11-30T11:35:25.774Z",
    "command": "approve",
@@ -1377,6 +1372,27 @@
   },
   {
    "date": "2026-12-15T12:23:41.636Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-16T10:02:32.666Z",
+   "command": "scan",
+   "found": 1,
+   "requests": 30,
+   "kb": 2010
+  },
+  {
+   "date": "2026-12-16T10:02:32.869Z",
+   "command": "approve",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-16T10:02:33.098Z",
    "command": "site",
    "found": 0,
    "requests": 0,
