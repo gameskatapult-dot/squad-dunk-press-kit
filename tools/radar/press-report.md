@@ -1,6 +1,6 @@
-# Prensa DUNK — 2026-12-16
+# Prensa DUNK — 2026-12-17
 
-47 artículos · 28 en el sitio · 11 idiomas
+48 artículos · 28 en el sitio · 11 idiomas
 
 ## Para revisar
 
@@ -23,6 +23,7 @@
 | 2026-11-12 | note | [[Slam Dunk] What if the Shohoku members were office workers? A former salesman seriously a](https://note.com/taku_challenge/n/nfa111566ae24?hl=en) | ja | DUNK + basket + juego | revisar | `9eeef559e2` |
 | 2026-11-11 | youthsportsbusinessreport | [Dunk the Halls Returns for Third Year as ESPN Animates Spurs-Knicks Christmas Finals Remat](https://youthsportsbusinessreport.com/dunk-the-halls-espn-animated-nba-christmas/) | en | DUNK + basket + juego | revisar | `43fc432868` |
 | 2026-11-03 | Agssports | [Resultados Copa Dunk 2026: se coronaron campeones de 10 categorías](https://www.agssports.com/2026/11/resultados-copa-dunk-2026-campeones/) | es | DUNK + basket + juego | revisar | `39e552bb47` |
+| 2026-11-03 | FOX Sports | [Luke Almodovar Finishes POSTER DUNK With Authority To End 1st Half, Giving Memphis Lead vs](https://www.foxsports.com/watch-vertical/fmc-fha9ork2itc9nahs) | en | DUNK + basket + juego | revisar | `04cfa044f2` |
 | 2021-08-06 | Slamdunk.ru | [Розыгрыш от Slam Dunk Kicks совместно с Puma](https://www.slamdunk.ru/news/world/rozygrysh-ot-slam-dunk-kicks-sovmestno-s-puma-r63759/) | ru | DUNK + basket + juego | revisar | `d6253d525e` |
 | 2018-04-24 | 게임와이 | [‘프리스타일2:플라잉덩크’, 홍보모델 모모랜드](https://www.gamey.kr/news/articleView.html?idxno=1618390) | ko | DUNK + basket + juego | revisar | `9187a2e6a3` |
 

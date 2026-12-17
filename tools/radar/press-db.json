@@ -946,6 +946,21 @@
    "reason": "DUNK + basket + juego",
    "source": "google: DUNK バスケ ゲーム",
    "firstSeen": "2026-12-16"
+  },
+  "foxsports.com/watch-vertical/fmc-fha9ork2itc9nahs": {
+   "id": "04cfa044f2",
+   "url": "https://www.foxsports.com/watch-vertical/fmc-fha9ork2itc9nahs",
+   "outlet": "FOX Sports",
+   "host": "foxsports.com",
+   "title": "Luke Almodovar Finishes POSTER DUNK With Authority To End 1st Half, Giving Memphis Lead vs Iowa State",
+   "desc": "Luke Almodovar finished POSTER DUNK with authority to end the 1st half, giving Memphis the lead over Iowa State.",
+   "image": "https://a57.foxsports.com/static-media.fox.com/fmc/prod/sports/bf31ba23-cf3c-4ba8-9d3c-6fd41c61553e/720/1280/cr79qvj1jd1v2hza.jpg?ve=1&tl=1",
+   "lang": "en",
+   "date": "2026-11-03",
+   "status": "revisar",
+   "reason": "DUNK + basket + juego",
+   "source": "google: DUNK basketball game",
+   "firstSeen": "2026-12-17"
   }
  },
  "rejected": {
@@ -1045,30 +1060,10 @@
   "gn:CBMimwFBVV95cUxNUWRuWjhkdGcxYVYxeDdaMFRaQlN3cUEwME9sQlBvRGlJRGUtVkZ1N1llemI5LVByQUh6Ul82Z28wdmY1bTVzSnE5TkRpM2FaQzNTdlVrb0JqOG9TOUVtdkpvQWhwQTRNdDFvX1E1RW5QR3FBeG5KcHNVbnN1ZjZIb1lPSFdoNzlEeXZPZXVua2piQ2ZIODVDck4zVQ": "2026-12-13",
   "gn:CBMiwwFBVV95cUxPcUlGTWFFRURlTW96d1Q3Tk8wVHY0VEh6U25lajlNeWNjbmdyNm9fNWpkVnB5OHAxUm1QSVFHa0NYVjBXdmZMNS1uNWZYRHlrbTlCcGljYzdiMVNNeXd4dnFIUkFsYnZoc2xOZEpwVVo4c0NBZmN5QU1QOUFqbVJDQ2xLcnNFQlBZRUFDazVmUnc2OEVEMTZGTGFiOXA1VnBub0V6TnA5ZGRJWi1NT0hrSWJzRWgxX1JiRnJWYXY1bnZibHM": "2026-12-13",
   "gn:CBMiZ0FVX3lxTE02TDdqcEUxNTdkdHQzUDhDT0Fqalp6TXBrZDI0VWNvdkNnS0F4ZU5kN0dPbnUwcVp5MERaVThCcV9CcVgxVlUzRWRRcUdvRW85TTRPMXVmeVBvVDJvV2hQNFRGT2FBZkk": "2026-12-14",
-  "gn:CBMiakFVX3lxTE5QWjBzV3NlTXNGUGwzVEJxc0JaRU1kM1FDVFBONGY3LXlLOUk5SThaYzF1QXdrY21DNkkxTWFZWXdLZklkLWQ5bFZIVHAtYUltMFpOZ3otZDFweWFqQWRCOXBwWDd2R1BHcGc": "2026-12-16"
+  "gn:CBMiakFVX3lxTE5QWjBzV3NlTXNGUGwzVEJxc0JaRU1kM1FDVFBONGY3LXlLOUk5SThaYzF1QXdrY21DNkkxTWFZWXdLZklkLWQ5bFZIVHAtYUltMFpOZ3otZDFweWFqQWRCOXBwWDd2R1BHcGc": "2026-12-16",
+  "gn:CBMibkFVX3lxTE9GSnpDNVQwcTNZSmhCNkgya2w2OWVEejJWNkxBNE82b090UFN6Tkx0Ry1Md1h6aEFvZGRtelpaYThRc2hxUTN3U2ExZDUtZ2RVU0hZN3VXUWJSeVNjdXNGQ1FKYTJQQnhrcHZ1blBn": "2026-12-17"
  },
  "runs": [
-  {
-   "date": "2026-11-30T11:35:25.774Z",
-   "command": "approve",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-11-30T11:35:25.998Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-01T13:04:24.394Z",
-   "command": "scan",
-   "found": 0,
-   "requests": 30,
-   "kb": 1489
-  },
   {
    "date": "2026-12-01T13:04:24.603Z",
    "command": "approve",
@@ -1393,6 +1388,27 @@
   },
   {
    "date": "2026-12-16T10:02:33.098Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-17T13:23:45.284Z",
+   "command": "scan",
+   "found": 1,
+   "requests": 30,
+   "kb": 2030
+  },
+  {
+   "date": "2026-12-17T13:23:53.670Z",
+   "command": "approve",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-17T13:23:53.889Z",
    "command": "site",
    "found": 0,
    "requests": 0,
