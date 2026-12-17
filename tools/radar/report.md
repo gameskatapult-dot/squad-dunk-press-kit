@@ -1,13 +1,13 @@
 # Radar DUNK — 2026-12-17
 
-608 posts · 19.7 M visitas en total · 303 creadores
+609 posts · 21.0 M visitas en total · 303 creadores
 
 | Origen | Posts | Visitas |
 |---|---:|---:|
 | Jestr | 0 | 0 |
 | orgánico | 0 | 0 |
 | sin marcar | 525 | 19.1 M |
-| propio | 83 | 584 mil |
+| propio | 84 | 1.9 M |
 
 ## Para revisar
 
@@ -336,7 +336,6 @@
 | youtube | [@dadafunplay](https://www.youtube.com/watch?v=Rqb0VCTHRew) | He goes up for it... dunk or miss? Sling Dunk | 52 |  | 2026-12-16 | ? | revisar |
 | youtube | [@LastRackGame](https://www.youtube.com/watch?v=JGM0I48M9sQ) | Last Rack / Trick Dunk Basketball Game: 360, Self Alley-Oop, Windmill? | 1.076 |  | 2026-12-16 | ? | revisar |
 | youtube | [@everything.aboutsports](https://www.youtube.com/watch?v=MVEausGzO60) | 🏀 What if every dunk in basketball was worth FIVE points instead of t | 7 |  | 2026-12-16 | ? | revisar |
-| youtube | [@DotoDoya](https://www.youtube.com/watch?v=IeF5U4THB3Y) | Two Idiots VS Basketball | 82 mil |  | 2026-12-16 | ? | revisar |
 | youtube | [@NBA](https://www.youtube.com/watch?v=BJurUPBc-DE) | AJ Dybantsa explodes for the dunk 💥 | 6.771 |  | 2026-12-16 | ? | revisar |
 | youtube | [@DylanHaugen23](https://www.youtube.com/watch?v=_kgoT3o8x_g) | From First Dunk at 13 to PRO DUNKER at 19 🤯👀 | 4.027 |  | 2026-12-15 | ? | revisar |
 | youtube | [@Pawketball_catbasket](https://www.youtube.com/watch?v=US6XP0pPa38) | Cats got game! 🐱🏀ultimate slam dunk match day75 #games #catbasketbal | 245 |  | 2026-12-16 | ? | revisar |
@@ -350,6 +349,7 @@
 
 | Red | Creador | Título | Visitas | +24h | Fecha | Origen | Estado |
 |---|---|---|---:|---:|---|---|---|
+| instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DhBFvYahIve/) | get ready for more buckets, the playtest will be back on FRIDAY 🗑️ | 1.3 M |  | 2026-12-16 | propio | en-sitio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgxsbbVBtWs/) | get ready to DUNK as the playtest is back open for another weekend! | 112 mil |  | 2026-12-10 | propio | en-sitio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgiIzMxBohC/) | about to be hoopin all weekend long because the DUNK playtest is OPEN | 81 mil |  | 2026-12-04 | propio | en-sitio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgkccslBzX6/) | buckets are fun but there's no getting past a defensive demon | 70 mil |  | 2026-12-05 | propio | en-sitio |
@@ -440,6 +440,7 @@
 |---|---|---|---:|---:|---|---|---|
 | youtube | [@hbomax](https://www.youtube.com/watch?v=FO7n-DOtRaQ) | A Knight of the Seven Kingdoms Season 2 / Official Teaser / HBO Max | 8.9 M | +0 | 2026-12-10 | ? | revisar |
 | instagram | [@sphinxdsaiyan](https://www.instagram.com/sphinxdsaiyan/reel/DfZyn2-EVbr/) | I Am UNGUARDABLE!!! | 2.3 M | +0 | 2026-11-06 | ? | en-sitio |
+| instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DhBFvYahIve/) | get ready for more buckets, the playtest will be back on FRIDAY 🗑️ | 1.3 M |  | 2026-12-16 | propio | en-sitio |
 | instagram | [@misly_official](https://www.instagram.com/misly_official/reel/DfDKv7xkQkU/) | 3 CO-OP games to play with your friends | 1.2 M | +0 | 2026-10-28 | ? | en-sitio |
 | youtube | [@theRadBrad](https://www.youtube.com/watch?v=XUPaBn0zVyA) | GTA 6 Walkthrough Gameplay Part 10 - SLAM DUNK (GRAND THEFT AUTO 6) | 552 mil | +0 | 2026-11-27 | ? | revisar |
 | instagram | [@garimpandojogosoficial](https://www.instagram.com/garimpandojogosoficial/reel/DfDM1M1hHbp/) | Nesse jogo você pode dar um toco no seu amigo até na Lua | 539 mil | +0 | 2026-10-28 | ? | en-sitio |
@@ -461,7 +462,7 @@
 | instagram | [@don_indies](https://www.instagram.com/don_indies/reel/DfC7w0EOYpK/) | El faul no existe y nadie te va a cobrar nada | 114 mil | +0 | 2026-10-28 | ? | en-sitio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgxsbbVBtWs/) | get ready to DUNK as the playtest is back open for another weekend! | 112 mil |  | 2026-12-10 | propio | en-sitio |
 | youtube | [@JumpmanJimmy](https://www.youtube.com/watch?v=JAidL2lkRy0) | 6’7 D1 Troll Sneaks in AAU Tournament 😭✌🏽#basketball #pov #dunk | 87 mil | +196 | 2026-12-02 | ? | revisar |
-| youtube | [@DotoDoya](https://www.youtube.com/watch?v=IeF5U4THB3Y) | Two Idiots VS Basketball | 82 mil |  | 2026-12-16 | ? | revisar |
+| youtube | [@DotoDoya](https://www.youtube.com/watch?v=IeF5U4THB3Y) | Two Idiots VS Basketball | 82 mil |  | 2026-12-16 | ? | video |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgiIzMxBohC/) | about to be hoopin all weekend long because the DUNK playtest is OPEN | 81 mil |  | 2026-12-04 | propio | en-sitio |
 | instagram | [@tayancruz](https://www.instagram.com/tayancruz/reel/DfCncNhD-QN/) | Nesse basquete dá pra derrubar seu amigo no ar | 72 mil | +0 | 2026-10-28 | ? · pagado | en-sitio |
 | instagram | [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DgkccslBzX6/) | buckets are fun but there's no getting past a defensive demon | 70 mil |  | 2026-12-05 | propio | en-sitio |
@@ -1143,3 +1144,4 @@
 - [@hazexglaze](https://www.instagram.com/hazexglaze/reel/DggISLchXxy/) — 1.839 (último dato 2026-12-13)
 - [@mavitivo](https://www.instagram.com/mavitivo/reel/Dfmp2eXoQLz/) — 3.054 (último dato 2026-12-13)
 - [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DghpcreIdjY/) — 0 (último dato 2026-12-13)
+- [@dunk.thegame](https://www.instagram.com/dunk.thegame/reel/DhBFvYahIve/) — 1.3 M (último dato 2026-12-17)

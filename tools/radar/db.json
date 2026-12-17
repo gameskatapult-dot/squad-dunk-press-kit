@@ -35501,7 +35501,7 @@
    "published": "2026-12-16T15:30:03-08:00",
    "views": 82121,
    "short": false,
-   "status": "revisar",
+   "status": "video",
    "reason": "DUNK + palabra de juego",
    "source": "búsqueda: new multiplayer basketball game",
    "firstSeen": "2026-12-17",
@@ -35582,6 +35582,30 @@
     [
      "2026-12-17",
      245
+    ]
+   ]
+  },
+  "instagram:DhBFvYahIve": {
+   "platform": "instagram",
+   "id": "DhBFvYahIve",
+   "url": "https://www.instagram.com/dunk.thegame/reel/DhBFvYahIve/",
+   "author": "@dunk.thegame",
+   "title": "get ready for more buckets, the playtest will be back on FRIDAY 🗑️",
+   "desc": "",
+   "date": "2026-12-16",
+   "views": 1300000,
+   "likes": 46000,
+   "manual": true,
+   "status": "en-sitio",
+   "own": true,
+   "reason": "agregado a mano",
+   "source": "manual",
+   "firstSeen": "2026-12-17",
+   "checked": "2026-12-17",
+   "history": [
+    [
+     "2026-12-17",
+     1300000
     ]
    ]
   }
@@ -58004,34 +58028,6 @@
  },
  "runs": [
   {
-   "date": "2026-12-13T14:17:50.251Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:17:50.394Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:17:50.524Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:17:50.649Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
    "date": "2026-12-13T14:17:50.768Z",
    "command": "set",
    "found": 0,
@@ -58348,6 +58344,34 @@
   },
   {
    "date": "2026-12-17T13:23:29.917Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-17T17:56:54.470Z",
+   "command": "add",
+   "found": 1,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-17T17:56:54.645Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-17T17:56:54.765Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-17T17:56:54.886Z",
    "command": "site",
    "found": 0,
    "requests": 0,
