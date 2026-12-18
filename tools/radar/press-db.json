@@ -1065,27 +1065,6 @@
  },
  "runs": [
   {
-   "date": "2026-12-01T13:04:24.603Z",
-   "command": "approve",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-01T13:04:24.842Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-02T11:12:13.717Z",
-   "command": "scan",
-   "found": 0,
-   "requests": 33,
-   "kb": 2059
-  },
-  {
    "date": "2026-12-02T11:12:28.457Z",
    "command": "approve",
    "found": 0,
@@ -1409,6 +1388,27 @@
   },
   {
    "date": "2026-12-17T13:23:53.889Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-18T15:50:52.548Z",
+   "command": "scan",
+   "found": 0,
+   "requests": 27,
+   "kb": 1188
+  },
+  {
+   "date": "2026-12-18T15:50:55.125Z",
+   "command": "approve",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-18T15:50:55.388Z",
    "command": "site",
    "found": 0,
    "requests": 0,
