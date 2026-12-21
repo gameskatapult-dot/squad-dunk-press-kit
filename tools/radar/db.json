@@ -37948,7 +37948,7 @@
    "published": "2026-12-20T02:59:12-08:00",
    "views": 3853,
    "short": false,
-   "status": "revisar",
+   "status": "video",
    "reason": "DUNK + palabra de juego",
    "source": "búsqueda: DUNK the game playtest",
    "firstSeen": "2026-12-21",
@@ -38326,6 +38326,102 @@
     [
      "2026-12-21",
      1126
+    ]
+   ]
+  },
+  "youtube:XVb8t7xMSBI": {
+   "platform": "youtube",
+   "id": "XVb8t7xMSBI",
+   "url": "https://www.youtube.com/watch?v=XVb8t7xMSBI",
+   "author": "@ThunderPlays69",
+   "channelId": "UCi_AR7WqvXa6LEnRn_7ES7A",
+   "title": "Thundershot & SQUAD VS This NEW Basketball Game",
+   "desc": "",
+   "tags": "",
+   "date": "2026-12-21",
+   "views": 677,
+   "short": false,
+   "status": "video",
+   "reason": "agregado a mano (Squad / creadores, 21-dic)",
+   "source": "manual",
+   "firstSeen": "2026-12-21",
+   "checked": "2026-12-21",
+   "history": [
+    [
+     "2026-12-21T22:00Z",
+     677
+    ]
+   ]
+  },
+  "youtube:uhSQuaL5R00": {
+   "platform": "youtube",
+   "id": "uhSQuaL5R00",
+   "url": "https://www.youtube.com/watch?v=uhSQuaL5R00",
+   "author": "@lotusasakura2.0",
+   "channelId": "UC50Q5mm_M86mztR6jgbqCBw",
+   "title": "Squad Vs Dunk... w/ Dotodoya, Omega, Thunder, And Balvin",
+   "desc": "",
+   "tags": "",
+   "date": "2026-12-21",
+   "views": 895,
+   "short": false,
+   "status": "video",
+   "reason": "agregado a mano (Squad / creadores, 21-dic)",
+   "source": "manual",
+   "firstSeen": "2026-12-21",
+   "checked": "2026-12-21",
+   "history": [
+    [
+     "2026-12-21T22:00Z",
+     895
+    ]
+   ]
+  },
+  "youtube:2aPEbTJhJiY": {
+   "platform": "youtube",
+   "id": "2aPEbTJhJiY",
+   "url": "https://www.youtube.com/watch?v=2aPEbTJhJiY",
+   "author": "@rhymestyle",
+   "channelId": "UCMtlvoqzq03PPzcULdVQmZA",
+   "title": "Three Idiots vs Dunk",
+   "desc": "",
+   "tags": "",
+   "date": "2026-12-19",
+   "views": 102440,
+   "short": false,
+   "status": "video",
+   "reason": "agregado a mano (Squad / creadores, 21-dic)",
+   "source": "manual",
+   "firstSeen": "2026-12-21",
+   "checked": "2026-12-21",
+   "history": [
+    [
+     "2026-12-21T22:00Z",
+     102440
+    ]
+   ]
+  },
+  "youtube:aSyOI1ULm7w": {
+   "platform": "youtube",
+   "id": "aSyOI1ULm7w",
+   "url": "https://www.youtube.com/watch?v=aSyOI1ULm7w",
+   "author": "@DotoDoya",
+   "channelId": "UCq-ZvpCLekNUJpD3iem0zDQ",
+   "title": "Three Idiots VS Basketball",
+   "desc": "",
+   "tags": "",
+   "date": "2026-12-20",
+   "views": 69687,
+   "short": false,
+   "status": "video",
+   "reason": "agregado a mano (Squad / creadores, 21-dic)",
+   "source": "manual",
+   "firstSeen": "2026-12-21",
+   "checked": "2026-12-21",
+   "history": [
+    [
+     "2026-12-21T22:00Z",
+     69687
     ]
    ]
   }
@@ -62199,27 +62295,6 @@
  },
  "runs": [
   {
-   "date": "2026-12-13T14:17:51.824Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:17:51.944Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:17:52.074Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
    "date": "2026-12-13T14:17:52.208Z",
    "command": "set",
    "found": 0,
@@ -62543,6 +62618,27 @@
   },
   {
    "date": "2026-12-21T21:37:26.101Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-21T22:03:57.769Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-21T22:04:13.135Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-21T22:04:13.293Z",
    "command": "site",
    "found": 0,
    "requests": 0,
