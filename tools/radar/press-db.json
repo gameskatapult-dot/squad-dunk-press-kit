@@ -961,6 +961,21 @@
    "reason": "DUNK + basket + juego",
    "source": "google: DUNK basketball game",
    "firstSeen": "2026-12-17"
+  },
+  "laughingplace.com/disney-entertainment/disney-dunk-halls-technology-preview": {
+   "id": "136c6a430a",
+   "url": "https://www.laughingplace.com/disney-entertainment/disney-dunk-halls-technology-preview/",
+   "outlet": "Laughing Place",
+   "host": "laughingplace.com",
+   "title": "Disney Gives Fans a Peek into How \"Dunk the Halls\" Technology Works",
+   "desc": "The Christmas Day animated game brings the Spurs and Knicks back to a virtual Main Street, U.S.A.",
+   "image": "https://www.laughingplace.com/uploads/media/2026/12/Angel-Joins-Mickey-and-Stitch-for-This-Year%E2%80%99s-Dunk-the-Halls-NBA-Broadcast.jpg",
+   "lang": "en",
+   "date": "2026-12-21",
+   "status": "revisar",
+   "reason": "DUNK + basket + juego",
+   "source": "bing: Katapult Games DUNK",
+   "firstSeen": "2026-12-21"
   }
  },
  "rejected": {
@@ -1064,27 +1079,6 @@
   "gn:CBMibkFVX3lxTE9GSnpDNVQwcTNZSmhCNkgya2w2OWVEejJWNkxBNE82b090UFN6Tkx0Ry1Md1h6aEFvZGRtelpaYThRc2hxUTN3U2ExZDUtZ2RVU0hZN3VXUWJSeVNjdXNGQ1FKYTJQQnhrcHZ1blBn": "2026-12-17"
  },
  "runs": [
-  {
-   "date": "2026-12-02T11:12:28.457Z",
-   "command": "approve",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-02T11:12:28.712Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-03T11:54:37.722Z",
-   "command": "scan",
-   "found": 0,
-   "requests": 28,
-   "kb": 1211
-  },
   {
    "date": "2026-12-03T11:54:40.497Z",
    "command": "approve",
@@ -1409,6 +1403,27 @@
   },
   {
    "date": "2026-12-18T15:50:55.388Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-21T21:31:02.489Z",
+   "command": "scan",
+   "found": 1,
+   "requests": 28,
+   "kb": 917
+  },
+  {
+   "date": "2026-12-21T21:37:29.817Z",
+   "command": "approve",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-21T21:37:30.034Z",
    "command": "site",
    "found": 0,
    "requests": 0,
