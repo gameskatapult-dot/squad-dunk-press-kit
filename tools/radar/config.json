@@ -60,6 +60,7 @@
       "ig.com.br": 45,
       "lapausegeek.com": 45,
       "anmtvla.com": 40,
+      "multiplayer.cl": 40,
       "ggames.com.br": 35,
       "gamersegames.com.br": 30,
       "gomultiplayer.com": 30,
@@ -69,7 +70,7 @@
       "247videogame.com": 15
     },
     "outlets": { "anmtvla.com": "ANMTV", "gamemeca.com": "Gamemeca 게임메카", "bluesnews.com": "Blue's News", "gamespress.com": "Games Press",
-      "mohtm.com": "Mohtm مهتم" },
+      "mohtm.com": "Mohtm مهتم", "multiplayer.cl": "Multiplayer.cl" },
     "google": [
       ["\"Katapult Games\"", "en"],
       ["DUNK Katapult", "en"],

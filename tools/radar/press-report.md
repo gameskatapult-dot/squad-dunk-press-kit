@@ -1,6 +1,6 @@
 # Prensa DUNK — 2026-12-22
 
-52 artículos · 28 en el sitio · 11 idiomas
+54 artículos · 30 en el sitio · 11 idiomas
 
 ## Para revisar
 
@@ -40,6 +40,7 @@
 
 | Fecha | Medio | Título | Idioma | Por qué | Estado | id |
 |---|---|---|---|---|---|---|
+| 2026-12-22 | Multiplayer.cl | [Preview – Dunk](https://multiplayer.cl/2026/12/22/preview-dunk/) | es | agregado a mano | en-sitio | `2f33a2dd1a` |
 | 2026-11-10 | Gamerscore Brasil | [DUNK: Basquete Arcade em Primeira Pessoa Chega ao PC com Física Detalhada e Chat de Proxim](https://www.gamerscore.com.br/?p=82210) | pt | Katapult Games | en-sitio | `7f196dc005` |
 | 2026-11-08 | virus.hr | [DUNK announced, a physics-based arcade basketball simulation!](https://virus.hr/en/upcoming/dunk-announced-a-physics-based-arcade-basketball-simulation) | en | dunkthegame | en-sitio | `47d6677eb9` |
 | 2026-11-05 | pro-gamer.fr | [DUNK sur Steam : basket FPS à 6 joueurs et Playtest ouvert](https://pro-gamer.fr/dunk-steam-basket-playtest/) | fr | Katapult Games | en-sitio | `8ec8e03079` |
@@ -60,6 +61,7 @@
 | 2026-10-29 | PChome Online新聞 | [第一人稱多人籃球運動新作《街頭大灌籃》預定 2027 年登上 Steam 平台 - 遊戲新聞](https://news.pchome.com.tw/game/gamer/20261029/index-79326695040363203104.html) | zh | 街頭大灌籃 | en-sitio | `15a0f2aa57` |
 | 2026-10-29 | Mohtm مهتم | [الإعلان رسمياً عن لعبة كرة السلة الجماعية بمنظور الشخص الأول DUNK وقادمة في 2027](https://www.mohtm.com/الإعلان-رسمياً-عن-لعبة-كرة-السلة-الجما/) | ar | agregado a mano | en-sitio | `65e626930d` |
 | 2026-10-29 | 红板报 on MSN | [第一人称多人街机篮球新作《友尽大扣篮》官宣，计划于2027年登陆Steam](https://www.msn.com/zh-cn/gaming/steam/%E7%AC%AC%E4%B8%80%E4%BA%BA%E7%A7%B0%E5%A4%9A%E4%BA%BA%E8%A1%97%E6%9C%BA%E7%AF%AE%E7%90%83%E6%96%B0%E4%BD%9C-%E5%8F%8B%E5%B0%BD%E5%A4%A7%E6%89%A3%E7%AF%AE-%E5%AE%98%E5%AE%A3-%E8%AE%A1%E5%88%92%E4%BA%8E2027%E5%B9%B4%E7%99%BB%E9%99%86steam/ar-AA2gnJge) | zh | DUNK + basket + juego | en-sitio | `1b11397719` |
+| 2026-10-29 | TGG | [‘DUNK’ is coming to PC in 2027](https://thegg.net/press-releases/the-first-person-basketball-game-dunk-is-coming-to-pc-in-2027/) | en | agregado a mano | en-sitio | `c5d22c03cd` |
 | 2026-10-28 | PlayGround.ru | [Dunk предлагает баскетбол от первого лица с физикой бросков и матчами до шести игроков](https://www.playground.ru/dunk/news/dunk_predlagaet_basketbol_ot_pervogo_litsa_s_fizikoj_broskov_i_matchami_do_shesti_igrokov-1885652) | ru | noticias de Steam | en-sitio | `c13161199b` |
 | 2026-10-28 | Pizza Fria | [DUNK é anunciado para PC com lançamento previsto para 2027](https://pizzafria.ig.com.br/news/dunk-anunciado-pc-2027/) | pt | Katapult Games | en-sitio | `a04a0ce45c` |
 | 2026-10-28 | Gamers & Games | [Katapult Games anuncia DUNK, jogo de basquete em primeira pessoa para PC](https://www.gamersegames.com.br/2026/10/28/katapult-games-anuncia-dunk-jogo-de-basquete-em-primeira-pessoa-para-pc/) | pt | Katapult Games | en-sitio | `cd021901a7` |

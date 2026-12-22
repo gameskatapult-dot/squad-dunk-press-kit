@@ -1021,6 +1021,37 @@
    "reason": "DUNK + basket + juego",
    "source": "google: DUNK バスケ ゲーム",
    "firstSeen": "2026-12-22"
+  },
+  "multiplayer.cl/2026/12/22/preview-dunk": {
+   "id": "2f33a2dd1a",
+   "url": "https://multiplayer.cl/2026/12/22/preview-dunk/",
+   "outlet": "Multiplayer.cl",
+   "host": "multiplayer.cl",
+   "title": "Preview – Dunk",
+   "desc": "Probamos Dunk, el básquetbol multijugador en primera persona de Katapult Games: fácil de aprender, difícil de dominar, y con un netcode que funcionó muy bien.",
+   "image": "https://multiplayer.cl/wp-content/uploads/2026/12/Dunk-Key-Art-With-Logo-1024x587.png",
+   "lang": "es",
+   "date": "2026-12-22",
+   "status": "en-sitio",
+   "reason": "agregado a mano",
+   "source": "manual",
+   "firstSeen": "2026-12-22",
+   "thumb": "press/2f33a2dd1a.jpg"
+  },
+  "thegg.net/press-releases/the-first-person-basketball-game-dunk-is-coming-to-pc-in-2027": {
+   "id": "c5d22c03cd",
+   "url": "https://thegg.net/press-releases/the-first-person-basketball-game-dunk-is-coming-to-pc-in-2027/",
+   "outlet": "TGG",
+   "host": "thegg.net",
+   "title": "‘DUNK’ is coming to PC in 2027",
+   "desc": "Dublin-based indie studio Katapult Games announced DUNK, a first-person basketball game coming to PC via Steam in 2027.",
+   "image": "https://thegg.net/wp-content/uploads/2026/10/the-first-person-basketball-game-dunk-is-coming-to-pc-in-2027-header.jpg",
+   "lang": "en",
+   "date": "2026-10-29",
+   "status": "en-sitio",
+   "reason": "agregado a mano",
+   "source": "manual",
+   "firstSeen": "2026-12-22"
   }
  },
  "rejected": {
@@ -1127,20 +1158,6 @@
   "gn:CBMiT0FVX3lxTE9kbWFyVjNzVW5DWFRkcHRhMTE5cnd2cHdNTHJuLXVxYXhuM29vQ0RGMG93MTlqQ09PZmpyRHZtQ2xQcU54bmktR0syUlpvWXc": "2026-12-22"
  },
  "runs": [
-  {
-   "date": "2026-12-04T10:07:26.468Z",
-   "command": "approve",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-04T10:07:26.669Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
   {
    "date": "2026-12-05T12:06:18.576Z",
    "command": "scan",
@@ -1472,6 +1489,20 @@
   },
   {
    "date": "2026-12-22T11:41:07.381Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-22T20:12:48.228Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-22T20:16:37.530Z",
    "command": "site",
    "found": 0,
    "requests": 0,
