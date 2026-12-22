@@ -454,3 +454,5 @@ body.gallery-lightbox-open { overflow: hidden; }
   .topbar, .hero__toggle, .site-footer { display: none; }
   body.dunk { color: #000; background: #fff; }
 }
+.site-footer__link { align-self: center; color: var(--soft); font-weight: 700; text-decoration: none; }
+.site-footer__link:hover { color: var(--cream); text-decoration: underline; }
