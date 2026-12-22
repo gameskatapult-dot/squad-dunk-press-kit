@@ -976,6 +976,51 @@
    "reason": "DUNK + basket + juego",
    "source": "bing: Katapult Games DUNK",
    "firstSeen": "2026-12-21"
+  },
+  "wdwnt.com/2026/12/espn-releases-sneak-peek-animated-clips-for-dunk-the-halls-game-airing-on-disney-christmas-day": {
+   "id": "c05d1063f4",
+   "url": "https://wdwnt.com/2026/12/espn-releases-sneak-peek-animated-clips-for-dunk-the-halls-game-airing-on-disney-christmas-day/",
+   "outlet": "WDW News Today",
+   "host": "wdwnt.com",
+   "title": "ESPN Releases Sneak Peek Animated Clips for 'Dunk the Halls' Game Airing on Disney+ Christmas Day",
+   "desc": "Disney and the NBA are teaming up for a third Dunk the Halls, the annual real-time animated game overlay on Christmas Day. ESPN has released a few animated clips as a sneak peek.",
+   "image": "https://r2-media.wdwnt.com/2026/12/espn-dunk-the-halls-game-2026.jpg",
+   "lang": "en",
+   "date": "2026-12-22",
+   "status": "revisar",
+   "reason": "DUNK + basket + juego",
+   "source": "bing: Katapult Games DUNK",
+   "firstSeen": "2026-12-22"
+  },
+  "prtimes.com/main/html/rd/p/000000210.000068357.html": {
+   "id": "4a170adeff",
+   "url": "https://prtimes.com/main/html/rd/p/000000210.000068357.html",
+   "outlet": "PR TIMES",
+   "host": "prtimes.com",
+   "title": "『スマッシュダンク』×『黒子のバスケ』復刻コラボ開催中！ログインだけで「黒子テツヤ」無料ゲット！",
+   "desc": "株式会社ファイブクロスのプレスリリース（2026年11月30日 17時00分）『スマッシュダンク』×『黒子のバスケ』復刻コラボ開催中！ログインだけで「黒子テツヤ」無料ゲット！",
+   "image": "https://prcdn.freetls.fastly.net/release_image/68357/210/68357-210-793af095efc60f92d4f03a4f0287c6b3-2796x1290.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+   "lang": "ja",
+   "date": "2026-11-30",
+   "status": "revisar",
+   "reason": "DUNK + basket + juego",
+   "source": "google: DUNK バスケ ゲーム",
+   "firstSeen": "2026-12-22"
+  },
+  "gamedrive.jp/strategy/mix-dunk": {
+   "id": "d11a0e5d4a",
+   "url": "https://gamedrive.jp/strategy/mix-dunk",
+   "outlet": "ゲームドライブ",
+   "host": "gamedrive.jp",
+   "title": "MIX DUNK -KING OF BASKETBALL- 攻略・最新情報まとめ - ゲームドライブ（ゲードラ） - スマホゲーム・レトロゲーム・カプセルトイ・新作ゲーム情報を毎日掲載中！",
+   "desc": "名前入力のボイス条件、共通ルートから個別ルートへの進み方、選択肢とエンディング、読み返し機能の役割を整理します。Nintendo Switch版は2026年11月26日発売予定。情報確認日は2026年10月31日です。 ゲームドライブ（ゲードラ）ではスマホゲーム・レトロゲーム・カプセルトイ・新作ゲーム情報を毎日掲載中。",
+   "image": "https://gamedrive.jp/image/ogp_gamedrive.png",
+   "lang": "ja",
+   "date": "2026-10-31",
+   "status": "revisar",
+   "reason": "DUNK + basket + juego",
+   "source": "google: DUNK バスケ ゲーム",
+   "firstSeen": "2026-12-22"
   }
  },
  "rejected": {
@@ -1076,30 +1121,12 @@
   "gn:CBMiwwFBVV95cUxPcUlGTWFFRURlTW96d1Q3Tk8wVHY0VEh6U25lajlNeWNjbmdyNm9fNWpkVnB5OHAxUm1QSVFHa0NYVjBXdmZMNS1uNWZYRHlrbTlCcGljYzdiMVNNeXd4dnFIUkFsYnZoc2xOZEpwVVo4c0NBZmN5QU1QOUFqbVJDQ2xLcnNFQlBZRUFDazVmUnc2OEVEMTZGTGFiOXA1VnBub0V6TnA5ZGRJWi1NT0hrSWJzRWgxX1JiRnJWYXY1bnZibHM": "2026-12-13",
   "gn:CBMiZ0FVX3lxTE02TDdqcEUxNTdkdHQzUDhDT0Fqalp6TXBrZDI0VWNvdkNnS0F4ZU5kN0dPbnUwcVp5MERaVThCcV9CcVgxVlUzRWRRcUdvRW85TTRPMXVmeVBvVDJvV2hQNFRGT2FBZkk": "2026-12-14",
   "gn:CBMiakFVX3lxTE5QWjBzV3NlTXNGUGwzVEJxc0JaRU1kM1FDVFBONGY3LXlLOUk5SThaYzF1QXdrY21DNkkxTWFZWXdLZklkLWQ5bFZIVHAtYUltMFpOZ3otZDFweWFqQWRCOXBwWDd2R1BHcGc": "2026-12-16",
-  "gn:CBMibkFVX3lxTE9GSnpDNVQwcTNZSmhCNkgya2w2OWVEejJWNkxBNE82b090UFN6Tkx0Ry1Md1h6aEFvZGRtelpaYThRc2hxUTN3U2ExZDUtZ2RVU0hZN3VXUWJSeVNjdXNGQ1FKYTJQQnhrcHZ1blBn": "2026-12-17"
+  "gn:CBMibkFVX3lxTE9GSnpDNVQwcTNZSmhCNkgya2w2OWVEejJWNkxBNE82b090UFN6Tkx0Ry1Md1h6aEFvZGRtelpaYThRc2hxUTN3U2ExZDUtZ2RVU0hZN3VXUWJSeVNjdXNGQ1FKYTJQQnhrcHZ1blBn": "2026-12-17",
+  "msn.com/nachrichten/other/ein-sprung-auf-dem-trampolin-f%C3%BChrt-zu-einem-beeindruckenden-dunk/vi-AA2k5tQH": "2026-12-22",
+  "gn:CBMia0FVX3lxTFBUY3RidkdHeWxya2R1by1iUlRyYjdHMFdUakU1clpHYWVMSmZBRWptc2tHQ0Z1UG9TZERlZjhmc0N0ZG9tYWNHOVV2MHlGNnlxNWl6dVFiZ2lGYURTdzFTdFpncDBQVlZvWS1N": "2026-12-22",
+  "gn:CBMiT0FVX3lxTE9kbWFyVjNzVW5DWFRkcHRhMTE5cnd2cHdNTHJuLXVxYXhuM29vQ0RGMG93MTlqQ09PZmpyRHZtQ2xQcU54bmktR0syUlpvWXc": "2026-12-22"
  },
  "runs": [
-  {
-   "date": "2026-12-03T11:54:40.497Z",
-   "command": "approve",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-03T11:54:40.729Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-04T10:07:26.257Z",
-   "command": "scan",
-   "found": 0,
-   "requests": 31,
-   "kb": 2035
-  },
   {
    "date": "2026-12-04T10:07:26.468Z",
    "command": "approve",
@@ -1424,6 +1451,27 @@
   },
   {
    "date": "2026-12-21T21:37:30.034Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-22T11:40:48.704Z",
+   "command": "scan",
+   "found": 3,
+   "requests": 35,
+   "kb": 3023
+  },
+  {
+   "date": "2026-12-22T11:41:07.149Z",
+   "command": "approve",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-22T11:41:07.381Z",
    "command": "site",
    "found": 0,
    "requests": 0,
