@@ -1,6 +1,6 @@
 # Prensa DUNK — 2026-12-22
 
-52 artículos · 28 en el sitio · 11 idiomas
+53 artículos · 29 en el sitio · 11 idiomas
 
 ## Para revisar
 
@@ -40,6 +40,7 @@
 
 | Fecha | Medio | Título | Idioma | Por qué | Estado | id |
 |---|---|---|---|---|---|---|
+| 2026-12-22 | Multiplayer.cl | [Preview – Dunk](https://multiplayer.cl/2026/12/22/preview-dunk/) | es | agregado a mano | en-sitio | `2f33a2dd1a` |
 | 2026-11-10 | Gamerscore Brasil | [DUNK: Basquete Arcade em Primeira Pessoa Chega ao PC com Física Detalhada e Chat de Proxim](https://www.gamerscore.com.br/?p=82210) | pt | Katapult Games | en-sitio | `7f196dc005` |
 | 2026-11-08 | virus.hr | [DUNK announced, a physics-based arcade basketball simulation!](https://virus.hr/en/upcoming/dunk-announced-a-physics-based-arcade-basketball-simulation) | en | dunkthegame | en-sitio | `47d6677eb9` |
 | 2026-11-05 | pro-gamer.fr | [DUNK sur Steam : basket FPS à 6 joueurs et Playtest ouvert](https://pro-gamer.fr/dunk-steam-basket-playtest/) | fr | Katapult Games | en-sitio | `8ec8e03079` |
