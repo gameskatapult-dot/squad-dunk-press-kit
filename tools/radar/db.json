@@ -39759,7 +39759,7 @@
    "date": "2026-12-18",
    "views": 164,
    "likes": 13,
-   "status": "nuevo",
+   "status": "en-sitio",
    "reason": "revisado a mano (barrido 23-dic)",
    "source": "búsqueda en Chrome",
    "firstSeen": "2026-12-23",
@@ -39780,7 +39780,7 @@
    "date": "2026-12-21",
    "views": 182,
    "likes": 8,
-   "status": "nuevo",
+   "status": "en-sitio",
    "reason": "revisado a mano (barrido 23-dic)",
    "source": "búsqueda en Chrome",
    "firstSeen": "2026-12-23",
@@ -39801,7 +39801,7 @@
    "date": "2026-12-21",
    "views": 421,
    "likes": 26,
-   "status": "nuevo",
+   "status": "en-sitio",
    "reason": "revisado a mano (barrido 23-dic)",
    "source": "búsqueda en Chrome",
    "firstSeen": "2026-12-23",
@@ -39821,7 +39821,7 @@
    "title": "friendslop basketball with cooks! #dunkplaytest",
    "date": "2026-12-21",
    "views": 161,
-   "status": "nuevo",
+   "status": "en-sitio",
    "reason": "revisado a mano (barrido 23-dic)",
    "source": "búsqueda en Chrome",
    "firstSeen": "2026-12-23",
@@ -39842,7 +39842,7 @@
    "date": "2026-12-22",
    "views": 310,
    "likes": 15,
-   "status": "nuevo",
+   "status": "en-sitio",
    "reason": "revisado a mano (barrido 23-dic)",
    "source": "búsqueda en Chrome",
    "firstSeen": "2026-12-23",
@@ -39863,7 +39863,7 @@
    "date": "2026-12-22",
    "views": 145,
    "likes": 1,
-   "status": "nuevo",
+   "status": "en-sitio",
    "reason": "revisado a mano (barrido 23-dic)",
    "source": "búsqueda en Chrome",
    "firstSeen": "2026-12-23",
@@ -39884,7 +39884,7 @@
    "date": "2026-12-22",
    "views": 285,
    "likes": 18,
-   "status": "nuevo",
+   "status": "en-sitio",
    "reason": "revisado a mano (barrido 23-dic)",
    "source": "búsqueda en Chrome",
    "firstSeen": "2026-12-23",
@@ -40066,7 +40066,7 @@
    "date": "2026-12-17",
    "views": 2158,
    "likes": 105,
-   "status": "nuevo",
+   "status": "en-sitio",
    "reason": "revisado a mano (barrido 23-dic)",
    "source": "búsqueda en Chrome",
    "manual": true,
@@ -40088,7 +40088,7 @@
    "date": "2026-12-20",
    "views": 1291,
    "likes": 21,
-   "status": "nuevo",
+   "status": "en-sitio",
    "reason": "revisado a mano (barrido 23-dic)",
    "source": "búsqueda en Chrome",
    "manual": true,
@@ -40110,7 +40110,7 @@
    "date": "2026-12-22",
    "views": 23799,
    "likes": 875,
-   "status": "nuevo",
+   "status": "en-sitio",
    "reason": "revisado a mano (barrido 23-dic)",
    "source": "búsqueda en Chrome",
    "manual": true,
@@ -40132,7 +40132,7 @@
    "date": "2026-12-22",
    "views": 8348,
    "likes": 73,
-   "status": "nuevo",
+   "status": "en-sitio",
    "reason": "revisado a mano (barrido 23-dic)",
    "source": "búsqueda en Chrome",
    "manual": true,
@@ -40154,7 +40154,7 @@
    "date": "2026-12-23",
    "views": 2578,
    "likes": 24,
-   "status": "nuevo",
+   "status": "en-sitio",
    "reason": "revisado a mano (barrido 23-dic)",
    "source": "búsqueda en Chrome",
    "manual": true,
@@ -64346,97 +64346,6 @@
  },
  "runs": [
   {
-   "date": "2026-12-13T14:17:52.810Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:17:54.338Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:19:57.512Z",
-   "command": "report",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:33:10.240Z",
-   "command": "add",
-   "found": 1,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:33:10.410Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:33:10.576Z",
-   "command": "add",
-   "found": 1,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:33:10.770Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:33:10.901Z",
-   "command": "add",
-   "found": 1,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:33:11.082Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:33:11.235Z",
-   "command": "add",
-   "found": 1,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:33:11.406Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:33:11.549Z",
-   "command": "add",
-   "found": 1,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-13T14:33:50.694Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
    "date": "2026-12-13T14:56:06.417Z",
    "command": "site",
    "found": 0,
@@ -64691,6 +64600,97 @@
   {
    "date": "2026-12-23T22:22:56.908Z",
    "command": "report",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-23T22:28:31.992Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-23T22:28:32.223Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-23T22:28:32.410Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-23T22:28:32.583Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-23T22:28:32.744Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-23T22:28:32.901Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-23T22:28:33.044Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-23T22:28:33.230Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-23T22:28:33.410Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-23T22:28:33.575Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-23T22:28:33.723Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-23T22:28:33.878Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-23T22:28:34.052Z",
+   "command": "site",
    "found": 0,
    "requests": 0,
    "kb": 0
