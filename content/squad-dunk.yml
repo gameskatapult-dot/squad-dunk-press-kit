@@ -176,6 +176,12 @@ localization:
           members_label: "members"
           members_count: "1,000+"
           shared_title: "Shared by our players on Discord"
+        news:
+          title: "Never miss a playtest"
+          subtitle: "Playtest dates, updates and launch news in your inbox."
+          placeholder: "Your email"
+          cta: "Sign up"
+          note: "Only DUNK news. Unsubscribe anytime. For ages 16+."
         quick_facts:
           developer: "Developer"
           developer_value: "Katapult Games · Ireland"
@@ -510,6 +516,12 @@ localization:
           members_label: "miembros"
           members_count: "+1.000"
           shared_title: "Lo que suben los jugadores al Discord"
+        news:
+          title: "No te pierdas ninguna playtest"
+          subtitle: "Fechas de playtests, novedades y lanzamiento, directo a tu correo."
+          placeholder: "Tu correo"
+          cta: "Apuntarme"
+          note: "Solo noticias de DUNK. Puedes darte de baja cuando quieras. A partir de 16 años."
         quick_facts:
           developer: "Desarrollo"
           developer_value: "Katapult Games · Irlanda"
@@ -846,6 +858,12 @@ localization:
           members_label: "участников"
           members_count: "1000+"
           shared_title: "Это выложили игроки в нашем Discord"
+        news:
+          title: "Не пропустите плейтест"
+          subtitle: "Даты плейтестов, обновления и новости о релизе у вас в почте."
+          placeholder: "Ваш email"
+          cta: "Подписаться"
+          note: "Только новости DUNK. Отписаться можно в любой момент. Для тех, кому уже есть 16."
         quick_facts:
           developer: "Разработчик"
           developer_value: "Katapult Games · Ирландия"
@@ -1150,6 +1168,12 @@ localization:
           members_label: "メンバー"
           members_count: "1,000+"
           shared_title: "プレイヤーがDiscordに投稿してくれたもの"
+        news:
+          title: "プレイテストを見逃さない"
+          subtitle: "プレイテストの日程、アップデート、発売情報をメールでお届けします。"
+          placeholder: "メールアドレス"
+          cta: "登録する"
+          note: "DUNKのお知らせだけをお届けします。配信はいつでも停止できます。16歳以上の方が対象です。"
         quick_facts:
           developer: "開発"
           developer_value: "Katapult Games · アイルランド"
@@ -1445,6 +1469,12 @@ localization:
           members_label: "成员"
           members_count: "1000+"
           shared_title: "玩家们在 Discord 分享的内容"
+        news:
+          title: "不错过任何一次测试"
+          subtitle: "测试时间、更新内容和发售消息，直接发到你的邮箱。"
+          placeholder: "你的邮箱"
+          cta: "订阅"
+          note: "只发送《友尽大扣篮》的消息，可随时退订。仅限 16 岁及以上。"
         quick_facts:
           developer: "开发商"
           developer_value: "Katapult Games · 爱尔兰"
@@ -1777,6 +1807,12 @@ localization:
           members_label: "Mitglieder"
           members_count: "1.000+"
           shared_title: "Von unseren Spielern auf Discord geteilt"
+        news:
+          title: "Verpasse keinen Playtest"
+          subtitle: "Playtest-Termine, Updates und News zum Release direkt in dein Postfach."
+          placeholder: "Deine E-Mail"
+          cta: "Anmelden"
+          note: "Nur News zu DUNK. Jederzeit abbestellbar. Ab 16 Jahren."
         quick_facts:
           developer: "Entwickler"
           developer_value: "Katapult Games · Irland"
@@ -2117,6 +2153,12 @@ localization:
           members_label: "membres"
           members_count: "1 000+"
           shared_title: "Partagé par nos joueurs sur Discord"
+        news:
+          title: "Ne ratez aucun playtest"
+          subtitle: "Dates des playtests, mises à jour et infos sur la sortie, directement par e-mail."
+          placeholder: "Votre e-mail"
+          cta: "S’inscrire"
+          note: "Uniquement des nouvelles de DUNK. Désinscription à tout moment. À partir de 16 ans."
         quick_facts:
           developer: "Développeur"
           developer_value: "Katapult Games · Irlande"
@@ -2456,6 +2498,12 @@ localization:
           members_label: "membros"
           members_count: "1.000+"
           shared_title: "Postado pelos jogadores no nosso Discord"
+        news:
+          title: "Não perca nenhum playtest"
+          subtitle: "Datas dos playtests, atualizações e novidades do lançamento no seu e-mail."
+          placeholder: "Seu e-mail"
+          cta: "Quero receber"
+          note: "Só novidades de DUNK. Cancele quando quiser. Para maiores de 16 anos."
         quick_facts:
           developer: "Desenvolvedora"
           developer_value: "Katapult Games · Irlanda"

@@ -894,6 +894,48 @@
     }
   }
 
+  // Email signup. data-form is the id of the EmailOctopus form (public, unlike an API key); while it is
+  // empty the section stays hidden. Their script, which also brings reCAPTCHA, is only requested when
+  // the visitor gets near the section. The form has one language, so its field and button are translated here.
+  function setupNews () {
+    const section = document.querySelector('[data-news]')
+    if (!section || !/^[\w-]+$/.test(section.dataset.form || '')) return
+    const holder = section.querySelector('[data-news-form]')
+    section.hidden = false
+
+    function localizeForm () {
+      const text = getPathValue(activeTranslation, 'ui.news')
+      if (!text) return
+      const email = holder.querySelector('input[type="email"]')
+      if (email && email.placeholder !== text.placeholder) {
+        email.placeholder = text.placeholder
+        email.setAttribute('aria-label', text.placeholder)
+      }
+      const button = holder.querySelector('button[type="submit"]')
+      if (button && !button.disabled && button.textContent !== text.cta) button.textContent = text.cta
+    }
+
+    function load () {
+      const script = document.createElement('script')
+      script.async = true
+      script.src = 'https://eocampaign1.com/form/' + section.dataset.form + '.js'
+      script.setAttribute('data-form', section.dataset.form)
+      new MutationObserver(localizeForm).observe(holder, { childList: true, subtree: true })
+      window.addEventListener('presskit:languagechange', localizeForm)
+      // Without the form (blocked or offline) there is nothing to sign up with.
+      script.addEventListener('error', function () { section.hidden = true })
+      holder.appendChild(script)
+    }
+
+    if (!('IntersectionObserver' in window)) return load()
+    const observer = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting })) return
+      observer.disconnect()
+      load()
+    }, { rootMargin: '600px 0px' })
+    observer.observe(section)
+  }
+
   // Community clips: muted loops that only load and play while on screen (and not at all with
   // reduced motion, where the poster stays).
   function setupHangoutVideos () {
@@ -1507,6 +1549,8 @@
     let moved = false
     const stop = function () { moved = true }
     ;['wheel', 'touchstart', 'keydown'].forEach(function (type) { window.addEventListener(type, stop, { once: true, passive: true }) })
+    // Once the page has its real height, so that "near the section" means it.
+    Promise.allSettled(loading).then(setupNews)
     await Promise.allSettled(loading)
     if (!moved) scrollToInitialHash()
   })

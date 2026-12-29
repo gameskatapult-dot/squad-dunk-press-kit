@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/normalize.css">
-    <link rel="stylesheet" href="./css/dunk.css?v=20261222-privacy1">
+    <link rel="stylesheet" href="./css/dunk.css?v=20261224-news1">
   </head>
   <body class="dunk home">
     <header class="topbar" data-l10n-aria-label="ui.accessibility.primary">
@@ -106,6 +106,17 @@
           <p class="community__prompt" data-l10n="ui.voices.subtitle">Reactions since the announcement</p>
         </div>
         <div class="voices__belt" data-voices-belt></div>
+      </section>
+      <section class="news" id="news" aria-labelledby="news-title" data-news data-form="" hidden>
+        <div class="container news__grid">
+          <div class="news__art"><img src="./community/news-player.webp" alt="" loading="lazy" width="908" height="900"></div>
+          <div class="news__body">
+            <h2 id="news-title" class="title" data-l10n="ui.news.title">Never miss a playtest</h2>
+            <p class="news__subtitle" data-l10n="ui.news.subtitle">Playtest dates, updates and launch news in your inbox.</p>
+            <div class="news__form" data-news-form></div>
+            <p class="news__note"><span data-l10n="ui.news.note">Only DUNK news. Unsubscribe anytime. For ages 16+.</span> <a href="./privacy/" data-l10n="ui.privacy.label">Privacy</a></p>
+          </div>
+        </div>
       </section>
       <section class="hangout" id="community" aria-labelledby="community-title">
         <div class="container">
@@ -224,6 +235,6 @@
       </div>
     </footer>
     <script id="presskit-localization" type="application/json" data-src="./localization.json"></script>
-    <script src="./js/presskit-page.js?v=20261212-pinned1"></script>
+    <script src="./js/presskit-page.js?v=20261224-news1"></script>
   </body>
 </html>
