@@ -1249,30 +1249,10 @@
   "gn:CBMiT0FVX3lxTE9kbWFyVjNzVW5DWFRkcHRhMTE5cnd2cHdNTHJuLXVxYXhuM29vQ0RGMG93MTlqQ09PZmpyRHZtQ2xQcU54bmktR0syUlpvWXc": "2026-12-22",
   "gn:CBMitAFBVV95cUxQRDNxLV9FelJCNEptekFqQkw5b1VOdmpLZ09LYzJLY1hVV3pOYmE5dVVsNW9ENnlpUXlsdVpGbUNXeVhyN3A1dzBwTEVHWlFNcGFZdXdtcXZJOGhfUldsYUVzRHhPNDFzRmZ4WVpGVDNpVzF0ZGZ5dHAyV2NtWGN2ejNpdWVnS2FOTC1vSGlmWDROT2N2UE94UnpYZE1UZmpiaUc5azR0RUo5TThjTHJnVFVYY24": "2026-12-30",
   "gn:CBMiiwFBVV95cUxPd0xYUmo3Y0o0UVV0ZmlIeWtaTE0xaFBDdlZTelVjbkxPTFE4RkNFWHRtRVpkamtxWnN1ZVNHOXg2NzFtT0ZWMHlMWmNzT3R2Z2FPdXZiYlhSUXBBNmRzZlYwYkNyVFV3bzJBblJTNWJleldsdndDMHlPOWxkSzBsSnlQQmp3VTQwRlpj": "2026-12-30",
-  "gn:CBMia0FVX3lxTE9mM29BZy13eWlKbTJ6T19wY1loX3dlemlSNVJvYlRvMVEtWVdDQ2tmbHFpWmctdlVwOW5DZmNNR2dCd200SElaQ2xDUEYwYWVQcjkxM2JDNjA2dU1nTkRHalJlNmE1ZlFISTJV": "2026-12-30"
+  "gn:CBMia0FVX3lxTE9mM29BZy13eWlKbTJ6T19wY1loX3dlemlSNVJvYlRvMVEtWVdDQ2tmbHFpWmctdlVwOW5DZmNNR2dCd200SElaQ2xDUEYwYWVQcjkxM2JDNjA2dU1nTkRHalJlNmE1ZlFISTJV": "2026-12-30",
+  "ca.sports.yahoo.com/news/obi-toppin-tip-dunk-earns-045105725.html": "2026-12-30"
  },
  "runs": [
-  {
-   "date": "2026-12-06T11:29:07.680Z",
-   "command": "scan",
-   "found": 0,
-   "requests": 27,
-   "kb": 1120
-  },
-  {
-   "date": "2026-12-06T11:29:12.549Z",
-   "command": "approve",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-06T11:29:12.785Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
   {
    "date": "2026-12-07T13:06:50.499Z",
    "command": "scan",
@@ -1597,6 +1577,27 @@
   },
   {
    "date": "2026-12-30T00:59:11.428Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-30T09:06:25.310Z",
+   "command": "scan",
+   "found": 0,
+   "requests": 29,
+   "kb": 1320
+  },
+  {
+   "date": "2026-12-30T09:06:44.565Z",
+   "command": "approve",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2026-12-30T09:06:44.806Z",
    "command": "site",
    "found": 0,
    "requests": 0,
