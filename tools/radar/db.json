@@ -21022,7 +21022,7 @@
    "published": "2026-11-16T05:55:39-08:00",
    "views": 1225,
    "short": true,
-   "status": "revisar",
+   "status": "en-sitio",
    "reason": "dunk + palabra de juego",
    "source": "búsqueda: new multiplayer basketball game",
    "firstSeen": "2026-11-16",
@@ -37422,7 +37422,7 @@
    "published": "2026-12-13T23:05:07-08:00",
    "views": 1055,
    "short": true,
-   "status": "revisar",
+   "status": "en-sitio",
    "reason": "DUNK + palabra de juego",
    "source": "búsqueda: DUNK the game",
    "firstSeen": "2026-12-14",
@@ -42374,7 +42374,7 @@
    "published": "2026-12-29T16:21:23-08:00",
    "views": 1836,
    "short": true,
-   "status": "revisar",
+   "status": "en-sitio",
    "reason": "DUNK + palabra de juego",
    "source": "búsqueda: basketball game with friends proximity chat",
    "firstSeen": "2026-12-30",
@@ -43420,7 +43420,7 @@
    "published": "2026-12-29T20:02:25-08:00",
    "views": 1146,
    "short": true,
-   "status": "revisar",
+   "status": "en-sitio",
    "reason": "DUNK + palabra de juego",
    "source": "búsqueda: DUNK バスケ ゲーム",
    "firstSeen": "2026-12-30",
@@ -43453,7 +43453,7 @@
    "published": "2026-12-30T12:29:25-08:00",
    "views": 1230,
    "short": true,
-   "status": "revisar",
+   "status": "en-sitio",
    "reason": "creador que ya habló de DUNK",
    "source": "búsqueda: DUNK basketball game",
    "firstSeen": "2026-12-31",
@@ -70628,48 +70628,6 @@
  },
  "runs": [
   {
-   "date": "2026-12-14T10:33:23.707Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-14T10:33:29.307Z",
-   "command": "site",
-   "found": 0,
-   "requests": 3,
-   "kb": 1206
-  },
-  {
-   "date": "2026-12-15T12:23:10.362Z",
-   "command": "scan",
-   "found": 9,
-   "requests": 994,
-   "kb": 254388
-  },
-  {
-   "date": "2026-12-15T12:23:36.797Z",
-   "command": "set",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-15T12:23:41.005Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-16T10:01:52.804Z",
-   "command": "scan",
-   "found": 10,
-   "requests": 832,
-   "kb": 262125
-  },
-  {
    "date": "2026-12-16T10:02:07.463Z",
    "command": "site",
    "found": 0,
@@ -70972,6 +70930,48 @@
   },
   {
    "date": "2027-01-01T16:57:57.666Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2027-01-01T16:59:45.879Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2027-01-01T16:59:46.307Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2027-01-01T16:59:46.732Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2027-01-01T16:59:47.144Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2027-01-01T16:59:47.524Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2027-01-01T16:59:55.370Z",
    "command": "site",
    "found": 0,
    "requests": 0,
