@@ -1253,30 +1253,11 @@
   "ca.sports.yahoo.com/news/obi-toppin-tip-dunk-earns-045105725.html": "2026-12-30",
   "sports.yahoo.com/nba/articles/dunk-halls-2026-where-watch-150000014.html": "2026-12-31",
   "rotowire.com/soccer/player/lewis-dunk-24512": "2026-12-31",
-  "gn:CBMiUEFVX3lxTE5hWHU2cVVkNDZKeVFhalpQdWRvaW1XYTJKNk1rNEU1a0VwY2V2WWFuMnZXVVpra2dxa09SU3M0R29lMkdmQllzODd5TVpCOTJv": "2026-12-31"
+  "gn:CBMiUEFVX3lxTE5hWHU2cVVkNDZKeVFhalpQdWRvaW1XYTJKNk1rNEU1a0VwY2V2WWFuMnZXVVpra2dxa09SU3M0R29lMkdmQllzODd5TVpCOTJv": "2026-12-31",
+  "gn:CBMicEFVX3lxTE82X1BnS0xmM3NtWjBlVFpjTzMzeFVOSktkVHJKVWdENFE0cW4yT2lkeTBwVERmbGFjZmZkVmx4a3dTZmM1WFhGNGR3TmtlaVh2NW5LTzJ6RUg0ZDhQRi00LVh1UTRKaXdWNmNmTFlUTHrSAXRBVV95cUxNVGVZeFdtU2JRVUN2c1hkc3VXOUFyMlM5dTRIc2gzVmZOVlJ1N3NOVGhPdGZ2MjlTS2l4QnlMSnB2UHdOOFY1UHI4ZVl5d2J1R1UwUUpYMi0xOTJrd0hjdjV2ckpuQVhqRDZEejhISUJKNk5uOQ": "2027-01-01",
+  "gameinsight.co.kr/news/articleView.html?idxno=20690": "2027-01-01"
  },
  "runs": [
-  {
-   "date": "2026-12-08T14:42:16.296Z",
-   "command": "scan",
-   "found": 0,
-   "requests": 27,
-   "kb": 1122
-  },
-  {
-   "date": "2026-12-08T14:42:18.978Z",
-   "command": "approve",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-08T14:42:19.200Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
   {
    "date": "2026-12-09T12:49:41.754Z",
    "command": "scan",
@@ -1601,6 +1582,27 @@
   },
   {
    "date": "2026-12-31T12:38:41.740Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2027-01-01T16:57:42.976Z",
+   "command": "scan",
+   "found": 0,
+   "requests": 31,
+   "kb": 1867
+  },
+  {
+   "date": "2027-01-01T16:57:58.036Z",
+   "command": "approve",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2027-01-01T16:57:58.280Z",
    "command": "site",
    "found": 0,
    "requests": 0,
