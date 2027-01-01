@@ -25390,7 +25390,7 @@
    "published": "2026-11-27T12:00:00-08:00",
    "views": 1017,
    "short": true,
-   "status": "revisar",
+   "status": "descartado",
    "reason": "DUNK + palabra de juego",
    "source": "búsqueda: co-op basketball game steam",
    "firstSeen": "2026-11-28",
@@ -70628,20 +70628,6 @@
  },
  "runs": [
   {
-   "date": "2026-12-16T10:02:07.463Z",
-   "command": "site",
-   "found": 0,
-   "requests": 0,
-   "kb": 0
-  },
-  {
-   "date": "2026-12-17T13:23:24.545Z",
-   "command": "scan",
-   "found": 8,
-   "requests": 970,
-   "kb": 253724
-  },
-  {
    "date": "2026-12-17T13:23:29.917Z",
    "command": "site",
    "found": 0,
@@ -70972,6 +70958,20 @@
   },
   {
    "date": "2027-01-01T16:59:55.370Z",
+   "command": "site",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2027-01-01T17:07:36.278Z",
+   "command": "set",
+   "found": 0,
+   "requests": 0,
+   "kb": 0
+  },
+  {
+   "date": "2027-01-01T17:07:36.738Z",
    "command": "site",
    "found": 0,
    "requests": 0,
